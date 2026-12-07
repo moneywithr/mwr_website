@@ -174,7 +174,7 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 .cn-about-card{display:flex; flex-wrap:wrap; gap:clamp(32px,5vw,64px); align-items:flex-start;}
 .cn-about-visual{position:relative; flex:0 0 auto; width:min(320px,86vw); margin-bottom:52px;}
 .cn-about-photo{position:relative; width:100%; aspect-ratio:1/1; border-radius:var(--cn-radius-lg); overflow:hidden; background:var(--cn-subtle);}
-.cn-about-photo img{position:absolute; width:126%; height:126%; max-width:none; left:-12%; top:-12%; object-fit:cover; display:block;}
+.cn-about-photo img{position:absolute; width:126%; height:126%; max-width:none; left:-12%; top:-12%; object-fit:cover; display:block; transform:translateX(.20cm);}
 .cn-about-stats{
   position:absolute; left:50%; bottom:0; transform:translate(-50%,50%); width:100%;
   display:flex; gap:10px; background:var(--cn-surface); border:1px solid var(--cn-border);
@@ -192,7 +192,7 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 .cn-register-card>p{margin:0; color:var(--cn-muted); max-width:460px; font-size:16px; line-height:1.7;}
 .cn-register-price{display:flex; flex-direction:column; align-items:center; gap:2px;}
 .cn-btn-register{padding-inline:66px;}
-.cn-register-price b{direction:ltr; white-space:nowrap; font-size:clamp(32px,6vw,44px); font-weight:700; color:var(--cn-text); transform:translateX(.20cm);}
+.cn-register-price b{direction:ltr; white-space:nowrap; font-size:clamp(32px,6vw,44px); font-weight:700; color:var(--cn-text);}
 .cn-register-price span{font-size:14px; color:var(--cn-muted);}
 .cn-register-soon{font-size:13px; color:var(--cn-muted);}
 
