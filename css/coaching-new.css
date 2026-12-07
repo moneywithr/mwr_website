@@ -120,26 +120,23 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 
 /* 5-Schritte-Infografik: horizontale Reihe, Icon über einem weichen
    Farb-"Strahl" (radialer Verlauf, pro Schritt eine eigene Farbe) mit einem
-   kleinen Knoten in der Mitte, verbunden durch eine gepunktete Linie durch
-   alle Knoten, wie bei einer Prozess-Infografik. Klein genug, damit alle
-   5 Schritte auch auf dem Handy nebeneinander in einer Reihe passen.
-   --cn-item ist die Breite einer Spalte (Knoten sitzt mittig darin), damit
-   die Linie exakt bei Knoten 1 beginnt/bei Knoten 5 endet und der Pfeil
-   zwischen zwei Schritten exakt in der Mitte des Zwischenraums liegt, egal
-   bei welcher Viewport-Breite. Beim Scrollen ins Bild zündet ein Schritt
-   nach dem anderen (Knoten, dann der Pfeil danach, dann der nächste Knoten). */
+   kleinen Knoten in der Mitte. Keine statische Linie mehr: Knoten 1 poppt
+   sofort auf, danach zeichnet sich ein Pfeil von seiner Mitte bis zur Mitte
+   von Knoten 2 (Koordinaten per JS an den echten Kreismittelpunkten
+   gemessen, exakt bei jeder Viewport-Breite und in RTL), dann poppt Knoten 2
+   auf, usw. bis Knoten 5. Die Pfeilspitze läuft bis zur Mitte des jeweiligen
+   Knotens (verschwindet halb unter ihm), nicht nur bis zum Zwischenraum.
+   Klein genug, damit alle 5 Schritte auch auf dem Handy nebeneinander in
+   einer Reihe passen. */
 .cn-stair-wrap{display:flex; flex-direction:column; align-items:center; gap:28px; width:100%;}
 .cn-process{
-  --cn-gap:clamp(4px,2vw,20px); --cn-item:calc((100% - 4 * var(--cn-gap)) / 5);
+  --cn-gap:clamp(4px,2vw,20px);
   position:relative; display:flex; justify-content:space-between; gap:var(--cn-gap); width:100%; max-width:480px;
 }
-.cn-process::before{content:""; position:absolute; top:50px; left:calc(var(--cn-item) / 2); right:calc(var(--cn-item) / 2); border-top:2px dotted var(--cn-tint-border); z-index:0;}
+.cn-process-svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0;}
+.cn-process-line{fill:none; stroke:var(--cn-muted); stroke-width:2; stroke-linecap:round; marker-end:url(#cn-process-arrow);}
+#cn-process-arrow path{fill:var(--cn-muted);}
 .cn-process-step{position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px;}
-.cn-process-step:not(:last-child)::after{
-  content:""; position:absolute; top:50px; left:calc(var(--cn-gap) / 2); transform:translate(-50%,-50%);
-  width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:6px solid var(--cn-tint-border); z-index:1;
-  opacity:0; transition:opacity .45s ease, border-color .45s ease;
-}
 .cn-process-icon{flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:18px; height:18px; color:var(--cn-text);}
 .cn-process-icon svg{width:16px; height:16px;}
 .cn-process-glow{position:relative; flex:0 0 auto; width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
@@ -155,25 +152,17 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 .cn-process-step:nth-child(4){--step-rgb:240,118,46;}
 .cn-process-step:nth-child(5){--step-rgb:47,111,228;}
 
-/* Aktivierung (Klasse von JS gesetzt, sobald die Reihe ins Bild scrollt):
-   jeder Knoten + sein Pfeil danach zündet zeitversetzt, einmalig. */
-.cn-process.cn-process-play .cn-process-glow{
+/* Aktivierung (Klasse von JS pro Schritt gesetzt, sobald sein Pfeil davor
+   die Mitte erreicht hat bzw. für Schritt 1 sofort beim Einfahren der
+   Reihe ins Bild; Timing und Pfeil-Koordinaten kommen aus coaching-new.js). */
+.cn-process-step.cn-step-on .cn-process-glow{
   background:radial-gradient(circle, rgba(var(--step-rgb),.36) 0%, rgba(var(--step-rgb),.18) 40%, rgba(var(--step-rgb),.06) 65%, rgba(var(--step-rgb),0) 85%);
   transform:scale(1); opacity:1;
 }
-.cn-process.cn-process-play .cn-process-node{border-color:rgb(var(--step-rgb));}
-.cn-process.cn-process-play .cn-process-step:not(:last-child)::after{opacity:1; border-right-color:var(--cn-muted);}
-.cn-process-step:nth-child(1) .cn-process-glow, .cn-process-step:nth-child(1) .cn-process-node{transition-delay:0s;}
-.cn-process-step:nth-child(1):not(:last-child)::after{transition-delay:.4s;}
-.cn-process-step:nth-child(2) .cn-process-glow, .cn-process-step:nth-child(2) .cn-process-node{transition-delay:.6s;}
-.cn-process-step:nth-child(2):not(:last-child)::after{transition-delay:1s;}
-.cn-process-step:nth-child(3) .cn-process-glow, .cn-process-step:nth-child(3) .cn-process-node{transition-delay:1.2s;}
-.cn-process-step:nth-child(3):not(:last-child)::after{transition-delay:1.6s;}
-.cn-process-step:nth-child(4) .cn-process-glow, .cn-process-step:nth-child(4) .cn-process-node{transition-delay:1.8s;}
-.cn-process-step:nth-child(4):not(:last-child)::after{transition-delay:2.2s;}
-.cn-process-step:nth-child(5) .cn-process-glow, .cn-process-step:nth-child(5) .cn-process-node{transition-delay:2.4s;}
+.cn-process-step.cn-step-on .cn-process-node{border-color:rgb(var(--step-rgb));}
 @media (prefers-reduced-motion: reduce){
-  .cn-process-glow, .cn-process-node, .cn-process-step:not(:last-child)::after{transition:none !important;}
+  .cn-process-glow, .cn-process-node{transition:none !important;}
+  .cn-process-line{stroke-dashoffset:0 !important;}
 }
 .cn-stair-goal{text-align:center; display:flex; flex-direction:column; gap:6px; max-width:380px;}
 .cn-stair-goal b{font-size:16px; font-weight:700; color:var(--cn-text);}
@@ -203,7 +192,7 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 .cn-register-card>p{margin:0; color:var(--cn-muted); max-width:460px; font-size:16px; line-height:1.7;}
 .cn-register-price{display:flex; flex-direction:column; align-items:center; gap:2px;}
 .cn-btn-register{padding-inline:66px;}
-.cn-register-price b{direction:ltr; white-space:nowrap; font-size:clamp(32px,6vw,44px); font-weight:700; color:var(--cn-text);}
+.cn-register-price b{direction:ltr; white-space:nowrap; font-size:clamp(32px,6vw,44px); font-weight:700; color:var(--cn-text); transform:translateX(.20cm);}
 .cn-register-price span{font-size:14px; color:var(--cn-muted);}
 .cn-register-soon{font-size:13px; color:var(--cn-muted);}
 
