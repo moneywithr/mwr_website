@@ -192,7 +192,7 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 .cn-register-card>p{margin:0; color:var(--cn-muted); max-width:460px; font-size:16px; line-height:1.7;}
 .cn-register-price{display:flex; flex-direction:column; align-items:center; gap:2px;}
 .cn-btn-register{padding-inline:66px;}
-.cn-register-price b{direction:ltr; white-space:nowrap; font-size:clamp(32px,6vw,44px); font-weight:700; color:var(--cn-text);}
+.cn-register-price b{direction:ltr; unicode-bidi:embed; white-space:nowrap; font-size:clamp(32px,6vw,44px); font-weight:700; color:var(--cn-text);}
 .cn-register-price span{font-size:14px; color:var(--cn-muted);}
 .cn-register-soon{font-size:13px; color:var(--cn-muted);}
 
