@@ -174,7 +174,7 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 .cn-about-card{display:flex; flex-wrap:wrap; gap:clamp(32px,5vw,64px); align-items:flex-start;}
 .cn-about-visual{position:relative; flex:0 0 auto; width:min(320px,86vw); margin-bottom:52px;}
 .cn-about-photo{position:relative; width:100%; aspect-ratio:1/1; border-radius:var(--cn-radius-lg); overflow:hidden; background:var(--cn-subtle);}
-.cn-about-photo img{position:absolute; width:126%; height:126%; max-width:none; left:-12%; top:-12%; object-fit:cover; display:block; transform:translateX(.20cm);}
+.cn-about-photo img{position:absolute; width:126%; height:126%; max-width:none; left:-12%; top:-12%; object-fit:cover; display:block;}
 .cn-about-stats{
   position:absolute; left:50%; bottom:0; transform:translate(-50%,50%); width:100%;
   display:flex; gap:10px; background:var(--cn-surface); border:1px solid var(--cn-border);
