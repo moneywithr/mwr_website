@@ -13,13 +13,16 @@
   reveals.forEach(function(el){ io.observe(el); });
 })();
 
-// 5-Schritte-Karten: Klick dreht die Karte um (Hover ist auf Touch unzuverlässig).
+// 5-Schritte-Infografik: Knoten zünden der Reihe nach, erst wenn die Reihe
+// beim Scrollen ins Bild kommt (einmalig), statt alle sofort beim Laden.
 (function(){
-  var cards = document.querySelectorAll('.cn-step-card');
-  cards.forEach(function(card){
-    card.addEventListener('click', function(){
-      var flipped = card.classList.toggle('is-flipped');
-      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-    });
-  });
+  var proc = document.querySelector('.cn-process');
+  if(!proc) return;
+  function play(){ proc.classList.add('cn-process-play'); }
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ play(); return; }
+  if(!('IntersectionObserver' in window)){ play(); return; }
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ play(); io2.unobserve(e.target); } });
+  }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
+  io2.observe(proc);
 })();
