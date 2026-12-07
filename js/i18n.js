@@ -1422,7 +1422,7 @@ window.I18N = {
     cnAboutTitle: "عن رامي الحسن",
     cnRegisterH1: "تفاصيل الجلسات",
     cnRegisterP1: "التسجيل مباشر، بدون قائمة انتظار. عدد المقاعد محدود لأني عم بشتغل بمجموعات صغيرة بس.",
-    cnRegisterPrice: "240 €",
+    cnRegisterPrice: "€240",
     cnRegisterPriceNote: "للشخص الواحد، يشمل كل الجلسات.",
     cnRegisterSoon: "التسجيل رح يفتح قريبًا",
     cnDetailsDateLabel: "التاريخ",
