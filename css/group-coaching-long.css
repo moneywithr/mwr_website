@@ -589,3 +589,6 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
   .js .cn-proc-step, .js .cn-proc-end{opacity:1; translate:none;}
   .js .cn-proc-n{scale:1;}
 }
+.cn-hero-dark .cn-hero-copy .cn-hero-goal{color:var(--cn-bg); font-weight:600; display:flex; gap:10px; align-items:center;}
+.cn-hero-goal::before{content:""; flex:0 0 8px; width:8px; height:8px; border-radius:2px; background:var(--cn-accent);}
+.cn-hero-copy{gap:10px;}
