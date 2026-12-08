@@ -118,55 +118,8 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
   .cn-vs svg{width:14px; height:14px;}
 }
 
-/* 5-Schritte-Infografik: horizontale Reihe, Icon über einem weichen
-   Farb-"Strahl" (radialer Verlauf, pro Schritt eine eigene Farbe) mit einem
-   kleinen Knoten in der Mitte. Keine statische Linie mehr: Knoten 1 poppt
-   sofort auf, danach zeichnet sich ein Pfeil von seiner Mitte bis zur Mitte
-   von Knoten 2 (Koordinaten per JS an den echten Kreismittelpunkten
-   gemessen, exakt bei jeder Viewport-Breite und in RTL), dann poppt Knoten 2
-   auf, usw. bis Knoten 5. Die Pfeilspitze läuft bis zur Mitte des jeweiligen
-   Knotens (verschwindet halb unter ihm), nicht nur bis zum Zwischenraum.
-   Klein genug, damit alle 5 Schritte auch auf dem Handy nebeneinander in
-   einer Reihe passen. */
-.cn-stair-wrap{display:flex; flex-direction:column; align-items:center; gap:28px; width:100%;}
-.cn-process{
-  --cn-gap:clamp(4px,2vw,20px);
-  position:relative; display:flex; justify-content:space-between; gap:var(--cn-gap); width:100%; max-width:480px;
-}
-.cn-process-svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0;}
-.cn-process-line{fill:none; stroke:var(--cn-muted); stroke-width:2; stroke-linecap:round; marker-end:url(#cn-process-arrow);}
-#cn-process-arrow path{fill:var(--cn-muted);}
-.cn-process-step{position:relative; z-index:1; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px;}
-.cn-process-icon{flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:18px; height:18px; color:var(--cn-text);}
-.cn-process-icon svg{width:16px; height:16px;}
-.cn-process-glow{position:relative; flex:0 0 auto; width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-  background:radial-gradient(circle, rgba(130,138,135,.2) 0%, rgba(130,138,135,.09) 40%, rgba(130,138,135,.03) 65%, rgba(130,138,135,0) 85%);
-  transform:scale(.86); opacity:.65; transition:transform .55s cubic-bezier(.2,.7,.2,1), opacity .55s ease, background .55s ease;}
-.cn-process-node{width:8px; height:8px; border-radius:50%; background:var(--cn-surface); border:2px solid var(--cn-muted); transition:border-color .55s ease;}
-.cn-process-label{font-size:11px; font-weight:600; color:var(--cn-muted); text-align:center; line-height:1.3; white-space:nowrap;}
-
-/* Eigene Farbe je Schritt: Grün, Lila, Schwarz, Orange, Blau. */
-.cn-process-step:nth-child(1){--step-rgb:27,174,122;}
-.cn-process-step:nth-child(2){--step-rgb:124,79,224;}
-.cn-process-step:nth-child(3){--step-rgb:20,23,25;}
-.cn-process-step:nth-child(4){--step-rgb:240,118,46;}
-.cn-process-step:nth-child(5){--step-rgb:47,111,228;}
-
-/* Aktivierung (Klasse von JS pro Schritt gesetzt, sobald sein Pfeil davor
-   die Mitte erreicht hat bzw. für Schritt 1 sofort beim Einfahren der
-   Reihe ins Bild; Timing und Pfeil-Koordinaten kommen aus coaching-new.js). */
-.cn-process-step.cn-step-on .cn-process-glow{
-  background:radial-gradient(circle, rgba(var(--step-rgb),.36) 0%, rgba(var(--step-rgb),.18) 40%, rgba(var(--step-rgb),.06) 65%, rgba(var(--step-rgb),0) 85%);
-  transform:scale(1); opacity:1;
-}
-.cn-process-step.cn-step-on .cn-process-node{border-color:rgb(var(--step-rgb));}
-@media (prefers-reduced-motion: reduce){
-  .cn-process-glow, .cn-process-node{transition:none !important;}
-  .cn-process-line{stroke-dashoffset:0 !important;}
-}
-.cn-stair-goal{text-align:center; display:flex; flex-direction:column; gap:6px; max-width:380px;}
-.cn-stair-goal b{font-size:16px; font-weight:700; color:var(--cn-text);}
-.cn-stair-goal span{font-size:13px; color:var(--cn-muted); line-height:1.6;}
+/* Platzhalter fuer das 5-Schritte-Diagramm, bis das neue Design steht. */
+.cn-diagram-placeholder{width:100%; max-width:480px; margin:0 auto; padding:40px 24px; border:1px dashed var(--cn-border); border-radius:var(--cn-radius-md); text-align:center; color:var(--cn-muted); font-size:15px;}
 
 /* Über mich: großes Foto, Statistik-Karte schwebt zur Hälfte über dessen
    unterem Rand (wie die Referenz), gleicher Kartenradius wie die anderen
