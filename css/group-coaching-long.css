@@ -40,11 +40,11 @@
   /* Typo */
   --cn-font:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;
   --cn-fs:17px;
-  --cn-measure:62ch;           /* ~55–75 Zeichen pro Zeile */
+  --cn-measure:58ch;           /* ~55–75 Zeichen pro Zeile */
 
   /* Abstände */
   --cn-gutter:20px;
-  --cn-section-y:clamp(72px,11vw,136px);
+  --cn-section-y:clamp(52px,7.5vw,96px);
 
   /* Bewegung */
   --cn-dur:500ms;
@@ -81,7 +81,7 @@ svg{flex:0 0 auto;}
 .cn-section-tight{padding:calc(var(--cn-section-y) * .6) 0;}
 .cn-tinted{background:var(--cn-surface); border-block:1px solid var(--cn-border);}
 .cn-section p + p, .cn-section .cn-h2 + p, .cn-section .cn-lead-xl + p{margin-top:1.1em;}
-.cn-head{margin-bottom:clamp(36px,5vw,56px);}
+.cn-head{margin-bottom:clamp(24px,3.5vw,40px);}
 
 .cn-h1{font-size:clamp(30px,6.4vw,54px); line-height:1.35; max-width:20ch;}
 .cn-h2{font-size:clamp(25px,4.2vw,38px); line-height:1.35; font-weight:700; margin-bottom:.7em;}
@@ -105,7 +105,7 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-btn:hover{background:var(--cn-accent-hover); transform:translateY(-2px); box-shadow:0 1px 0 rgba(14,21,20,.06), 0 12px 24px -10px rgba(74,99,0,.55);}
 .cn-btn:active{transform:translateY(0);}
 .cn-btn-full{width:100%; padding-inline:16px; white-space:normal; text-align:center;}
-.cn-cta-block{margin-top:clamp(32px,4vw,44px); display:flex; flex-direction:column; align-items:stretch; gap:14px; max-width:460px;}
+.cn-cta-block{margin-top:clamp(24px,3.5vw,36px); display:flex; flex-direction:column; align-items:stretch; gap:14px; max-width:460px;}
 .cn-cta-note{font-size:15px; line-height:1.7; color:var(--cn-muted);}
 
 /* ---------- Karten ---------- */
@@ -116,8 +116,8 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 }
 
 /* ---------- 1. Hero ---------- */
-.cn-hero{padding:28px 0 clamp(64px,10vw,112px);}
-.cn-brand{font-family:'IBM Plex Sans',monospace; font-size:15px; letter-spacing:.01em; direction:ltr; text-align:right; margin-bottom:clamp(40px,8vw,72px); color:var(--cn-text);}
+.cn-hero{padding:24px 0 clamp(48px,7vw,80px);}
+.cn-brand{font-family:'IBM Plex Sans',monospace; font-size:15px; letter-spacing:.01em; direction:ltr; text-align:right; margin-bottom:clamp(28px,6vw,56px); color:var(--cn-text);}
 .cn-brand-dot{display:inline-block; width:6px; height:6px; margin-inline-start:3px; background:var(--cn-accent); border-radius:2px; vertical-align:middle; box-shadow:0 0 0 1px rgba(14,21,20,.15);}
 .cn-hero-copy{margin-top:24px; max-width:var(--cn-measure); display:flex; flex-direction:column; gap:14px;}
 .cn-lead{font-size:clamp(18px,2vw,21px); font-weight:600; line-height:1.7;}
@@ -138,7 +138,7 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 
 /* ---------- 3. Große Zahlen ---------- */
 .cn-num{font-variant-numeric:tabular-nums; font-weight:700;}
-.cn-stats{margin:clamp(40px,6vw,64px) 0 16px; display:grid; grid-template-columns:1fr; gap:12px;}
+.cn-stats{margin:clamp(28px,4vw,44px) 0 14px; display:grid; grid-template-columns:1fr; gap:12px;}
 .cn-stat{display:grid; grid-template-columns:1fr auto auto; align-items:baseline; gap:0 8px; padding:18px 22px; border-radius:var(--cn-radius-md); background:var(--cn-bg); border:1px solid var(--cn-border);}
 .cn-stat-label{font-size:15px; color:var(--cn-muted); font-weight:600;}
 .cn-stat .cn-num{font-size:clamp(40px,9vw,64px); line-height:1.1; letter-spacing:-.02em;}
@@ -184,7 +184,7 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 }
 
 /* ---------- 5. System ---------- */
-.cn-tried{display:grid; gap:12px; margin-bottom:clamp(36px,5vw,52px);}
+.cn-tried{display:grid; gap:12px; margin-bottom:clamp(24px,4vw,40px);}
 .cn-tried li{padding:22px 24px; line-height:1.75;}
 .cn-tried b{display:block; margin-bottom:4px;}
 @media (min-width:860px){ .cn-tried{grid-template-columns:repeat(3,1fr); gap:16px;} }
@@ -198,32 +198,32 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-sessions p{color:var(--cn-text); line-height:1.8;}
 @media (min-width:860px){ .cn-sessions{grid-template-columns:repeat(3,1fr); gap:18px;} .cn-sessions li{padding:30px 28px;} .cn-meta{display:block;} }
 
-/* ---------- 7. Bewertungen: Laufband wie auf /coaching/ ----------
-   Läuft langsam von selbst (26–30 px/s), stoppt bei Maus/Fokus, lässt sich
-   ziehen; Klick öffnet die ganze Bewertung im Dialog. */
-.cn-reviews-hint{color:var(--cn-muted); font-size:15px; margin-top:-.2em;}
-.cn-marquee{
-  margin-top:clamp(20px,3vw,28px); overflow:hidden; direction:ltr; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+/* ---------- 7. Bewertungen: Reihe zum Wischen (bewegt sich nicht von selbst) ----------
+   Karten in einer Reihe, per Finger/Trackpad oder Pfeil-Buttons; die nächste
+   Karte schaut am Rand raus. Klick öffnet die ganze Bewertung im Dialog. */
+.cn-reviews-top{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:-.2em;}
+.cn-reviews-hint{color:var(--cn-muted); font-size:15px;}
+.cn-row-nav{display:none; gap:10px;}
+@media (hover:hover) and (pointer:fine){ .cn-row-nav{display:flex;} }
+.cn-row{
+  margin-top:clamp(14px,2vw,20px); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory;
+  --cn-row-pad:max(var(--cn-gutter), calc((100vw - 1120px) / 2 + var(--cn-gutter)));
+  scroll-padding-inline:var(--cn-row-pad); scrollbar-width:none;
 }
-.cn-marquee::-webkit-scrollbar{display:none;}
-.cn-track{display:flex; gap:18px; width:max-content; padding:14px 24px 30px; will-change:transform;}
+.cn-row::-webkit-scrollbar{display:none;}
+.cn-row:focus-visible{outline-offset:-3px;}
+.cn-track{display:flex; gap:16px; width:max-content; padding:12px var(--cn-row-pad) 26px;}
 .cn-review{
-  flex:0 0 340px; height:300px; padding:24px; text-align:start; direction:rtl; font:inherit; color:var(--cn-text); cursor:pointer;
-  display:flex; flex-direction:column; justify-content:space-between;
+  flex:0 0 min(320px,82vw); height:300px; padding:24px; text-align:start; font:inherit; color:var(--cn-text); cursor:pointer;
+  display:flex; flex-direction:column; justify-content:space-between; scroll-snap-align:start;
 }
-.cn-review-text{font-size:15.5px; line-height:1.75; white-space:pre-line; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden;}
+.cn-review-text{font-size:15.5px; line-height:1.75; white-space:pre-line; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden;}
 .cn-review-foot{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--cn-border);}
 .cn-review-who{display:flex; flex-direction:column; gap:2px;}
 .cn-review-name{font-weight:700; font-size:15px;}
 .cn-review-date{font-size:13px; color:var(--cn-muted); font-variant-numeric:tabular-nums;}
 .cn-review-flag{width:30px; height:20px; border-radius:4px; object-fit:cover; box-shadow:0 0 0 1px rgba(14,21,20,.12);}
-@media (max-width:760px){ .cn-review{flex-basis:290px; height:320px;} }
-@media (min-width:761px){ .cn-review-text{-webkit-line-clamp:6;} }
-/* ohne Bewegung: kein Laufband, stattdessen normal waagerecht scrollbar */
-.cn-marquee.is-static{overflow-x:auto; cursor:auto; user-select:auto; -webkit-user-select:auto; -webkit-mask-image:none; mask-image:none; scroll-snap-type:x mandatory;}
-.cn-marquee.is-static .cn-review{scroll-snap-align:start;}
+.cn-dialog-btn[disabled]{opacity:.35; cursor:default; transform:none;}
 
 /* Dialog mit der ganzen Bewertung */
 .cn-dialog{width:min(560px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); padding:0; border:0; border-radius:var(--cn-radius-lg); overflow:hidden; background:var(--cn-surface); color:var(--cn-text); box-shadow:0 24px 60px rgba(0,0,0,.28);}
@@ -373,3 +373,71 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 /* Mittelpunkt als Trenner: neben arabisch-indischen Ziffern sieht "·" sonst wie
    eine Null (٠) aus, deshalb mit Luft und gedämpft. */
 .cn-sep{display:inline-block; margin-inline:.35em; opacity:.45; font-weight:400;}
+
+
+/* ---------- Kontrast & Akzente ---------- */
+.cn-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+/* Lime-Textmarker für Schlüsselsätze: schneller überfliegbar */
+.cn-hl{background:linear-gradient(transparent 60%, rgba(218,255,0,.75) 60%, rgba(218,255,0,.75) 92%, transparent 92%); box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+.cn-section p b{font-weight:700;}
+/* Hinweis "kein zugelassener Finanzberater": eigene Farbe, damit er auffällt */
+.cn-notice{display:flex; gap:12px; align-items:flex-start; padding:16px 18px; border-radius:12px; background:#EEF1FC; border:1px solid #AEC0F2; color:var(--cn-text); font-size:15.5px; font-weight:500;}
+.cn-notice svg{color:#3D4FA8; margin-top:.25em;}
+
+/* Dunkler Abschnitt (System) */
+.cn-dark{background:var(--cn-text); color:var(--cn-bg);}
+.cn-dark .cn-h2{color:var(--cn-bg);}
+.cn-dark p{color:rgba(251,251,250,.84);}
+.cn-dark .cn-strong{color:var(--cn-accent);}
+.cn-dark .cn-card{background:#18211F; border-color:#2A3533; color:var(--cn-bg); box-shadow:none;}
+.cn-dark .cn-card b{color:var(--cn-accent);}
+.cn-dark :focus-visible{outline-color:var(--cn-accent);}
+
+/* ---------- 5 Schritte: Weg von "هاد انت" bis "راحة مالية" ----------
+   Desktop: ansteigende Kurve (SVG) mit Punkten darauf, RTL von rechts unten
+   nach links oben. Mobil: senkrechte Zeitleiste. Animation nur transform/opacity. */
+.cn-path{position:relative; margin:clamp(8px,2vw,16px) 0 clamp(32px,5vw,52px); padding:0;}
+.cn-path-svg{display:none;}
+.cn-path-list{position:relative; display:flex; flex-direction:column; gap:12px; padding-inline-start:0;}
+.cn-path-list::before{content:""; position:absolute; inset-inline-start:21px; top:22px; bottom:40px; width:2px; background:linear-gradient(var(--cn-accent), rgba(218,255,0,.35)); transform-origin:top; border-radius:2px;}
+.cn-path-list > li{position:relative; display:flex; align-items:center; gap:14px; min-height:44px;}
+.cn-path-n, .cn-path-you, .cn-path-goal-icon{position:relative; z-index:1; flex:0 0 44px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:18px;}
+.cn-path-n{background:var(--cn-accent); color:var(--cn-on-accent);}
+.cn-path-you{background:var(--cn-text); border:2px dashed rgba(251,251,250,.55);}
+.cn-path-you::after{content:""; width:10px; height:10px; border-radius:50%; background:var(--cn-bg);}
+.cn-path-label{font-weight:600; font-size:16px; color:var(--cn-bg);}
+.cn-path-start .cn-path-label{color:rgba(251,251,250,.75);}
+.cn-path-goal{margin-top:6px; padding:14px 16px 14px 14px; border-radius:var(--cn-radius-md); background:var(--cn-accent); color:var(--cn-on-accent);}
+.cn-path-goal-icon{background:var(--cn-on-accent); color:var(--cn-accent); flex-basis:40px; width:40px; height:40px;}
+.cn-path-goal-text{display:flex; flex-direction:column; line-height:1.5;}
+.cn-path-goal-text b{font-size:18px;}
+.cn-path-goal-text span{font-size:14.5px; opacity:.85;}
+
+@media (min-width:860px){
+  .cn-path{height:360px; margin-top:clamp(24px,3vw,40px);}
+  .cn-path-svg{display:block; position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
+  .cn-path-track{fill:none; stroke:rgba(251,251,250,.18); stroke-width:3; stroke-dasharray:2 10; stroke-linecap:round; vector-effect:non-scaling-stroke;}
+  .cn-path-progress{fill:none; stroke:var(--cn-accent); stroke-width:4; stroke-linecap:round; vector-effect:non-scaling-stroke;}
+  .cn-path-reveal{transform-box:fill-box; transform-origin:right center;}
+  .cn-path-list{position:absolute; inset:0; display:block;}
+  .cn-path-list::before{display:none;}
+  .cn-path-list > li{position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); flex-direction:column; gap:8px; text-align:center; min-height:0;}
+  .cn-path-list > li .cn-path-label{position:absolute; top:calc(100% + 6px); white-space:nowrap; font-size:15px;}
+  .cn-path-list > li > span:first-child{flex:none;}
+  .cn-path-n{width:52px; height:52px; font-size:21px; box-shadow:0 0 0 8px var(--cn-text), 0 10px 30px -6px rgba(218,255,0,.45);}
+  .cn-path-list > li.cn-path-goal{flex-direction:row; gap:12px; padding:14px 14px 14px 16px;}
+  .cn-path-goal{text-align:start; transform:translate(calc(-100% + 30px),-50%) !important; width:270px; margin:0; box-shadow:0 18px 40px -12px rgba(218,255,0,.45);}
+}
+
+/* Animation: Linie wächst, Punkte erscheinen nacheinander */
+.js .cn-path.rv{opacity:1; transform:none;}
+.js .cn-path-list > li{opacity:0; translate:0 12px; transition:opacity 500ms var(--cn-ease), translate 500ms var(--cn-ease); transition-delay:calc(var(--i) * 140ms + 150ms);}
+.js .cn-path.is-in .cn-path-list > li{opacity:1; translate:0 0;}
+.js .cn-path-list::before{transform:scaleY(0); transition:transform 1100ms var(--cn-ease) 150ms;}
+.js .cn-path.is-in .cn-path-list::before{transform:scaleY(1);}
+.js .cn-path-reveal{transform:scaleX(0); transition:transform 1100ms var(--cn-ease) 150ms;}
+.js .cn-path.is-in .cn-path-reveal{transform:scaleX(1);}
+@media (prefers-reduced-motion:reduce){
+  .js .cn-path-list > li{opacity:1; translate:none;}
+  .js .cn-path-list::before, .js .cn-path-reveal{transform:none;}
+}

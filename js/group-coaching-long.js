@@ -1,6 +1,6 @@
 // /group-coaching-long/ – Verkaufsseite Gruppen-Workshop. Kein Framework, keine Abhängigkeiten.
 // 1) Stripe-Link für alle Buchungs-Buttons  2) Scroll-Reveal mit 80ms-Staffel
-// 3) Count-up der großen Zahlen  4) Sticky-CTA mobil  5) Bewertungs-Laufband + Dialog  6) E-Mail-Formular
+// 3) Count-up der großen Zahlen  4) Sticky-CTA mobil  5) Bewertungen (Wisch-Reihe) + Dialog  6) E-Mail-Formular
 (function(){
   'use strict';
 
@@ -22,14 +22,14 @@
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function toAr(n){ return String(n).replace(/\d/g, function(d){ return AR[d]; }); }
 
-  // ---------- 5) Bewertungen: Laufband + Dialog (gleiche Mechanik wie /coaching/) ----------
+  // ---------- 5) Bewertungen: Reihe zum Wischen + Dialog (bewegt sich nicht von selbst) ----------
   // Gleiche Daten wie dort (Name, Text, Datum, Flagge), Reihenfolge bei jedem Aufruf zufällig.
   (function(){
     var reviews = (window.COACHING_REVIEWS || []).slice();
-    var marquee = document.getElementById('cn-marquee');
+    var row = document.getElementById('cn-row');
     var track = document.getElementById('cn-track');
     var dialog = document.getElementById('cn-dialog');
-    if(!marquee || !track || !reviews.length) return;
+    if(!row || !track || !reviews.length) return;
     var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
     var N = reviews.length;
     for(var i = N - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)); var t = reviews[i]; reviews[i] = reviews[k]; reviews[k] = t; }
@@ -88,93 +88,24 @@
       if(Math.abs(dx) >= 60) step(dx > 0 ? 1 : -1);
     }, { passive:true });
 
-    // Ohne Bewegung: kein Laufband, nur waagerecht scrollbar.
-    if(reduced || !track.animate){ marquee.classList.add('is-static'); return; }
-
-    // --- Endlos-Laufband: Web-Animation auf transform (Compositor), Ziehen per JS ---
-    var setWidth = 0, x = 0, anim = null, animDur = 0, paused = false, dragging = false, manual = false;
-    var inertia = 0, suppressClick = false, raf = 0, wheelTimer = null;
-    function speed(){ return window.innerWidth < 760 ? 26 : 30; } // Pixel pro Sekunde
-    function normalize(){ if(setWidth) x = ((x % setWidth) + setWidth) % setWidth; }
-    function apply(){ track.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
-    function currentX(){ return (anim && animDur) ? (((anim.currentTime || 0) % animDur) / animDur) * setWidth : x; }
-    function stopAuto(){ if(anim){ x = currentX(); anim.cancel(); anim = null; apply(); } }
-    function startAuto(){
-      stopAuto();
-      if(!setWidth) return;
-      animDur = setWidth / speed() * 1000;
-      anim = track.animate([{ transform:'translate3d(0,0,0)' }, { transform:'translate3d(' + (-setWidth) + 'px,0,0)' }],
-        { duration: animDur, iterations: Infinity, easing: 'linear' });
-      anim.currentTime = (x / setWidth) * animDur;
-      if(paused) anim.pause();
+    // Pfeil-Buttons (nur Desktop sichtbar): eine Karte weiter. RTL: "weiter" = nach links.
+    var prev = document.getElementById('cn-row-prev'), next = document.getElementById('cn-row-next');
+    function stepRow(dir){
+      var c = track.querySelector('.cn-review');
+      var w = c ? c.offsetWidth + 16 : 320;
+      row.scrollBy({ left: -dir * w, behavior: reduced ? 'auto' : 'smooth' });
     }
-    function layout(){
-      if(anim){ x = currentX(); anim.cancel(); anim = null; }
-      while(track.children.length > N) track.removeChild(track.lastChild);
-      if(!marquee.clientWidth){ setWidth = 0; return; }
-      track.appendChild(card(reviews[0], true));
-      setWidth = track.children[N].offsetLeft - track.children[0].offsetLeft;
-      var need = marquee.clientWidth + track.children[0].offsetWidth + 40, j = 1;
-      while(track.scrollWidth - setWidth < need && j < N){ track.appendChild(card(reviews[j % N], true)); j++; }
-      normalize(); apply();
-      if(!manual) startAuto();
+    function updateNav(){
+      if(!prev) return;
+      var max = row.scrollWidth - row.clientWidth;
+      var pos = Math.abs(row.scrollLeft); // RTL: scrollLeft läuft ins Negative
+      prev.disabled = pos < 4;
+      next.disabled = pos > max - 4;
     }
-    var lastFrame = 0;
-    function manualLoop(now){
-      var dt = Math.min((now - lastFrame) / 1000, 0.05); lastFrame = now;
-      if(!dragging){
-        if(Math.abs(inertia) > speed()){ x += inertia * dt; inertia *= Math.pow(0.92, dt * 60); normalize(); apply(); }
-        else { inertia = 0; manual = false; startAuto(); return; }
-      }
-      raf = requestAnimationFrame(manualLoop);
-    }
-    function beginManual(){ stopAuto(); manual = true; inertia = 0; cancelAnimationFrame(raf); lastFrame = performance.now(); raf = requestAnimationFrame(manualLoop); }
-
-    var startX = 0, lastX = 0, lastT = 0, vel = 0, captured = false;
-    marquee.addEventListener('pointerdown', function(e){
-      if(e.pointerType === 'mouse' && e.button !== 0) return;
-      if(!setWidth) return;
-      dragging = true; captured = false; vel = 0; startX = lastX = e.clientX; lastT = performance.now();
-      beginManual();
-    });
-    marquee.addEventListener('pointermove', function(e){
-      if(!dragging) return;
-      var dx = e.clientX - lastX, now = performance.now();
-      if(!captured && Math.abs(e.clientX - startX) > 6){ captured = true; try{ marquee.setPointerCapture(e.pointerId); }catch(err){} }
-      if(captured){ x -= dx; normalize(); apply(); vel = 0.8 * vel + 0.2 * (-dx / Math.max(now - lastT, 1) * 1000); }
-      lastX = e.clientX; lastT = now;
-    });
-    function end(e){
-      if(!dragging) return;
-      dragging = false;
-      if(captured){
-        inertia = Math.max(-2500, Math.min(2500, vel));
-        suppressClick = true; setTimeout(function(){ suppressClick = false; }, 80);
-        try{ marquee.releasePointerCapture(e.pointerId); }catch(err){}
-      }
-    }
-    marquee.addEventListener('pointerup', end);
-    marquee.addEventListener('pointercancel', end);
-    marquee.addEventListener('click', function(e){ if(suppressClick){ e.stopPropagation(); e.preventDefault(); } }, true);
-    marquee.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ paused = true; if(anim) anim.pause(); } });
-    marquee.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse'){ paused = false; if(anim) anim.play(); } });
-    marquee.addEventListener('focusin', function(e){
-      paused = true;
-      var c = e.target.closest ? e.target.closest('.cn-review') : null;
-      // nur bei Tastatur-Fokus nachschieben; ein Mausklick fokussiert den Button auch
-      if(c && setWidth && !dragging && c.matches(':focus-visible')){ stopAuto(); x = c.offsetLeft - 24; normalize(); apply(); }
-    });
-    marquee.addEventListener('focusout', function(){ paused = false; if(!manual) startAuto(); });
-    marquee.addEventListener('scroll', function(){ marquee.scrollLeft = 0; }, { passive:true });
-    marquee.addEventListener('wheel', function(e){
-      if(Math.abs(e.deltaX) > Math.abs(e.deltaY) && setWidth){
-        stopAuto(); x += e.deltaX; normalize(); apply(); e.preventDefault();
-        clearTimeout(wheelTimer); wheelTimer = setTimeout(function(){ if(!manual && !dragging) startAuto(); }, 250);
-      }
-    }, { passive:false });
-    if(window.ResizeObserver) new ResizeObserver(function(){ layout(); }).observe(marquee);
-    window.addEventListener('load', layout);
-    layout();
+    if(prev){ prev.addEventListener('click', function(){ stepRow(-1); }); next.addEventListener('click', function(){ stepRow(1); }); }
+    row.addEventListener('scroll', updateNav, { passive:true });
+    window.addEventListener('resize', updateNav);
+    updateNav();
   })();
 
   // ---------- 2) Scroll-Reveal ----------
