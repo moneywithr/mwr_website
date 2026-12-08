@@ -33,7 +33,7 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
   text-decoration:none; border:1px solid var(--cn-accent); white-space:nowrap; transition:background .15s ease, transform .15s ease;
 }
 .cn-btn:hover{background:var(--cn-accent-hover);}
-.cn-hero-cta .cn-btn{padding:0 44px; transition:background .5s ease, transform .5s ease;}
+.cn-hero-cta .cn-btn{width:100%; padding:0 44px; border-radius:14px; transition:background .5s ease, transform .5s ease;}
 .cn-btn[disabled], .cn-btn.cn-btn-soon{opacity:.55; cursor:not-allowed;}
 
 /* Hero */
@@ -51,7 +51,7 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 .cn-hero-copy p{margin:0;}
 .cn-hero-copy .cn-p1{font-size:clamp(17px,1.7vw,19px); line-height:1.7; font-weight:600;}
 .cn-hero-copy .cn-p2{font-size:clamp(15.5px,1.4vw,17px); line-height:1.8; color:var(--cn-muted);}
-.cn-hero-cta{margin-top:4px; align-self:stretch; display:flex; justify-content:center;}
+.cn-hero-cta{margin-top:4px; align-self:stretch;}
 
 /* Einstiegs-Animation (einmalig beim Laden, Hero ist ja schon im Blickfeld):
    gleiche Fade-up-mit-Blur-Mechanik wie unser Scroll-Reveal, nur als
