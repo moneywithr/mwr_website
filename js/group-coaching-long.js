@@ -1,6 +1,6 @@
 // /group-coaching-long/ – Verkaufsseite Gruppen-Workshop. Kein Framework, keine Abhängigkeiten.
 // 1) Stripe-Link für alle Buchungs-Buttons  2) Scroll-Reveal mit 80ms-Staffel
-// 3) Count-up der großen Zahlen  4) Sticky-CTA mobil  5) Bewertungen  6) E-Mail-Formular
+// 3) Count-up der großen Zahlen  4) Sticky-CTA mobil  5) Bewertungen (Wisch-Reihe) + Dialog  6) E-Mail-Formular
 (function(){
   'use strict';
 
@@ -22,76 +22,91 @@
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function toAr(n){ return String(n).replace(/\d/g, function(d){ return AR[d]; }); }
 
-  // ---------- 5) Bewertungen: gleiche Daten wie auf /coaching/ (Name, Text, Datum, Flagge) ----------
-  var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
-  var SHOW_FIRST = 6;
-  var grid = document.getElementById('cn-reviews');
-  var toggle = document.getElementById('cn-reviews-toggle');
-  var reviews = window.COACHING_REVIEWS || [];
+  // ---------- 5) Bewertungen: Reihe zum Wischen + Dialog (bewegt sich nicht von selbst) ----------
+  // Gleiche Daten wie dort (Name, Text, Datum, Flagge), Reihenfolge bei jedem Aufruf zufällig.
+  (function(){
+    var reviews = (window.COACHING_REVIEWS || []).slice();
+    var row = document.getElementById('cn-row');
+    var track = document.getElementById('cn-track');
+    var dialog = document.getElementById('cn-dialog');
+    if(!row || !track || !reviews.length) return;
+    var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
+    var N = reviews.length;
+    for(var i = N - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)); var t = reviews[i]; reviews[i] = reviews[k]; reviews[k] = t; }
 
-  function fmtDate(iso){ var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+    function fmtDate(iso){ var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
 
-  if(grid && reviews.length){
-    reviews.forEach(function(r, i){
-      var card = document.createElement('article');
-      card.className = 'cn-review cn-card rv';
-      if(i >= SHOW_FIRST) card.hidden = true;
-
-      var text = document.createElement('p');
-      text.className = 'cn-review-text';
-      text.dir = 'auto';
-      text.textContent = r.text.trim();
-      card.appendChild(text);
-
-      if(r.text.trim().length > 260){
-        card.classList.add('is-clamped');
-        var more = document.createElement('button');
-        more.type = 'button';
-        more.className = 'cn-link-btn';
-        more.textContent = 'اقرأ كامل';
-        more.setAttribute('aria-expanded', 'false');
-        more.addEventListener('click', function(){
-          var open = card.classList.toggle('is-clamped') === false;
-          more.textContent = open ? 'أقل' : 'اقرأ كامل';
-          more.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        card.appendChild(more);
-      }
-
-      var foot = document.createElement('div');
-      foot.className = 'cn-review-foot';
-      var name = document.createElement('span');
-      name.className = 'cn-review-name';
-      name.dir = 'auto';
-      name.textContent = r.name;
-      var date = document.createElement('span');
-      date.className = 'cn-review-date';
-      date.dir = 'ltr';
-      date.textContent = fmtDate(r.date);
-      var flag = document.createElement('img');
-      flag.className = 'cn-review-flag';
-      flag.src = '/img/flags/' + r.country + '.svg';
-      flag.alt = COUNTRY[r.country] || '';
-      flag.width = 22; flag.height = 15;
-      flag.loading = 'lazy';
-      foot.append(name, date, flag);
-      card.appendChild(foot);
-
-      grid.appendChild(card);
-    });
-
-    if(toggle && reviews.length > SHOW_FIRST){
-      toggle.hidden = false;
-      toggle.textContent = 'شوف كل التقييمات (' + toAr(reviews.length) + ')';
-      toggle.addEventListener('click', function(){
-        var hidden = grid.querySelectorAll('.cn-review[hidden]');
-        hidden.forEach(function(c){ c.hidden = false; c.classList.add('is-in'); });
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.hidden = true;
-        if(hidden[0]){ hidden[0].setAttribute('tabindex','-1'); hidden[0].focus(); }
-      });
+    function card(r, dup){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cn-review cn-card';
+      if(dup){ b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
+      else b.setAttribute('aria-label', 'تقييم ' + r.name + '، اضغط لتقرأه كامل');
+      var p = document.createElement('p');
+      p.className = 'cn-review-text'; p.dir = 'auto'; p.textContent = r.text.trim();
+      var foot = document.createElement('span'); foot.className = 'cn-review-foot';
+      var who = document.createElement('span'); who.className = 'cn-review-who';
+      var n = document.createElement('span'); n.className = 'cn-review-name'; n.dir = 'auto'; n.textContent = r.name;
+      var d = document.createElement('span'); d.className = 'cn-review-date'; d.dir = 'ltr'; d.textContent = fmtDate(r.date);
+      var img = document.createElement('img'); img.className = 'cn-review-flag'; img.src = '/img/flags/' + r.country + '.svg';
+      img.alt = COUNTRY[r.country] || ''; img.width = 30; img.height = 20; img.loading = 'lazy';
+      who.append(n, d); foot.append(who, img); b.append(p, foot);
+      b.addEventListener('click', function(){ show(r); });
+      return b;
     }
-  }
+    reviews.forEach(function(r){ track.appendChild(card(r, false)); });
+
+    // --- Dialog ---
+    var openReview = null;
+    var dName = document.getElementById('cn-dialog-name'), dText = document.getElementById('cn-dialog-text');
+    var dDate = document.getElementById('cn-dialog-date'), dFlag = document.getElementById('cn-dialog-flag');
+    function fill(r){
+      dName.textContent = r.name; dText.textContent = r.text.trim(); dDate.textContent = fmtDate(r.date);
+      dFlag.src = '/img/flags/' + r.country + '.svg'; dFlag.alt = COUNTRY[r.country] || '';
+      var body = dialog.querySelector('.cn-dialog-body'); if(body) body.scrollTop = 0;
+    }
+    function show(r){
+      openReview = r; fill(r);
+      if(dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+    }
+    function step(delta){ var i = reviews.indexOf(openReview); openReview = reviews[(i + delta + N) % N]; fill(openReview); }
+    document.getElementById('cn-dialog-prev').addEventListener('click', function(){ step(-1); });
+    document.getElementById('cn-dialog-next').addEventListener('click', function(){ step(1); });
+    document.getElementById('cn-dialog-close').addEventListener('click', function(){ dialog.close(); });
+    dialog.addEventListener('click', function(e){ if(e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function(){ openReview = null; });
+    // RTL: Pfeil links = nächste Bewertung
+    dialog.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      step(e.key === 'ArrowLeft' ? 1 : -1); e.preventDefault();
+    });
+    var touchX = null;
+    dialog.addEventListener('touchstart', function(e){ touchX = e.touches[0].clientX; }, { passive:true });
+    dialog.addEventListener('touchend', function(e){
+      if(touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if(Math.abs(dx) >= 60) step(dx > 0 ? 1 : -1);
+    }, { passive:true });
+
+    // Pfeil-Buttons (nur Desktop sichtbar): eine Karte weiter. RTL: "weiter" = nach links.
+    var prev = document.getElementById('cn-row-prev'), next = document.getElementById('cn-row-next');
+    function stepRow(dir){
+      var c = track.querySelector('.cn-review');
+      var w = c ? c.offsetWidth + 16 : 320;
+      row.scrollBy({ left: -dir * w, behavior: reduced ? 'auto' : 'smooth' });
+    }
+    function updateNav(){
+      if(!prev) return;
+      var max = row.scrollWidth - row.clientWidth;
+      var pos = Math.abs(row.scrollLeft); // RTL: scrollLeft läuft ins Negative
+      prev.disabled = pos < 4;
+      next.disabled = pos > max - 4;
+    }
+    if(prev){ prev.addEventListener('click', function(){ stepRow(-1); }); next.addEventListener('click', function(){ stepRow(1); }); }
+    row.addEventListener('scroll', updateNav, { passive:true });
+    window.addEventListener('resize', updateNav);
+    updateNav();
+  })();
 
   // ---------- 2) Scroll-Reveal ----------
   // Jedes .rv wird beobachtet; was im selben Durchlauf sichtbar wird, erscheint
