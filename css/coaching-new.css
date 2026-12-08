@@ -18,33 +18,21 @@ body.coaching-new-page.lang-ar{font-family:'IBM Plex Sans Arabic','IBM Plex Sans
 body.coaching-new-page *{box-sizing:border-box;}
 body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;}
 
-/* Nav: eigene schlanke Leiste statt der Pillen-Banner des Hauptsystems,
-   damit sie zur neuen, klareren Optik der Referenz passt. */
-.cn-nav{
-  position:sticky; top:0; z-index:40; background:rgba(251,251,250,.92); backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--cn-border);
-}
-.cn-nav-inner{max-width:1160px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+/* Markenname im Footer nutzt weiterhin diese Klasse, die eigentliche
+   Nav-Leiste ist der Pillen-Banner des Hauptsystems (.top-banner in
+   style.css), ohne Sprachumschalter. */
 .cn-nav-title{font-weight:600; font-size:16px; color:var(--cn-text); text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.cn-nav-links{display:flex; align-items:center; gap:22px; flex:1; min-width:0; justify-content:center;}
-.cn-nav-links a{color:var(--cn-muted); text-decoration:none; font-size:15px; font-weight:500; white-space:nowrap;}
-.cn-nav-links a:hover{color:var(--cn-text);}
-.cn-nav-end{display:flex; align-items:center; gap:14px; flex:0 0 auto;}
-@media (max-width:860px){ .cn-nav-links{display:none;} }
 @media (max-width:480px){
-  .cn-nav-inner{gap:10px; padding:0 14px;}
   .cn-nav-title{font-size:12.5px; max-width:46vw;}
-  .cn-btn.cn-btn-sm{padding:0 18px; font-size:13px; height:38px;}
 }
 
-/* Buttons: eine einzige Form, lime, im Nav/Hero/Buchungsblock wiederholt. */
+/* Buttons: eine einzige Form, lime, im Hero/Buchungsblock wiederholt. */
 .cn-btn{
   display:inline-flex; align-items:center; justify-content:center; gap:8px; height:50px; padding:0 28px;
   border-radius:10px; background:var(--cn-accent); color:#12160A; font-family:inherit; font-weight:700; font-size:16px;
   text-decoration:none; border:1px solid var(--cn-accent); white-space:nowrap; transition:background .15s ease, transform .15s ease;
 }
 .cn-btn:hover{background:var(--cn-accent-hover);}
-.cn-btn.cn-btn-sm{height:40px; padding:0 18px; font-size:14px; border-radius:8px;}
 .cn-hero-cta .cn-btn{padding:0 44px; transition:background .5s ease, transform .5s ease;}
 .cn-btn[disabled], .cn-btn.cn-btn-soon{opacity:.55; cursor:not-allowed;}
 
