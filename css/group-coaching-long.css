@@ -445,3 +445,99 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
   .js .cn-path-list > li{opacity:1; translate:none;}
   .js .cn-path-list::before, .js .cn-path-reveal{transform:none;}
 }
+
+/* =====================================================================
+   v7: mehr Farbe & Bewegung (dunkler Hero mit Lime-Glow, farbige Wörter,
+   Glanz-Buttons, pulsierende Schritte, Geschenk-Box). Nur transform/opacity
+   animiert; bei reduced motion greift der Block weiter oben (animation:none).
+   ===================================================================== */
+:root{ --cn-ink:#0E1514; --cn-lime-ink:#4F6B00; }
+
+/* farbige Schlüsselwörter: Lime-Schrift auf Dunkel, dunkles Oliv auf Hell (Kontrast) */
+.cn-accent-word{color:var(--cn-accent); text-shadow:0 0 28px rgba(218,255,0,.35);}
+.cn-accent-ink{color:var(--cn-lime-ink);}
+.cn-dark .cn-accent-ink{color:var(--cn-accent);}
+
+/* Banner + Hero dunkel, mit Raster und Lime-Glow */
+.top-banner{position:relative; z-index:2; background:transparent; padding-bottom:0;}
+body.gcl-page{background:var(--cn-ink);}
+body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
+.top-banner-inner{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); box-shadow:none;}
+.top-banner .brand-name{color:var(--cn-bg);}
+.cn-hero-dark{position:relative; overflow:hidden; isolation:isolate; background:var(--cn-ink); color:var(--cn-bg); margin-top:-64px; padding-top:calc(64px + clamp(56px,9vw,110px)); padding-bottom:clamp(64px,9vw,112px);}
+.cn-hero-dark::before{content:""; position:absolute; inset:0; z-index:-2;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px; -webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 30%,#000 30%,transparent 75%); mask-image:radial-gradient(ellipse 80% 70% at 70% 30%,#000 30%,transparent 75%);}
+.cn-hero-dark::after{content:""; position:absolute; z-index:-1; width:min(720px,120vw); aspect-ratio:1; inset-inline-start:-18%; top:-38%;
+  background:radial-gradient(circle,rgba(218,255,0,.28) 0%,rgba(218,255,0,.08) 40%,transparent 68%); filter:blur(10px); animation:cn-float 14s ease-in-out infinite alternate;}
+@keyframes cn-float{from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(-6%,10%,0) scale(1.12);}}
+.cn-hero-dark .cn-h1{font-size:clamp(36px,8vw,72px); line-height:1.25; max-width:16ch;}
+.cn-hero-dark .cn-lead{font-size:clamp(20px,2.4vw,26px); color:var(--cn-bg);}
+.cn-hero-dark .cn-hero-copy p:not(.cn-lead){color:rgba(251,251,250,.78);}
+.cn-hero-dark .cn-proof li{color:var(--cn-bg);}
+.cn-hero-dark .cn-facts li{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14); color:var(--cn-bg);}
+.cn-hero-dark .cn-facts span{color:rgba(251,251,250,.65);}
+.cn-hero-dark .cn-facts b{color:var(--cn-accent);}
+.cn-hero-dark .cn-cta-note{color:rgba(251,251,250,.7);}
+.cn-hero-dark :focus-visible{outline-color:var(--cn-accent);}
+
+/* Hero-Einstieg: Zeile für Zeile */
+.js .cn-hero-in{opacity:0; transform:translateY(18px); animation:cn-rise 700ms var(--cn-ease) forwards; animation-delay:var(--d,0ms);}
+@keyframes cn-rise{to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion:reduce){ .js .cn-hero-in{opacity:1; transform:none;} }
+
+/* Buttons: Lichtstreifen, der regelmäßig drüberläuft */
+.cn-btn{position:relative; overflow:hidden; isolation:isolate;}
+.cn-btn::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%); transform:translateX(-120%); animation:cn-shine 4.5s ease-in-out infinite;}
+@keyframes cn-shine{0%,60%{transform:translateX(120%);} 85%,100%{transform:translateX(-120%);}}
+.cn-hero-dark .cn-btn, .cn-final .cn-btn{box-shadow:0 0 0 1px rgba(218,255,0,.5), 0 12px 40px -8px rgba(218,255,0,.45);}
+
+/* Problem-Liste: Lime-Kante beim Drüberfahren */
+.cn-pains li{transition:border-color var(--cn-fast) ease-out, transform var(--cn-fast) ease-out;}
+@media (hover:hover){ .cn-pains li:hover{border-color:var(--cn-tint-border); transform:translateX(-4px);} }
+.cn-pains svg{color:var(--cn-lime-ink); opacity:1;}
+.cn-callout p + p{margin-top:.9em;}
+
+/* Kosten-Abschnitt: "كل يوم." groß und fett */
+.cn-every-day{font-weight:800; font-size:1.25em; color:var(--cn-ink); background:var(--cn-accent); padding:0 .3em; border-radius:6px;}
+.cn-cost .cn-lead-xl{color:var(--cn-lime-ink);}
+.cn-stat{transition:transform var(--cn-fast) ease-out, box-shadow var(--cn-fast) ease-out;}
+@media (hover:hover){ .cn-stat:hover{transform:translateY(-3px); box-shadow:var(--cn-shadow-md);} }
+.cn-stat-hi{position:relative; overflow:hidden; box-shadow:0 18px 40px -16px rgba(74,99,0,.55);}
+.cn-stat-hi::before{content:""; position:absolute; width:220px; height:220px; inset-inline-end:-80px; top:-90px; border-radius:50%; background:radial-gradient(circle,rgba(218,255,0,.35),transparent 65%); animation:cn-pulse-glow 3.2s ease-in-out infinite;}
+@keyframes cn-pulse-glow{0%,100%{opacity:.5; transform:scale(.9);} 50%{opacity:1; transform:scale(1.1);}}
+
+/* System-Abschnitt: Glow im Hintergrund */
+.cn-glow{position:relative; overflow:hidden; isolation:isolate;}
+.cn-glow::before{content:""; position:absolute; z-index:-1; width:900px; height:900px; inset-inline-end:-300px; bottom:-500px; border-radius:50%; background:radial-gradient(circle,rgba(218,255,0,.14),transparent 62%); animation:cn-float 16s ease-in-out infinite alternate;}
+
+/* 5 Schritte: "هاد انت" pulsiert, Ziel leuchtet, Zahlen ploppen rein */
+.cn-path-you{animation:cn-ring 2.2s ease-out infinite;}
+@keyframes cn-ring{0%{box-shadow:0 0 0 0 rgba(218,255,0,.55);} 100%{box-shadow:0 0 0 16px rgba(218,255,0,0);}}
+.js .cn-path-list > li .cn-path-n{transform:scale(.4); transition:transform 600ms cubic-bezier(.34,1.56,.64,1); transition-delay:calc(var(--i) * 140ms + 250ms);}
+.js .cn-path.is-in .cn-path-list > li .cn-path-n{transform:scale(1);}
+.cn-path-goal{animation:cn-goal-glow 3s ease-in-out infinite;}
+@keyframes cn-goal-glow{0%,100%{box-shadow:0 10px 30px -12px rgba(218,255,0,.35);} 50%{box-shadow:0 14px 50px -6px rgba(218,255,0,.7);}}
+@media (min-width:860px){ .cn-path-n{transition:transform 600ms cubic-bezier(.34,1.56,.64,1), box-shadow var(--cn-fast);} .cn-path-step:hover .cn-path-n{transform:scale(1.12) !important;} }
+.cn-dark .cn-card{transition:transform var(--cn-fast) ease-out, border-color var(--cn-fast) ease-out;}
+@media (hover:hover){ .cn-dark .cn-card:hover{border-color:rgba(218,255,0,.45);} }
+
+/* Sitzungen: Nummer dreht leicht beim Hover */
+.cn-session-n{transition:transform 300ms cubic-bezier(.34,1.56,.64,1);}
+@media (hover:hover){ .cn-sessions li:hover .cn-session-n{transform:rotate(-8deg) scale(1.08);} }
+
+/* Preis-Karte: Lime-Rahmen */
+.cn-price-card{border:2px solid var(--cn-accent); box-shadow:0 0 0 6px rgba(218,255,0,.18), var(--cn-shadow-md);}
+
+/* Geschenk-Box */
+.cn-gift{display:flex; gap:14px; align-items:flex-start; padding:16px 18px; border-radius:14px; background:var(--cn-ink); color:var(--cn-bg); line-height:1.7; font-size:15.5px;}
+.cn-gift b{color:var(--cn-accent);}
+.cn-gift-icon{flex:0 0 40px; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--cn-accent); color:var(--cn-ink); animation:cn-wiggle 3.5s ease-in-out infinite;}
+@keyframes cn-wiggle{0%,82%,100%{transform:rotate(0);} 86%{transform:rotate(-12deg);} 90%{transform:rotate(10deg);} 94%{transform:rotate(-6deg);}}
+
+/* Abschluss: Glow */
+.cn-final{position:relative; overflow:hidden; isolation:isolate;}
+.cn-final::before{content:""; position:absolute; z-index:-1; width:600px; height:600px; inset-inline-start:-200px; top:-300px; border-radius:50%; background:radial-gradient(circle,rgba(218,255,0,.22),transparent 65%); animation:cn-float 12s ease-in-out infinite alternate;}
+
+/* Lesefortschritt oben (Lime) */
+.cn-progress{position:fixed; inset-inline:0; top:0; height:3px; z-index:60; background:var(--cn-accent); transform-origin:right; transform:scaleX(0); pointer-events:none;}
