@@ -145,8 +145,6 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-pains{margin-top:24px; display:flex; flex-direction:column; gap:10px;}
 .cn-pains li{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:12px; line-height:1.7;}
 .cn-pains svg{width:16px; height:16px; margin-top:.45em; color:var(--cn-text); opacity:.55;}
-.cn-callout{margin-top:32px !important; padding:22px 24px; border-inline-start:4px solid var(--cn-accent); background:var(--cn-tint); border-radius:4px 12px 12px 4px; font-size:clamp(17px,1.9vw,19px); line-height:1.8;}
-[dir="rtl"] .cn-callout{border-radius:12px 4px 4px 12px;}
 
 /* ---------- 3. Große Zahlen ---------- */
 .cn-num{font-variant-numeric:tabular-nums; font-weight:700;}
@@ -453,7 +451,6 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-pains li{transition:border-color var(--cn-fast) ease-out, transform var(--cn-fast) ease-out;}
 @media (hover:hover){ .cn-pains li:hover{border-color:var(--cn-tint-border); transform:translateX(-4px);} }
 .cn-pains svg{color:var(--cn-lime-ink); opacity:1;}
-.cn-callout p + p{margin-top:.9em;}
 
 /* Kosten-Abschnitt: "كل يوم." groß und fett */
 .cn-every-day{font-weight:800; font-size:1.3em; color:var(--cn-ink);}
@@ -539,56 +536,47 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-calc-day b{font-size:clamp(64px,12vw,104px);}
 
 /* =====================================================================
-   v9: 5 Schritte als Prozess (Desktop: waagrecht, Mobil: senkrecht)
+   v10: 5 Schritte als Prozess, nur Nummern (überall waagrecht)
    ===================================================================== */
-.cn-proc{margin:clamp(12px,2vw,20px) 0 clamp(36px,5vw,56px); display:flex; flex-direction:column; gap:18px;}
-.cn-proc-end{display:flex; align-items:center; gap:12px; font-weight:600;}
-.cn-proc-start{color:rgba(251,251,250,.75);}
-.cn-proc-dot{width:44px; height:44px; flex:0 0 44px; border-radius:50%; border:2px dashed rgba(251,251,250,.55); display:grid; place-items:center; animation:cn-ring 2.2s ease-out infinite;}
-.cn-proc-dot::after{content:""; width:10px; height:10px; border-radius:50%; background:var(--cn-bg);}
-.cn-proc-goal{align-self:stretch; padding:16px 18px; border-radius:var(--cn-radius-md); background:var(--cn-accent); color:var(--cn-on-accent); animation:cn-goal-glow 3s ease-in-out infinite; line-height:1.6;}
-.cn-proc-goal b{display:block; font-size:18px;}
-.cn-proc-flag{flex:0 0 44px; width:44px; height:44px; border-radius:50%; background:var(--cn-on-accent); color:var(--cn-accent); display:grid; place-items:center;}
 @keyframes cn-goal-glow{0%,100%{box-shadow:0 10px 30px -12px rgba(218,255,0,.35);} 50%{box-shadow:0 14px 50px -6px rgba(218,255,0,.7);}}
-
-.cn-proc-track{position:relative;}
-.cn-proc-line{position:absolute; inset-inline-start:21px; top:8px; bottom:8px; width:2px; background:rgba(251,251,250,.14); border-radius:2px;}
-.cn-proc-line-fill{position:absolute; inset:0; background:var(--cn-accent); transform-origin:top; border-radius:2px; box-shadow:0 0 12px rgba(218,255,0,.6);}
-.cn-proc-list{position:relative; display:flex; flex-direction:column; gap:14px;}
-.cn-proc-step{display:flex; gap:16px; align-items:flex-start;}
-.cn-proc-n{position:relative; z-index:1; flex:0 0 44px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--cn-accent); color:var(--cn-on-accent); font-weight:600; font-size:18px; box-shadow:0 0 0 6px var(--cn-ink), 0 8px 24px -6px rgba(218,255,0,.5);}
-.cn-proc-body{flex:1; padding:16px 18px; border-radius:var(--cn-radius-md); background:#18211F; border:1px solid #2A3533; transition:border-color var(--cn-fast), transform var(--cn-fast);}
-.cn-proc-body h3{font-size:17.5px; color:var(--cn-bg); margin-bottom:4px;}
-.cn-dark .cn-proc-body p{font-size:15px; line-height:1.7; color:rgba(251,251,250,.72);}
-@media (hover:hover){ .cn-proc-step:hover .cn-proc-body{border-color:rgba(218,255,0,.5); transform:translateY(-3px);} }
-
-@media (min-width:900px){
-  .cn-proc-line{inset-inline:10%; top:25px; bottom:auto; width:auto; height:2px;}
-  .cn-proc-line-fill{transform-origin:right;}
-  .cn-proc-line::after{content:""; position:absolute; top:50%; right:0; width:10px; height:10px; margin:-5px -5px 0 0; border-radius:50%; background:#fff; box-shadow:0 0 14px 4px rgba(218,255,0,.9); animation:cn-travel 3.6s ease-in-out infinite; animation-delay:1.6s; opacity:0;}
-  .cn-proc-list{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px;}
-  .cn-proc-step{flex-direction:column; align-items:center; gap:14px; text-align:center;}
-  .cn-proc-n{width:52px; height:52px; flex-basis:52px; font-size:21px; box-shadow:0 0 0 8px var(--cn-ink), 0 10px 30px -6px rgba(218,255,0,.5);}
-  .cn-proc-body{width:100%; padding:18px 16px;}
-  .cn-proc-goal{align-self:flex-end; max-width:420px;}
-}
+.cn-proc{margin:clamp(16px,3vw,32px) 0 clamp(36px,5vw,56px);}
+.cn-proc-track{position:relative; padding-bottom:30px;}
+.cn-proc-list{position:relative; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); align-items:start;}
+.cn-proc-step{position:relative; display:flex; flex-direction:column; align-items:center; gap:10px;}
+.cn-proc-n, .cn-proc-dot, .cn-proc-flag{position:relative; z-index:1; width:clamp(36px,6vw,60px); height:clamp(36px,6vw,60px); border-radius:50%; display:grid; place-items:center;}
+.cn-proc-n{background:var(--cn-accent); color:var(--cn-on-accent); font-weight:700; font-size:clamp(16px,2.4vw,24px); box-shadow:0 0 0 clamp(4px,1vw,8px) var(--cn-ink), 0 10px 30px -6px rgba(218,255,0,.5);}
+.cn-proc-dot{background:var(--cn-ink); border:2px dashed rgba(251,251,250,.55); animation:cn-ring 2.2s ease-out infinite;}
+.cn-proc-dot::after{content:""; width:10px; height:10px; border-radius:50%; background:var(--cn-bg);}
+.cn-proc-flag{background:var(--cn-on-accent); color:var(--cn-accent); border:2px solid var(--cn-accent); box-shadow:0 0 0 clamp(4px,1vw,8px) var(--cn-ink); animation:cn-goal-glow 3s ease-in-out infinite;}
+.cn-proc-label{position:absolute; top:calc(100% + 8px); white-space:nowrap; font-size:clamp(12px,1.6vw,15px); font-weight:600; color:rgba(251,251,250,.75);}
+.cn-proc-goal-step .cn-proc-label{color:var(--cn-accent);}
+.cn-proc-line{position:absolute; top:clamp(18px,3vw,30px); inset-inline:calc(100% / 14); height:2px; background:rgba(251,251,250,.14); border-radius:2px;}
+.cn-proc-line-fill{position:absolute; inset:0; background:var(--cn-accent); transform-origin:right; border-radius:2px; box-shadow:0 0 12px rgba(218,255,0,.6);}
+.cn-proc-line::after{content:""; position:absolute; top:50%; right:0; width:10px; height:10px; margin:-5px -5px 0 0; border-radius:50%; background:#fff; box-shadow:0 0 14px 4px rgba(218,255,0,.9); animation:cn-travel 3.6s ease-in-out infinite; animation-delay:1.6s; opacity:0;}
 @keyframes cn-travel{0%{right:0; opacity:0;} 10%{opacity:1;} 90%{opacity:1;} 100%{right:100%; opacity:0;}}
+@media (hover:hover){ .cn-proc-n{transition:transform 300ms cubic-bezier(.34,1.56,.64,1);} .cn-proc-step:hover .cn-proc-n{transform:translateY(-4px) scale(1.08);} }
+.cn-proc-goal{margin-top:18px; padding:14px 18px; border-radius:12px; background:rgba(218,255,0,.08); border:1px solid rgba(218,255,0,.25); max-width:var(--cn-measure); color:var(--cn-bg);}
+.cn-dark .cn-proc-goal{color:var(--cn-bg);}
+.cn-proc-goal b{color:var(--cn-accent);}
 
-/* Ablauf: Linie füllt sich, Schritte kommen nacheinander, Zahlen ploppen */
+/* Ablauf: Linie füllt sich, Nummern ploppen nacheinander */
 .js .cn-proc.rv{opacity:1; transform:none;}
-.js .cn-proc-line-fill{transform:scaleY(0); transition:transform 1400ms var(--cn-ease) 200ms;}
-@media (min-width:900px){ .js .cn-proc-line-fill{transform:scaleX(0);} }
+.js .cn-proc-line-fill{transform:scaleX(0); transition:transform 1400ms var(--cn-ease) 200ms;}
 .js .cn-proc.is-in .cn-proc-line-fill{transform:none;}
-.js .cn-proc-step, .js .cn-proc-end{opacity:0; translate:0 14px; transition:opacity 500ms var(--cn-ease), translate 500ms var(--cn-ease); transition-delay:calc(var(--i,0) * 180ms + 150ms);}
-.js .cn-proc-goal{--i:6;}
-.js .cn-proc.is-in .cn-proc-step, .js .cn-proc.is-in .cn-proc-end{opacity:1; translate:0 0;}
-.js .cn-proc-n{scale:.4; transition:scale 600ms cubic-bezier(.34,1.56,.64,1); transition-delay:calc(var(--i) * 180ms + 300ms);}
-.js .cn-proc.is-in .cn-proc-n{scale:1;}
+.js .cn-proc-step{opacity:0; scale:.5; transition:opacity 450ms var(--cn-ease), scale 600ms cubic-bezier(.34,1.56,.64,1); transition-delay:calc(var(--i) * 170ms + 150ms);}
+.js .cn-proc.is-in .cn-proc-step{opacity:1; scale:1;}
 @media (prefers-reduced-motion:reduce){
   .js .cn-proc-line-fill{transform:none !important;}
-  .js .cn-proc-step, .js .cn-proc-end{opacity:1; translate:none;}
-  .js .cn-proc-n{scale:1;}
+  .js .cn-proc-step{opacity:1; scale:1;}
 }
-.cn-hero-dark .cn-hero-copy .cn-hero-goal{color:var(--cn-bg); font-weight:600; display:flex; gap:10px; align-items:center;}
-.cn-hero-goal::before{content:""; flex:0 0 8px; width:8px; height:8px; border-radius:2px; background:var(--cn-accent);}
+
+/* "وبصراحة؟": ohne Box, als ruhiger, etwas größerer Absatz */
+.cn-frank{margin-top:32px !important; font-size:clamp(18px,2vw,21px); line-height:1.85; font-weight:500;}
+.cn-frank b{display:block; font-size:1.15em; margin-bottom:4px; color:var(--cn-lime-ink);}
+
+/* Ergebnis-Satz im Hero: eigene Box mit Lime-Rand und Glow, keine Aufzählung */
+.cn-hero-dark .cn-hero-copy .cn-hero-goal{align-self:flex-start; display:inline-flex; gap:12px; align-items:center; margin:6px 0; padding:12px 18px 12px 20px; border-radius:14px; color:var(--cn-bg); font-weight:600; font-size:clamp(16.5px,1.9vw,19px); line-height:1.55;
+  background:linear-gradient(135deg,rgba(218,255,0,.16),rgba(218,255,0,.04)); border:1px solid rgba(218,255,0,.45); box-shadow:0 0 0 4px rgba(218,255,0,.06), 0 12px 32px -14px rgba(218,255,0,.55); animation:cn-goal-glow 3.2s ease-in-out infinite;}
+.cn-hero-goal b{color:var(--cn-accent);}
+.cn-hero-goal-icon{flex:0 0 34px; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--cn-accent); color:var(--cn-on-accent);}
 .cn-hero-copy{gap:10px;}
