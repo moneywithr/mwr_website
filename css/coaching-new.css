@@ -51,7 +51,7 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 .cn-hero-copy p{margin:0;}
 .cn-hero-copy .cn-p1{font-size:clamp(17px,1.7vw,19px); line-height:1.7; font-weight:600;}
 .cn-hero-copy .cn-p2{font-size:clamp(15.5px,1.4vw,17px); line-height:1.8; color:var(--cn-muted);}
-.cn-hero-cta{margin-top:4px;}
+.cn-hero-cta{margin-top:4px; align-self:stretch; display:flex; justify-content:center;}
 
 /* Einstiegs-Animation (einmalig beim Laden, Hero ist ja schon im Blickfeld):
    gleiche Fade-up-mit-Blur-Mechanik wie unser Scroll-Reveal, nur als
