@@ -175,6 +175,19 @@
     }).observe(hero);
   }
 
+  // ---------- 7) Lesefortschritt (Lime-Linie oben) ----------
+  var bar = document.getElementById('cn-progress');
+  if(bar && !reduced){
+    var ticking = false;
+    var paint = function(){
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(scrollY / h, 1) : 0) + ')';
+      ticking = false;
+    };
+    addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(paint); } }, { passive:true });
+    paint();
+  }
+
   // ---------- 6) E-Mail (Brevo): kurze Prüfung vor dem Absenden ----------
   var form = document.querySelector('.cn-email');
   if(form){
