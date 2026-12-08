@@ -589,6 +589,9 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
   .js .cn-proc-step, .js .cn-proc-end{opacity:1; translate:none;}
   .js .cn-proc-n{scale:1;}
 }
-.cn-hero-dark .cn-hero-copy .cn-hero-goal{color:var(--cn-bg); font-weight:600; display:flex; gap:10px; align-items:center;}
-.cn-hero-goal::before{content:""; flex:0 0 8px; width:8px; height:8px; border-radius:2px; background:var(--cn-accent);}
+/* Ergebnis-Satz im Hero: eigene Box mit Lime-Rand und Glow, keine Aufzählung */
+.cn-hero-dark .cn-hero-copy .cn-hero-goal{align-self:flex-start; display:inline-flex; gap:12px; align-items:center; margin:6px 0; padding:12px 18px 12px 20px; border-radius:14px; color:var(--cn-bg); font-weight:600; font-size:clamp(16.5px,1.9vw,19px); line-height:1.55;
+  background:linear-gradient(135deg,rgba(218,255,0,.16),rgba(218,255,0,.04)); border:1px solid rgba(218,255,0,.45); box-shadow:0 0 0 4px rgba(218,255,0,.06), 0 12px 32px -14px rgba(218,255,0,.55); animation:cn-goal-glow 3.2s ease-in-out infinite;}
+.cn-hero-goal b{color:var(--cn-accent);}
+.cn-hero-goal-icon{flex:0 0 34px; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--cn-accent); color:var(--cn-on-accent);}
 .cn-hero-copy{gap:10px;}
