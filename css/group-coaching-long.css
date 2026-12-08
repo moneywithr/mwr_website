@@ -1,342 +1,347 @@
-/* Gruppencoaching-Neudesign (versteckte Testseite /coaching-new/).
-   Struktur und Bewegung 1:1 von einer externen Workshop-Landingpage über-
-   nommen (Hero mit Orbit-Animation, Vergleichstabelle, Flip-Karten, Über-
-   mich-Karte mit Kennzahlen, Buchungsbox, FAQ), nur die Farben sind eigene:
-   weiß/schwarz wie die Referenz, aber ihr Tannengrün-Akzent ist ersetzt durch
-   das knallige Lime der Marke (--mint in style.css) als einzige Akzentfarbe.
-   Eigene Namensräume (cn-*), damit nichts mit dem Rest der Seite kollidiert. */
+/* /group-coaching-long/ – Verkaufsseite Gruppen-Workshop (Arabisch, RTL, mobile first).
+   Eigenständig: lädt style.css bewusst NICHT (3.400 Zeilen, Arabisch dort mit
+   font-display:block). Design-Tokens 1:1 aus der bisherigen cn-*-Seite
+   übernommen (Farben, Schrift, Button- und Kartenform), hier als Variablen. */
 
-body.coaching-new-page{
-  --cn-bg:#FBFBFA; --cn-surface:#FFFFFF; --cn-subtle:#F3F4F2; --cn-border:#E4E6E3;
-  --cn-text:#0E1514; --cn-muted:#5C6664;
-  --cn-accent:#DAFF00; --cn-accent-hover:#C2E600; --cn-tint:#F8FFE0; --cn-tint-border:#E4F2B0;
-  --cn-radius-lg:28px; --cn-radius-md:16px;
-  background:var(--cn-bg); color:var(--cn-text);
-  font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif;
+/* ---------- Schriften (selbst gehostet, swap) ---------- */
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/ibm-plex-sans-arabic-400.woff2') format('woff2');}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/ibm-plex-sans-arabic-600.woff2') format('woff2');}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/ibm-plex-sans-arabic-700.woff2') format('woff2');}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;}
+
+/* ---------- Design-Tokens ---------- */
+:root{
+  /* Farben (aus der früheren /coaching-new/-Vorschau) */
+  --cn-bg:#FBFBFA;
+  --cn-surface:#FFFFFF;
+  --cn-subtle:#F3F4F2;
+  --cn-border:#E4E6E3;
+  --cn-text:#0E1514;
+  --cn-muted:#545E5C;          /* minimal dunkler als vorher (#5C6664): sicher AA auch auf --cn-subtle */
+  --cn-accent:#DAFF00;         /* Marken-Lime, einzige Akzentfarbe, immer mit dunkler Schrift */
+  --cn-accent-hover:#C2E600;
+  --cn-on-accent:#12160A;
+  --cn-tint:#F8FFE0;
+  --cn-tint-border:#E4F2B0;
+  --cn-yes:#4A6300;            /* Haken: gedämpftes Oliv statt Ampelgrün */
+  --cn-no:#7A4A43;             /* Kreuz: gedämpftes Braunrot statt Signalrot */
+  --cn-no-bg:#F6F1EF;
+  --cn-ph-bg:#FFF4C2;          /* sichtbare [Platzhalter] */
+
+  /* Form */
+  --cn-radius-lg:28px;
+  --cn-radius-md:16px;
+  --cn-radius-btn:10px;
+  --cn-shadow-sm:0 1px 2px rgba(14,21,20,.04),0 8px 20px -12px rgba(14,21,20,.12);
+  --cn-shadow-md:0 1px 2px rgba(14,21,20,.05),0 18px 36px -18px rgba(14,21,20,.22);
+
+  /* Typo */
+  --cn-font:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;
+  --cn-fs:17px;
+  --cn-measure:62ch;           /* ~55–75 Zeichen pro Zeile */
+
+  /* Abstände */
+  --cn-gutter:20px;
+  --cn-section-y:clamp(72px,11vw,136px);
+
+  /* Bewegung */
+  --cn-dur:500ms;
+  --cn-ease:cubic-bezier(.16,1,.3,1); /* ease-out */
+  --cn-fast:150ms;
 }
-body.coaching-new-page.lang-ar{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; font-size:17px;}
-body.coaching-new-page *{box-sizing:border-box;}
-body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;}
 
-/* Markenname im Footer nutzt weiterhin diese Klasse, die eigentliche
-   Nav-Leiste ist der Pillen-Banner des Hauptsystems (.top-banner in
-   style.css), ohne Sprachumschalter. */
-.cn-nav-title{font-weight:600; font-size:16px; color:var(--cn-text); text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-@media (max-width:480px){
-  .cn-nav-title{font-size:12.5px; max-width:46vw;}
-}
+/* ---------- Basis ---------- */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
+body{margin:0; background:var(--cn-bg); color:var(--cn-text); font-family:var(--cn-font); font-size:var(--cn-fs); line-height:1.8; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;}
+img{max-width:100%; height:auto; display:block;}
+p{margin:0;}
+a{color:inherit;}
+/* Arabisch: nie letter-spacing auf Text (bricht die Buchstabenverbindungen) */
+h1,h2,h3{margin:0; font-weight:700; text-wrap:balance;}
+p,li,dd,summary{text-wrap:pretty;}
+ul,ol{margin:0; padding:0; list-style:none;}
+svg{flex:0 0 auto;}
+:focus-visible{outline:3px solid var(--cn-text); outline-offset:3px; border-radius:6px;}
+::selection{background:var(--cn-accent); color:var(--cn-on-accent);}
 
-/* Buttons: eine einzige Form, lime, im Hero/Buchungsblock wiederholt. */
+.cn-skip{position:absolute; inset-inline-start:12px; top:-60px; z-index:100; background:var(--cn-text); color:var(--cn-bg); padding:10px 16px; border-radius:var(--cn-radius-btn); text-decoration:none; font-weight:600;}
+.cn-skip:focus{top:12px;}
+
+.cn-wrap{max-width:1120px; margin:0 auto; padding:0 var(--cn-gutter);}
+.cn-narrow{max-width:var(--cn-measure);}
+/* Schmale Abschnitte bleiben an der gleichen Startkante wie der Rest (RTL: rechts) */
+.cn-wrap.cn-narrow{max-width:1120px;}
+.cn-wrap.cn-narrow > *{max-width:var(--cn-measure);}
+.cn-narrow-text{max-width:var(--cn-measure);}
+
+.cn-section{padding:var(--cn-section-y) 0;}
+.cn-section-tight{padding:calc(var(--cn-section-y) * .6) 0;}
+.cn-tinted{background:var(--cn-surface); border-block:1px solid var(--cn-border);}
+.cn-section p + p, .cn-section .cn-h2 + p, .cn-section .cn-lead-xl + p{margin-top:1.1em;}
+.cn-head{margin-bottom:clamp(36px,5vw,56px);}
+
+.cn-h1{font-size:clamp(30px,6.4vw,54px); line-height:1.35; max-width:20ch;}
+.cn-h2{font-size:clamp(25px,4.2vw,38px); line-height:1.35; font-weight:700; margin-bottom:.7em;}
+.cn-strong{font-weight:600;}
+.cn-lead-xl{font-size:clamp(20px,2.6vw,26px); line-height:1.6; font-weight:600;}
+.cn-fine{font-size:14px; line-height:1.7; color:var(--cn-muted);}
+.cn-note{color:var(--cn-muted);}
+
+/* sichtbare Platzhalter */
+mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; border-radius:4px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+
+/* ---------- Button (eine Form, eine Farbe, ein Text) ---------- */
 .cn-btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:8px; height:50px; padding:0 28px;
-  border-radius:10px; background:var(--cn-accent); color:#12160A; font-family:inherit; font-weight:700; font-size:16px;
-  text-decoration:none; border:1px solid var(--cn-accent); white-space:nowrap; transition:background .15s ease, transform .15s ease;
+  display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 30px;
+  border-radius:var(--cn-radius-btn); background:var(--cn-accent); color:var(--cn-on-accent);
+  border:1px solid rgba(14,21,20,.12); font:inherit; font-weight:700; font-size:17px; line-height:1.2;
+  text-decoration:none; white-space:nowrap; cursor:pointer;
+  box-shadow:0 1px 0 rgba(14,21,20,.06), 0 6px 16px -8px rgba(74,99,0,.45);
+  transition:transform var(--cn-fast) ease-out, box-shadow var(--cn-fast) ease-out, background-color var(--cn-fast) ease-out;
 }
-.cn-btn:hover{background:var(--cn-accent-hover); transform:translateY(-2px); box-shadow:0 10px 20px -10px rgba(14,21,20,.3);}
-.cn-hero-cta .cn-btn{width:100%; padding:0 44px; border-radius:14px;}
-.cn-btn[disabled], .cn-btn.cn-btn-soon{opacity:.55; cursor:not-allowed;}
+.cn-btn:hover{background:var(--cn-accent-hover); transform:translateY(-2px); box-shadow:0 1px 0 rgba(14,21,20,.06), 0 12px 24px -10px rgba(74,99,0,.55);}
+.cn-btn:active{transform:translateY(0);}
+.cn-btn-full{width:100%; padding-inline:16px; white-space:normal; text-align:center;}
+.cn-cta-block{margin-top:clamp(32px,4vw,44px); display:flex; flex-direction:column; align-items:stretch; gap:14px; max-width:460px;}
+.cn-cta-note{font-size:15px; line-height:1.7; color:var(--cn-muted);}
 
-/* Hero */
-.cn-hero{position:relative; overflow:hidden; padding:clamp(56px,9vw,112px) 0 clamp(48px,7vw,80px);}
-.cn-hero-grid{position:relative; display:flex; justify-content:center;}
-.cn-herot{display:flex; flex-direction:column; align-items:flex-start; text-align:start; gap:22px; max-width:760px;}
-.cn-stag{
-  display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px;
-  background:var(--cn-tint); border:1px solid var(--cn-tint-border); color:#2E3A05; font-size:14.5px; font-weight:600;
-}
-.cn-stag svg{width:16px; height:16px; flex:0 0 auto;}
-.cn-h1{margin:0; max-width:900px; font-weight:700; font-size:clamp(32px,4.6vw,56px); line-height:1.4; letter-spacing:-.01em;}
-.cn-h1 em{font-style:normal; color:var(--cn-text);}
-.cn-hero-copy{display:flex; flex-direction:column; gap:8px; max-width:640px;}
-.cn-hero-copy p{margin:0;}
-.cn-hero-copy .cn-p1{font-size:clamp(17px,1.7vw,19px); line-height:1.7; font-weight:600;}
-.cn-hero-copy .cn-p2{font-size:clamp(15.5px,1.4vw,17px); line-height:1.8; color:var(--cn-muted);}
-.cn-hero-cta{margin-top:4px; align-self:stretch;}
-
-/* Einstiegs-Animation (einmalig beim Laden, Hero ist ja schon im Blickfeld):
-   gleiche Fade-up-mit-Blur-Mechanik wie unser Scroll-Reveal, nur als
-   Zeitstaffel statt Scroll-Trigger. */
-.cn-in{animation:cn-up .5s ease-out both;}
-.cn-in.cn-d1{animation-delay:0ms;} .cn-in.cn-d2{animation-delay:80ms;}
-.cn-in.cn-d3{animation-delay:160ms;} .cn-in.cn-d4{animation-delay:240ms;}
-@keyframes cn-up{0%{opacity:0; transform:translateY(16px);} 100%{opacity:1; transform:none;}}
-
-/* Scroll-Reveal: pro Element einzeln ausgelöst, nur transform/opacity. */
-.cn-reveal.cn-reveal-anim{opacity:0; transform:translateY(16px); transition:opacity .5s ease-out, transform .5s ease-out;}
-.cn-reveal.cn-reveal-anim.is-in{opacity:1; transform:none;}
-
-/* Gestaffelte Kindelemente (Problemliste, Kennzahlen, Sitzungskarten,
-   Passend/nicht-passend-Spalten): JS setzt transition-delay = Index * 80ms. */
-.cn-reveal-item{opacity:0; transform:translateY(16px); transition:opacity .5s ease-out, transform .5s ease-out;}
-.cn-reveal-item.is-in{opacity:1; transform:none;}
-
-/* Allgemeiner Abschnitts-Rahmen, wie die "band"-Sections der Referenz.
-   Keine Trennlinie mehr zwischen den Abschnitten (Referenz hat auch keine,
-   die Karten selbst grenzen sich mit eigenem Rahmen ab). */
-.cn-section{padding:clamp(56px,9vw,112px) 0;}
-.cn-section-stack{display:flex; flex-direction:column; gap:clamp(32px,5vw,48px);}
-.cn-section-head{display:flex; flex-direction:column; gap:14px; max-width:680px;}
-.cn-h2{margin:0; font-weight:600; font-size:clamp(26px,3.2vw,40px); line-height:1.3;}
-.cn-section-head p, .cn-cmp-text p{margin:0; color:var(--cn-muted); max-width:520px; font-size:16px; line-height:1.75;}
-.cn-section-head strong, .cn-cmp-text strong{font-weight:600; color:var(--cn-text);}
-
-/* Vergleichstabelle: 1:1-Mechanik der Referenz (.vs), eigene Inhalte/Farben.
-   Eigener Container (gleiche Eckenrundung/Abstand wie die Referenzkarte des
-   Nutzers): weiße Karte mit dünnem Rahmen um Überschrift + Tabelle zusammen. */
-.cn-cmp-card{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-lg); padding:clamp(28px,4vw,56px); box-shadow:0 1px 2px rgba(14,21,20,.04), 0 24px 48px -20px rgba(14,21,20,.16);}
-.cn-cmp-row{display:flex; flex-wrap:wrap; gap:clamp(40px,6vw,80px); align-items:flex-start;}
-.cn-cmp-text{flex:1.3 1 420px; min-width:0; display:flex; flex-direction:column; gap:14px;}
-.cn-vs{
-  flex:1 1 420px; min-width:0; max-width:100%; display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,1.08fr);
-  background:transparent; gap:8px; padding:4px;
-}
-.cn-vs>*{padding:14px 16px; border-radius:14px; display:flex; align-items:center; gap:8px; font-size:15px; line-height:1.5; min-height:60px; min-width:0; background:var(--cn-subtle);}
-.cn-vs svg{flex:0 0 auto;}
-.cn-vs span{min-width:0; overflow-wrap:break-word;}
-.cn-vs-x{background:transparent;}
-.cn-vs-h{font-weight:600; font-size:16px;}
-.cn-vs-h.cn-vs-a{color:var(--cn-muted);}
-.cn-vs-h.cn-vs-b{background:var(--cn-text); color:var(--cn-bg);}
-.cn-vs-l{font-size:13px; font-weight:600; color:var(--cn-muted); overflow-wrap:break-word;}
-.cn-vs-c.cn-vs-a{color:var(--cn-muted);}
-.cn-vs-c.cn-vs-b{background:var(--cn-tint); font-weight:500; color:var(--cn-text);}
-@media (max-width:760px){
-  .cn-vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px;}
-  .cn-vs>*{padding:10px 12px; font-size:13.5px; min-height:0; align-items:flex-start; border-radius:12px;}
-  .cn-vs-l{grid-column:1/-1; padding:7px 12px; font-size:13px; background:transparent;}
-  .cn-vs-c svg{margin-top:3px;}
-}
-@media (max-width:400px){
-  .cn-vs>*{font-size:12.5px; padding:9px 10px; gap:6px;}
-  .cn-vs svg{width:14px; height:14px;}
+/* ---------- Karten ---------- */
+.cn-card{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); box-shadow:var(--cn-shadow-sm); transition:transform var(--cn-fast) ease-out, box-shadow var(--cn-fast) ease-out;}
+.cn-tinted .cn-card{background:var(--cn-bg);}
+@media (hover:hover){
+  .cn-card:hover{transform:translateY(-3px); box-shadow:var(--cn-shadow-md);}
 }
 
-/* Platzhalter fuer das 5-Schritte-Diagramm, bis das neue Design steht. */
-.cn-diagram-placeholder{width:100%; max-width:480px; margin:0 auto; padding:40px 24px; border:1px dashed var(--cn-border); border-radius:var(--cn-radius-md); text-align:center; color:var(--cn-muted); font-size:15px;}
+/* ---------- 1. Hero ---------- */
+.cn-hero{padding:28px 0 clamp(64px,10vw,112px);}
+.cn-brand{font-family:'IBM Plex Sans',monospace; font-size:15px; letter-spacing:.01em; direction:ltr; text-align:right; margin-bottom:clamp(40px,8vw,72px); color:var(--cn-text);}
+.cn-brand-dot{display:inline-block; width:6px; height:6px; margin-inline-start:3px; background:var(--cn-accent); border-radius:2px; vertical-align:middle; box-shadow:0 0 0 1px rgba(14,21,20,.15);}
+.cn-hero-copy{margin-top:24px; max-width:var(--cn-measure); display:flex; flex-direction:column; gap:14px;}
+.cn-lead{font-size:clamp(18px,2vw,21px); font-weight:600; line-height:1.7;}
+.cn-proof{margin-top:28px; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:15px; font-weight:600;}
+.cn-proof li{display:inline-flex; align-items:center; gap:8px;}
+.cn-proof li::before{content:""; width:7px; height:7px; border-radius:2px; background:var(--cn-accent); box-shadow:0 0 0 1px rgba(14,21,20,.2);}
+.cn-facts{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;}
+.cn-facts li{padding:6px 12px; border-radius:999px; background:var(--cn-subtle); border:1px solid var(--cn-border); font-size:14px; line-height:1.5; color:var(--cn-text);}
+.cn-facts span{color:var(--cn-muted);}
 
-/* Über mich: großes Foto, Statistik-Karte schwebt zur Hälfte über dessen
-   unterem Rand (wie die Referenz), gleicher Kartenradius wie die anderen
-   großen Karten der Seite. */
-.cn-about-card{display:flex; flex-wrap:wrap; gap:clamp(32px,5vw,64px); align-items:flex-start; justify-content:center;}
-.cn-about-visual{position:relative; flex:0 0 auto; width:min(320px,86vw); margin-bottom:52px;}
-.cn-about-photo{position:relative; width:100%; aspect-ratio:1/1; border-radius:var(--cn-radius-lg); overflow:hidden; background:var(--cn-subtle);}
-.cn-about-photo img{position:absolute; width:126%; height:126%; max-width:none; left:-12%; top:-12%; object-fit:cover; display:block;}
-.cn-about-stats{
-  position:absolute; left:50%; bottom:0; transform:translate(-50%,50%); width:100%;
-  display:flex; gap:10px; background:var(--cn-surface); border:1px solid var(--cn-border);
-  border-radius:var(--cn-radius-lg); padding:9px 8px; box-shadow:0 10px 24px -14px rgba(14,21,20,.25);
-}
-.cn-about-stat{flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:1px; padding:0 8px;}
-.cn-about-stat:first-child{border-inline-end:1px solid var(--cn-border);}
-.cn-about-stat b{font-size:24px; font-weight:700; color:var(--cn-text);}
-.cn-about-stat span{font-size:12.5px; color:var(--cn-muted);}
-.cn-about-text{flex:1 1 320px; display:flex; flex-direction:column; gap:14px; padding-top:4px;}
-.cn-about-text p{margin:0; color:var(--cn-muted); font-size:16px; line-height:1.8;}
+/* ---------- 2. Problem ---------- */
+.cn-intro{font-weight:600;}
+.cn-pains{margin-top:24px; display:flex; flex-direction:column; gap:10px;}
+.cn-pains li{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:12px; line-height:1.7;}
+.cn-pains svg{width:16px; height:16px; margin-top:.45em; color:var(--cn-text); opacity:.55;}
+.cn-callout{margin-top:32px !important; padding:22px 24px; border-inline-start:4px solid var(--cn-accent); background:var(--cn-tint); border-radius:4px 12px 12px 4px; font-size:clamp(17px,1.9vw,19px); line-height:1.8;}
+[dir="rtl"] .cn-callout{border-radius:12px 4px 4px 12px;}
 
-/* Registrierung: Preiskarte, Button bewusst ohne Funktion (Entscheidung: Platzhalter bis zum Launch). */
-.cn-register-card{max-width:560px; margin:0 auto; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px; padding:clamp(32px,5vw,48px); border-radius:var(--cn-radius-lg); background:var(--cn-surface); border:1px solid var(--cn-border); box-shadow:0 1px 2px rgba(14,21,20,.04), 0 24px 48px -20px rgba(14,21,20,.16);}
-.cn-register-card>p{margin:0; color:var(--cn-muted); max-width:460px; font-size:16px; line-height:1.7;}
-.cn-register-price{display:flex; flex-direction:column; align-items:center; gap:2px;}
-.cn-btn-register{padding-inline:66px;}
-.cn-register-price b{direction:ltr; unicode-bidi:embed; white-space:nowrap; font-size:clamp(32px,6vw,44px); font-weight:700; color:var(--cn-text);}
-.cn-register-price span{font-size:14px; color:var(--cn-muted);}
-.cn-register-soon{font-size:13px; color:var(--cn-muted);}
-
-/* Preis-Kasten: eigener weißer Container in der Buchungskarte (wie bei der
-   Referenz eine Karte-in-der-Karte), bündelt Preis + Checkliste + CTA. */
-.cn-price-box{width:100%; display:flex; flex-direction:column; align-items:center; gap:16px; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:clamp(22px,3.4vw,30px); box-shadow:0 1px 2px rgba(14,21,20,.04), 0 16px 32px -16px rgba(14,21,20,.14);}
-
-/* Checkliste im Buchungskasten: was im Preis enthalten ist, Mechanik/Optik
-   wie die Haken in der Vergleichstabelle oben auf der Seite. */
-.cn-checklist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; width:100%; max-width:380px; text-align:start;}
-.cn-checklist li{display:flex; align-items:center; gap:10px; font-size:14.5px; color:var(--cn-text);}
-.cn-checklist svg{flex:0 0 auto;}
-
-/* Detail-Zeilen (Datum/Format/Gruppe/Sprache): eigener weißer Container,
-   gleiche Kastenform wie der Preis-Kasten darüber. */
-.cn-details-card{width:100%; display:flex; flex-direction:column; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:4px clamp(22px,3.4vw,30px); box-shadow:0 1px 2px rgba(14,21,20,.04), 0 16px 32px -16px rgba(14,21,20,.14);}
-.cn-details-row{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--cn-border); text-align:start;}
-.cn-details-row:last-child{border-bottom:none;}
-.cn-details-row span{color:var(--cn-text); font-size:14px; font-weight:600;}
-.cn-details-row b{color:var(--cn-muted); font-size:14.5px; font-weight:400; text-align:end;}
-.cn-details-row.cn-details-price b{font-size:19px; color:var(--cn-text);}
-
-/* Dunkles CTA-Band vor dem Footer: einziger dunkler Abschnitt der Seite,
-   bewusst sparsam eingesetzt als Schlussakzent, wie das Referenz-Banner.
-   Als eingerückte, abgerundete Karte statt randlosem Streifen, damit die
-   Rundung zu den übrigen Karten der Seite passt (gleicher Radius). */
-.cn-cta-band{padding:clamp(32px,6vw,64px) 0 0;}
-.cn-cta-band-inner{
-  background:var(--cn-text); color:var(--cn-bg); border-radius:var(--cn-radius-lg);
-  padding:clamp(40px,7vw,64px) clamp(24px,5vw,48px) clamp(56px,10vw,88px);
-  display:flex; flex-direction:column; align-items:flex-start; gap:24px;
-}
-.cn-cta-band-text{display:flex; flex-direction:column; gap:8px; width:100%; max-width:640px;}
-.cn-cta-band-text h2{margin:0; font-weight:600; font-size:clamp(26px,4vw,34px); line-height:1.35; color:var(--cn-bg);}
-.cn-cta-band-text p{margin:0; color:rgba(251,251,250,.68); font-size:15px; line-height:1.7;}
-.cn-btn.cn-btn-light{background:var(--cn-bg); color:var(--cn-text); border-color:var(--cn-bg); align-self:flex-start;}
-.cn-btn.cn-btn-light:hover{background:var(--cn-accent); border-color:var(--cn-accent); color:#12160A;}
-
-/* Footer: Marke + Linkspalten + Unterzeile, ersetzt die einfache Copyright-
-   Zeile, sobald es mehr zu verlinken gibt (System/Über mich/FAQ, Rechtliches,
-   Kontakt), gleiche Wrap-Breite wie der Rest der Seite. */
-.cn-footer{padding-top:clamp(40px,6vw,64px);}
-.cn-footer-grid{display:flex; flex-wrap:wrap; gap:clamp(28px,5vw,48px); padding-bottom:40px; border-bottom:1px solid var(--cn-border);}
-.cn-footer-brand{flex:1.4 1 240px; display:flex; flex-direction:column; gap:10px;}
-.cn-footer-brand .cn-nav-title{font-size:16px; white-space:normal; overflow:visible; text-overflow:clip;}
-.cn-footer-brand p{margin:0; color:var(--cn-muted); font-size:14px; line-height:1.7; max-width:320px;}
-.cn-footer-col{flex:1 1 150px; display:flex; flex-direction:column; gap:12px;}
-.cn-footer-col-title{font-size:13px; font-weight:600; color:var(--cn-muted);}
-.cn-footer-col a{color:var(--cn-text); text-decoration:none; font-size:14.5px;}
-.cn-footer-col a:hover{color:var(--cn-accent-hover); text-decoration:underline;}
-.cn-footer-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:24px 0; color:var(--cn-muted); font-size:13px;}
-
-/* FAQ: gleiche Details/Summary-Mechanik wie /coaching/, eigene Optik. */
-.cn-faq-list{display:flex; flex-direction:column; gap:10px; max-width:720px;}
-.cn-faq-item{border:1px solid var(--cn-border); border-radius:14px; background:var(--cn-surface); padding:4px 18px; transition:border-color .15s ease;}
-.cn-faq-item summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; font-weight:600; font-size:15.5px; cursor:pointer; list-style:none;}
-.cn-faq-item summary::-webkit-details-marker{display:none;}
-.cn-faq-item p{margin:0 0 18px; color:var(--cn-muted); font-size:14.5px; line-height:1.8;}
-
-/* Plus-Zeichen, das auf das Aufklappen hinweist: pulsiert sanft in Dauerschleife,
-   solange die Frage geschlossen ist, dreht sich zu einem "x" beim Öffnen. */
-.cn-faq-plus{position:relative; flex:0 0 auto; width:22px; height:22px; transition:transform .5s cubic-bezier(.2,.7,.2,1);}
-.cn-faq-plus::before, .cn-faq-plus::after{content:""; position:absolute; top:50%; left:50%; background:var(--cn-text); border-radius:2px;}
-.cn-faq-plus::before{width:14px; height:2px; translate:-50% -50%;}
-.cn-faq-plus::after{width:2px; height:14px; translate:-50% -50%;}
-.cn-faq-item[open] .cn-faq-plus{transform:rotate(45deg);}
-
-/* Bewertungen: Original-Karussell aus /coaching/ (css/coaching.css, js/coaching.js)
-   unverändert wiederverwendet, hier nur an die fehlende .coaching-wrap-Hülle
-   angepasst (dort war die Randüberdeckung relativ zu deren 16px-Padding). */
-body.coaching-new-page .coaching-reviews{margin:0; padding-top:0;}
-body.coaching-new-page .coaching-reviews h2, body.coaching-new-page .coaching-reviews-hint{max-width:640px; margin-inline:auto; padding-inline:24px;}
-body.coaching-new-page .review-dialog, body.coaching-new-page .review-dialog *, body.coaching-new-page .review-card{font-family:inherit;}
-
-/* Hero: Social-Proof-Zeile und Detailzeile unter der H1, Hinweistext unter dem CTA. */
-.cn-hero-proof{font-size:14.5px; font-weight:600; color:var(--cn-muted);}
-.cn-hero-details{font-size:14.5px; color:var(--cn-muted); line-height:1.8; max-width:620px;}
-.cn-hero-note{margin:0; max-width:520px; font-size:13.5px; color:var(--cn-muted); line-height:1.7;}
-
-/* Zusätzlicher CTA mitten im Fliesstext (Abschnitte 3/7), gleicher Button,
-   eigener Wrapper nur für den Abstand. */
-.cn-section-cta{padding-top:4px;}
-
-/* Problemliste (Abschnitt 2): Aufzählung mit eigenem Haken-Look statt
-   Standard-Bullet, jeder Punkt wird einzeln gestaffelt eingeblendet. */
-.cn-problem-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; max-width:640px;}
-.cn-problem-item{position:relative; padding-inline-start:28px; color:var(--cn-text); font-size:16px; line-height:1.75;}
-.cn-problem-item::before{content:""; position:absolute; inset-inline-start:0; top:9px; width:9px; height:9px; border-radius:50%; background:var(--cn-accent-hover);}
-.cn-problem-close{margin:0; max-width:640px; font-size:16px; line-height:1.8; font-weight:600; color:var(--cn-text);}
-
-/* Fliesstext-Absätze mit Leseweite (Abschnitte 3 und 5). */
-.cn-afford-text{display:flex; flex-direction:column; gap:14px; max-width:660px;}
-.cn-afford-text p{margin:0; color:var(--cn-muted); font-size:16px; line-height:1.8;}
-.cn-afford-text strong{color:var(--cn-text); font-weight:700;}
-.cn-afford-note{margin:0; max-width:640px; font-size:13px; color:var(--cn-muted);}
-
-/* Große Kennzahlen (Abschnitt 3): fett, zählt beim Einblenden hoch. */
-.cn-stats{display:flex; flex-wrap:wrap; gap:clamp(24px,4vw,40px);}
-.cn-stat-item{flex:1 1 200px; display:flex; flex-direction:column; gap:6px;}
-.cn-stat-num{direction:ltr; unicode-bidi:embed; font-size:clamp(34px,5vw,52px); font-weight:700; line-height:1.1; color:var(--cn-text);}
-.cn-stat-label{max-width:280px; font-size:14px; color:var(--cn-muted); line-height:1.6;}
-
-/* Sitzungskarten (Abschnitt 6): drei gleich große Karten im gleichen
-   Kartenstil wie der Rest der Seite. */
-.cn-session-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-.cn-session-card{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:24px; display:flex; flex-direction:column; gap:12px; transition:transform .15s ease, box-shadow .15s ease;}
-@media (hover:hover){ .cn-session-card:hover{transform:translateY(-3px); box-shadow:0 16px 32px -20px rgba(14,21,20,.22);} }
-.cn-session-badge{margin:0; display:inline-flex; width:fit-content; padding:6px 12px; border-radius:999px; background:var(--cn-tint); border:1px solid var(--cn-tint-border); color:#2E3A05; font-size:13px; font-weight:600;}
-.cn-session-card p{margin:0; color:var(--cn-muted); font-size:15px; line-height:1.75;}
-@media (max-width:820px){ .cn-session-grid{grid-template-columns:1fr;} }
-
-/* Lmein mnasbe / mo mnasbe (Abschnitt 9): zwei gegenüberstehende Spalten. */
-.cn-fit-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
-.cn-fit-col{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:clamp(22px,3.4vw,30px);}
-.cn-fit-col h3{margin:0 0 16px; font-size:17px; font-weight:700;}
-.cn-fit-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px;}
-.cn-fit-col li{display:flex; align-items:flex-start; gap:10px; font-size:15px; line-height:1.7; color:var(--cn-text);}
-.cn-fit-col li svg{flex:0 0 auto; margin-top:3px;}
-.cn-fit-yes h3{color:#3E5200;}
-.cn-fit-no h3{color:#8C2E27;}
-@media (max-width:760px){ .cn-fit-grid{grid-template-columns:1fr;} }
-
-/* Preisvergleich-Satz unter dem Buchungskasten (Abschnitt 10). */
-.cn-register-compare{margin:0; max-width:460px; font-size:14px; color:var(--cn-muted); line-height:1.7;}
-
-/* E-Mail-Erfassung (Abschnitt 10): eigenes, schlichtes Formular an Brevo,
-   gleiche Kastenform wie Preis-/Detailkasten darüber. */
-.cn-email-box{width:100%; display:flex; flex-direction:column; gap:12px; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:clamp(20px,3vw,26px); box-shadow:0 1px 2px rgba(14,21,20,.04), 0 16px 32px -16px rgba(14,21,20,.14);}
-.cn-email-label{margin:0; font-size:14.5px; color:var(--cn-muted); text-align:center;}
-.cn-email-form{display:flex; flex-direction:column; gap:10px; align-items:center;}
-.cn-email-row{display:flex; gap:10px; width:100%; max-width:420px;}
-.cn-email-input{flex:1 1 auto; min-width:0; height:46px; padding:0 16px; border-radius:10px; border:1px solid var(--cn-border); background:var(--cn-bg); color:var(--cn-text); font-family:inherit; font-size:15px;}
-.cn-email-input::placeholder{color:var(--cn-muted);}
-.cn-email-submit{height:46px; padding:0 20px;}
-.cn-email-consent{display:flex; align-items:flex-start; gap:8px; max-width:420px; font-size:12.5px; color:var(--cn-muted); line-height:1.6; text-align:start;}
-.cn-email-consent input{margin-top:3px; flex:0 0 auto;}
-.cn-email-consent a{color:var(--cn-text); text-decoration:underline;}
-.cn-email-status{margin:0; min-height:16px; font-size:13px;}
-.cn-email-status.ok{color:#3E5200;} .cn-email-status.err{color:#8C2E27;}
-.cn-email-hp{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); opacity:0;}
-.cn-sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}
-@media (max-width:480px){ .cn-email-row{flex-direction:column;} }
-
-/* Sitzplätze-Hinweis (Abschnitt 11). */
-.cn-seats-card{max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:12px; text-align:center; align-items:center;}
-.cn-seats-badge{display:inline-flex; padding:8px 18px; border-radius:999px; background:var(--cn-tint); border:1px solid var(--cn-tint-border); color:#2E3A05; font-weight:700; font-size:15px;}
-.cn-seats-card p{margin:0; color:var(--cn-muted); font-size:15px; line-height:1.75; max-width:520px;}
-
-/* Bewertungen: einfache Karten statt Karussell/Dialog, eigene Daten aus
-   window.COACHING_REVIEWS, per <details> ausklappbar (kein eigenes JS-Modal). */
-.cn-reviews-hint{margin:0; color:var(--cn-muted); font-size:14.5px;}
-.cn-review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
-.cn-review-card{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:20px; display:flex; flex-direction:column; gap:10px;}
-.cn-review-head{display:flex; align-items:center; gap:10px;}
-.cn-review-flag{width:22px; height:15px; border-radius:3px; object-fit:cover; box-shadow:0 0 0 1px rgba(14,21,20,.12); flex:0 0 auto;}
-.cn-review-name{font-weight:700; font-size:14.5px; color:var(--cn-text); overflow-wrap:anywhere;}
-.cn-review-date{margin-inline-start:auto; font-size:12.5px; color:var(--cn-muted); direction:ltr;}
-.cn-review-text{margin:0; font-size:14px; line-height:1.75; color:var(--cn-muted); white-space:pre-line;}
-.cn-review-card details summary{cursor:pointer; font-size:14px; line-height:1.75; color:var(--cn-muted); white-space:pre-line; list-style:none;}
-.cn-review-card details summary::-webkit-details-marker{display:none;}
-.cn-review-card details[open] summary{display:none;}
-.cn-review-more{color:var(--cn-text); font-weight:600; white-space:nowrap;}
-@media (max-width:980px){ .cn-review-grid{grid-template-columns:repeat(2,1fr);} }
-@media (max-width:620px){ .cn-review-grid{grid-template-columns:1fr;} }
-
-/* Footer: Rechtslinks, die noch nicht existieren, werden als reiner Text
-   statt als Link angezeigt, bis die jeweilige Seite steht. */
-.cn-footer-legal-pending{color:var(--cn-muted); font-size:14.5px; cursor:default;}
-.cn-footer-disclaimer{display:flex; flex-direction:column; gap:10px; padding:28px 0; color:var(--cn-muted); font-size:12.5px; line-height:1.7; border-bottom:1px solid var(--cn-border);}
-.cn-footer-disclaimer p{margin:0;}
-
-/* Sticky-CTA (nur Mobile): erscheint erst, nachdem der Hero den Viewport
-   verlassen hat; reine transform/opacity-Transition, kein Reflow. */
-.cn-sticky-cta{
-  position:fixed; inset-inline:12px; bottom:12px; z-index:40; display:none;
-  align-items:center; justify-content:center; height:52px; border-radius:14px;
-  background:var(--cn-accent); color:#12160A; font-weight:700; font-size:15.5px; text-decoration:none;
-  box-shadow:0 12px 28px -10px rgba(14,21,20,.35);
-  opacity:0; transform:translateY(16px); pointer-events:none;
-  transition:opacity .3s ease, transform .3s ease, background .15s ease;
-}
-.cn-sticky-cta:hover{background:var(--cn-accent-hover);}
-.cn-sticky-cta.is-visible{opacity:1; transform:none; pointer-events:auto;}
-@media (max-width:760px){ .cn-sticky-cta{display:flex;} }
-
-/* Fokus-Sichtbarkeit (Tastatur) für alle interaktiven Elemente der Seite. */
-body.coaching-new-page a:focus-visible,
-body.coaching-new-page button:focus-visible,
-body.coaching-new-page input:focus-visible,
-body.coaching-new-page summary:focus-visible{
-  outline:3px solid #AEC0F2; outline-offset:2px; border-radius:6px;
+/* ---------- 3. Große Zahlen ---------- */
+.cn-num{font-variant-numeric:tabular-nums; font-weight:700;}
+.cn-stats{margin:clamp(40px,6vw,64px) 0 16px; display:grid; grid-template-columns:1fr; gap:12px;}
+.cn-stat{display:grid; grid-template-columns:1fr auto auto; align-items:baseline; gap:0 8px; padding:18px 22px; border-radius:var(--cn-radius-md); background:var(--cn-bg); border:1px solid var(--cn-border);}
+.cn-stat-label{font-size:15px; color:var(--cn-muted); font-weight:600;}
+.cn-stat .cn-num{font-size:clamp(40px,9vw,64px); line-height:1.1; letter-spacing:-.02em;}
+.cn-stat-unit{font-size:17px; font-weight:600;}
+.cn-stat-hi{background:var(--cn-text); border-color:var(--cn-text); color:var(--cn-bg);}
+.cn-stat-hi .cn-stat-label{color:rgba(251,251,250,.78);}
+.cn-stat-hi .cn-num{color:var(--cn-accent);}
+@media (min-width:760px){
+  .cn-stats{grid-template-columns:repeat(3,1fr); gap:16px;}
+  .cn-stat{grid-template-columns:auto auto; grid-template-rows:auto auto; justify-content:start; padding:26px 28px;}
+  .cn-stat-label{grid-column:1/-1;}
 }
 
+/* ---------- 4. Vorher/Nachher ---------- */
+.cn-ba{width:100%; border-collapse:separate; border-spacing:0 8px; font-size:16px; line-height:1.6;}
+.cn-ba thead th{font-size:15px; font-weight:700; padding:12px 18px; text-align:start; border-radius:12px;}
+.cn-ba thead .cn-ba-before{color:var(--cn-muted); background:var(--cn-subtle);}
+.cn-ba thead .cn-ba-after{background:var(--cn-text); color:var(--cn-bg);}
+.cn-ba tbody th{font-size:14px; font-weight:700; color:var(--cn-muted); text-align:start; padding:16px 18px 16px 8px; white-space:nowrap; vertical-align:middle;}
+.cn-ba td{padding:16px 18px; vertical-align:middle;}
+.cn-ba td > svg{width:16px; height:16px; margin-inline-end:10px; vertical-align:-2px;}
+.cn-ba td.cn-ba-before{background:var(--cn-subtle); color:var(--cn-muted);}
+.cn-ba td.cn-ba-before svg{color:var(--cn-no);}
+.cn-ba td.cn-ba-after{background:var(--cn-tint); font-weight:600;}
+.cn-ba td.cn-ba-after svg{color:var(--cn-yes);}
+.cn-ba tbody td{border-radius:12px;}
+.cn-ba thead td{padding:0;}
+@media (min-width:760px){
+  .cn-ba{border-spacing:8px 8px; margin-inline:-8px; width:calc(100% + 16px);}
+  .cn-ba thead th{width:41%;}
+}
+/* Mobil: jede Zeile wird eine eigene Karte */
+@media (max-width:759.98px){
+  .cn-ba, .cn-ba tbody, .cn-ba tr, .cn-ba th, .cn-ba td{display:block; width:100%;}
+  .cn-ba thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  .cn-ba tbody{display:flex; flex-direction:column; gap:12px;}
+  .cn-ba tr{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:14px; box-shadow:var(--cn-shadow-sm);}
+  .cn-ba tbody th{padding:0 4px 10px; font-size:15px; color:var(--cn-text);}
+  .cn-ba td{display:grid; grid-template-columns:auto 1fr; gap:4px 10px; align-items:start; padding:12px 14px;}
+  .cn-ba td + td{margin-top:6px;}
+  .cn-ba td::before{content:attr(data-label); grid-column:1/-1; font-size:13px; font-weight:700; color:var(--cn-muted);}
+  .cn-ba td > svg{margin:5px 0 0;}
+}
+
+/* ---------- 5. System ---------- */
+.cn-tried{display:grid; gap:12px; margin-bottom:clamp(36px,5vw,52px);}
+.cn-tried li{padding:22px 24px; line-height:1.75;}
+.cn-tried b{display:block; margin-bottom:4px;}
+@media (min-width:860px){ .cn-tried{grid-template-columns:repeat(3,1fr); gap:16px;} }
+
+/* ---------- 6. Sessions ---------- */
+.cn-sessions{display:grid; gap:14px;}
+.cn-sessions li{position:relative; padding:26px 24px 26px;}
+.cn-session-n{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:12px; background:var(--cn-accent); color:var(--cn-on-accent); font-weight:700; font-size:19px; margin-bottom:16px; box-shadow:0 0 0 1px rgba(14,21,20,.1) inset;}
+.cn-sessions h3{font-size:20px; line-height:1.5; margin-bottom:10px;}
+.cn-meta{font-weight:400; font-size:15px; color:var(--cn-muted);}
+.cn-sessions p{color:var(--cn-text); line-height:1.8;}
+@media (min-width:860px){ .cn-sessions{grid-template-columns:repeat(3,1fr); gap:18px;} .cn-sessions li{padding:30px 28px;} .cn-meta{display:block;} }
+
+/* ---------- 7. Bewertungen ---------- */
+.cn-reviews{display:grid; gap:14px; margin-top:8px;}
+@media (min-width:720px){ .cn-reviews{grid-template-columns:repeat(2,1fr); gap:16px;} }
+@media (min-width:1040px){ .cn-reviews{grid-template-columns:repeat(3,1fr);} }
+.cn-review{display:flex; flex-direction:column; gap:14px; padding:22px; align-self:start;}
+.cn-review-text{font-size:15.5px; line-height:1.8; white-space:pre-line; overflow-wrap:anywhere;}
+.cn-review.is-clamped .cn-review-text{display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden;}
+.cn-review-foot{display:flex; align-items:center; gap:10px; margin-top:auto; padding-top:12px; border-top:1px solid var(--cn-border);}
+.cn-review-name{font-weight:700; font-size:15px;}
+.cn-review-date{font-size:13.5px; color:var(--cn-muted); font-variant-numeric:tabular-nums;}
+.cn-review-flag{width:22px; height:15px; border-radius:2px; margin-inline-start:auto; box-shadow:0 0 0 1px rgba(14,21,20,.1);}
+.cn-link-btn{background:none; border:0; padding:6px 2px; font:inherit; font-weight:600; font-size:15px; color:var(--cn-text); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; cursor:pointer;}
+.cn-link-btn:hover{text-decoration-thickness:2px;}
+.cn-review .cn-link-btn{align-self:flex-start; font-size:14px; padding:0;}
+.cn-reviews-more{margin-top:20px;}
+.cn-review[hidden]{display:none;}
+
+/* ---------- 8. Über Rami ---------- */
+.cn-about{display:grid; gap:clamp(40px,6vw,72px); align-items:start;}
+.cn-about-visual{position:relative; width:min(340px,100%); margin-bottom:40px;}
+.cn-about-photo{aspect-ratio:1/1; border-radius:var(--cn-radius-lg); overflow:hidden; background:var(--cn-subtle);}
+.cn-about-photo img{width:100%; height:100%; object-fit:cover;}
+.cn-about-stats{position:absolute; inset-inline:16px; bottom:0; transform:translateY(50%); display:flex; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:10px 6px; box-shadow:var(--cn-shadow-md);}
+.cn-about-stats > div{flex:1; display:flex; flex-direction:column; align-items:center; line-height:1.3;}
+.cn-about-stats > div + div{border-inline-start:1px solid var(--cn-border);}
+.cn-about-stats b{font-size:clamp(30px,6vw,38px); line-height:1.15;}
+.cn-about-stats span{font-size:13px; color:var(--cn-muted); font-weight:600;}
+.cn-about-text{max-width:var(--cn-measure);}
+.cn-about-text .cn-note{padding:16px 18px; background:var(--cn-subtle); border-radius:12px; font-size:15.5px;}
+@media (min-width:860px){ .cn-about{grid-template-columns:340px 1fr;} .cn-about-visual{margin-bottom:0;} }
+
+/* ---------- 9. Passt / passt nicht ---------- */
+.cn-fit{display:grid; gap:14px;}
+.cn-fit-col{padding:26px 24px; border-radius:var(--cn-radius-md); border:1px solid var(--cn-border);}
+.cn-fit-yes{background:var(--cn-tint); border-color:var(--cn-tint-border);}
+.cn-fit-no{background:var(--cn-bg);}
+.cn-fit h3{font-size:19px; margin-bottom:16px;}
+.cn-fit li{display:flex; gap:12px; align-items:flex-start; line-height:1.7;}
+.cn-fit li + li{margin-top:12px;}
+.cn-fit svg{width:20px; height:20px; padding:3px; border-radius:6px; margin-top:.3em;}
+.cn-fit-yes svg{color:var(--cn-yes); background:rgba(74,99,0,.1);}
+.cn-fit-no svg{color:var(--cn-no); background:var(--cn-no-bg);}
+@media (min-width:760px){ .cn-fit{grid-template-columns:1fr 1fr; gap:18px;} .cn-fit-col{padding:32px 30px;} }
+
+/* ---------- 10. Details / Preis ---------- */
+.cn-offer{display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-items:start;}
+@media (min-width:900px){ .cn-offer{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:24px;} }
+.cn-price-card{padding:clamp(24px,4vw,36px); display:flex; flex-direction:column; gap:18px;}
+.cn-price{display:flex; align-items:baseline; gap:10px; line-height:1;}
+.cn-price b{font-size:clamp(56px,13vw,80px); letter-spacing:-.02em;}
+.cn-price span{font-size:22px; font-weight:700;}
+.cn-price-sub{color:var(--cn-muted); font-weight:600; margin-top:-6px;}
+.cn-checklist li{display:flex; gap:10px; align-items:flex-start; line-height:1.6; font-size:16px;}
+.cn-checklist li + li{margin-top:10px;}
+.cn-checklist svg{width:18px; height:18px; color:var(--cn-yes); margin-top:.25em;}
+.cn-price-card .cn-btn{margin-top:6px;}
+.cn-offer-side{display:flex; flex-direction:column; gap:18px;}
+.cn-details{margin:0; padding:6px 24px;}
+.cn-details > div{display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid var(--cn-border); font-size:15.5px; line-height:1.6;}
+.cn-details > div:last-child{border-bottom:0;}
+.cn-details dt{font-weight:700; white-space:nowrap;}
+.cn-details dd{margin:0; color:var(--cn-muted); text-align:end;}
+.cn-compare{font-size:15.5px; color:var(--cn-muted); line-height:1.8; padding-inline:4px;}
+.cn-section .cn-compare + .cn-email{margin-top:0;}
+
+.cn-email{padding:22px 24px; display:flex; flex-direction:column; gap:12px;}
+.cn-email-label{font-weight:600; line-height:1.7;}
+.cn-email-row{display:flex; gap:8px; flex-wrap:wrap;}
+.cn-input{flex:1 1 200px; min-width:0; min-height:48px; padding:0 14px; border:1px solid #B9BFBC; border-radius:var(--cn-radius-btn); background:var(--cn-surface); color:var(--cn-text); font:inherit; font-size:16px; text-align:left;}
+.cn-input::placeholder{color:#7A8381;}
+.cn-input:focus-visible{outline:3px solid var(--cn-text); outline-offset:1px;}
+/* sekundär, damit der Lime-Button die einzige Kaufaktion bleibt */
+.cn-btn-quiet{min-height:48px; padding:0 22px; border-radius:var(--cn-radius-btn); border:1px solid var(--cn-text); background:var(--cn-surface); color:var(--cn-text); font:inherit; font-weight:700; font-size:16px; cursor:pointer; transition:transform var(--cn-fast) ease-out, box-shadow var(--cn-fast) ease-out;}
+.cn-btn-quiet:hover{transform:translateY(-1px); box-shadow:var(--cn-shadow-sm);}
+.cn-consent{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; line-height:1.65; color:var(--cn-muted);}
+.cn-consent input{width:18px; height:18px; margin:3px 0 0; accent-color:var(--cn-text); flex:0 0 auto;}
+.cn-consent a{color:var(--cn-text); text-underline-offset:3px;}
+.cn-email-status{font-size:14px; min-height:0;}
+.cn-email-status.is-err{color:#8E2F25;}
+.cn-hp{display:none !important;}
+
+/* ---------- 11. Plätze ---------- */
+.cn-seats{max-width:calc(var(--cn-measure) + 80px); padding:clamp(26px,4vw,40px); border-radius:var(--cn-radius-lg); background:var(--cn-tint); border:1px solid var(--cn-tint-border);}
+.cn-seats-title{font-size:clamp(20px,2.6vw,26px); line-height:1.5; margin-bottom:12px;}
+
+/* ---------- 12. FAQ ---------- */
+.cn-faq{display:flex; flex-direction:column; gap:10px;}
+.cn-faq details{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:14px; transition:box-shadow var(--cn-fast) ease-out;}
+.cn-faq details[open]{box-shadow:var(--cn-shadow-sm);}
+.cn-faq summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; font-weight:600; font-size:16.5px; line-height:1.6; cursor:pointer; list-style:none; border-radius:14px;}
+.cn-faq summary::-webkit-details-marker{display:none;}
+.cn-faq summary::after{content:""; flex:0 0 auto; width:10px; height:10px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); transition:transform 200ms var(--cn-ease);}
+.cn-faq details[open] summary::after{transform:translateY(3px) rotate(-135deg);}
+.cn-faq summary:hover{background:var(--cn-subtle);}
+.cn-faq details p{padding:0 20px 20px; color:var(--cn-muted); line-height:1.85;}
+
+/* ---------- 13. Abschluss ---------- */
+.cn-final{background:var(--cn-text); color:var(--cn-bg); border-radius:var(--cn-radius-lg); padding:clamp(36px,7vw,72px) clamp(24px,6vw,64px);}
+.cn-final .cn-h2{color:var(--cn-bg);}
+.cn-final p{max-width:var(--cn-measure); color:rgba(251,251,250,.86); font-size:clamp(17px,1.8vw,19px);}
+.cn-final .cn-btn{margin-top:clamp(28px,4vw,40px); border-color:var(--cn-accent);}
+.cn-final :focus-visible{outline-color:var(--cn-accent);}
+
+/* ---------- 14. Footer ---------- */
+.cn-footer{padding:clamp(48px,7vw,72px) 0 calc(28px + env(safe-area-inset-bottom)); border-top:1px solid var(--cn-border); font-size:15px;}
+.cn-footer-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:28px;}
+.cn-footer-col{display:flex; flex-direction:column; align-items:flex-start; gap:8px;}
+.cn-footer-title{font-size:13px; font-weight:700; color:var(--cn-muted);}
+.cn-footer a{text-decoration:none; padding:4px 0; text-underline-offset:3px;}
+.cn-footer a:hover{text-decoration:underline;}
+.cn-disclaimer{margin-top:40px; padding-top:28px; border-top:1px solid var(--cn-border); display:flex; flex-direction:column; gap:12px; font-size:13px; line-height:1.75; color:var(--cn-muted); max-width:90ch;}
+.cn-disclaimer p[lang="de"]{text-align:left; font-family:'IBM Plex Sans',sans-serif;}
+.cn-copy{margin-top:20px; font-size:13px; color:var(--cn-muted);}
+
+/* ---------- Sticky-CTA (nur mobil) ---------- */
+.cn-sticky{position:fixed; inset-inline:0; bottom:0; z-index:50; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:rgba(251,251,250,.94); border-top:1px solid var(--cn-border); box-shadow:0 -8px 24px -12px rgba(14,21,20,.18); transform:translateY(110%); opacity:0; transition:transform 250ms var(--cn-ease), opacity 250ms var(--cn-ease); pointer-events:none;}
+.cn-sticky.is-on{transform:none; opacity:1; pointer-events:auto;}
+.cn-sticky .cn-btn{min-height:50px;}
+@supports (backdrop-filter:blur(8px)){ .cn-sticky{background:rgba(251,251,250,.82); backdrop-filter:blur(10px);} }
+@media (max-width:767.98px){ body.has-sticky .cn-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom));} }
+@media (min-width:768px){ .cn-sticky{display:none;} }
+
+/* ---------- Scroll-Reveal (nur mit JS, nur ohne reduced motion) ---------- */
+.js .rv{opacity:0; transform:translateY(16px); transition:opacity var(--cn-dur) var(--cn-ease), transform var(--cn-dur) var(--cn-ease); transition-delay:var(--rv-delay,0ms);}
+.js .rv.is-in{opacity:1; transform:none;}
+/* Karten: nach dem Reveal wieder kurze Hover-Transition statt 500ms */
+.js .cn-card.rv.is-done{transition:transform var(--cn-fast) ease-out, box-shadow var(--cn-fast) ease-out; transition-delay:0ms;}
+
+/* ---------- Desktop-Feinschliff ---------- */
+@media (min-width:768px){
+  :root{--cn-fs:18px; --cn-gutter:32px;}
+  .cn-cta-block{align-items:flex-start;}
+  .cn-btn{min-height:56px; padding:0 36px;}
+}
+
+/* ---------- Reduced motion: alles sofort sichtbar, nichts bewegt sich ---------- */
 @media (prefers-reduced-motion:reduce){
-  .cn-in{animation:none; opacity:1; transform:none; filter:none;}
-  .cn-reveal.cn-reveal-anim{transition:none; opacity:1; transform:none; filter:none;}
-  .cn-reveal-item{transition:none !important; opacity:1 !important; transform:none !important;}
-  .cn-faq-plus{animation:none !important;}
-  .cn-session-card{transition:none;}
-  .cn-sticky-cta{transition:none;}
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{transition:none !important; animation:none !important;}
+  .js .rv{opacity:1; transform:none;}
+  .cn-btn:hover,.cn-card:hover,.cn-btn-quiet:hover{transform:none;}
+  .cn-sticky{transform:none;}
 }
+
+/* Mittelpunkt als Trenner: neben arabisch-indischen Ziffern sieht "·" sonst wie
+   eine Null (٠) aus, deshalb mit Luft und gedämpft. */
+.cn-sep{display:inline-block; margin-inline:.35em; opacity:.45; font-weight:400;}
