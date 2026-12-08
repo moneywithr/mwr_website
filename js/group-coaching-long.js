@@ -1,6 +1,6 @@
 // /group-coaching-long/ – Verkaufsseite Gruppen-Workshop. Kein Framework, keine Abhängigkeiten.
 // 1) Stripe-Link für alle Buchungs-Buttons  2) Scroll-Reveal mit 80ms-Staffel
-// 3) Count-up der großen Zahlen  4) Sticky-CTA mobil  5) Bewertungen  6) E-Mail-Formular
+// 3) Count-up der großen Zahlen  4) Sticky-CTA mobil  5) Bewertungs-Laufband + Dialog  6) E-Mail-Formular
 (function(){
   'use strict';
 
@@ -22,76 +22,160 @@
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function toAr(n){ return String(n).replace(/\d/g, function(d){ return AR[d]; }); }
 
-  // ---------- 5) Bewertungen: gleiche Daten wie auf /coaching/ (Name, Text, Datum, Flagge) ----------
-  var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
-  var SHOW_FIRST = 6;
-  var grid = document.getElementById('cn-reviews');
-  var toggle = document.getElementById('cn-reviews-toggle');
-  var reviews = window.COACHING_REVIEWS || [];
+  // ---------- 5) Bewertungen: Laufband + Dialog (gleiche Mechanik wie /coaching/) ----------
+  // Gleiche Daten wie dort (Name, Text, Datum, Flagge), Reihenfolge bei jedem Aufruf zufällig.
+  (function(){
+    var reviews = (window.COACHING_REVIEWS || []).slice();
+    var marquee = document.getElementById('cn-marquee');
+    var track = document.getElementById('cn-track');
+    var dialog = document.getElementById('cn-dialog');
+    if(!marquee || !track || !reviews.length) return;
+    var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
+    var N = reviews.length;
+    for(var i = N - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)); var t = reviews[i]; reviews[i] = reviews[k]; reviews[k] = t; }
 
-  function fmtDate(iso){ var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+    function fmtDate(iso){ var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
 
-  if(grid && reviews.length){
-    reviews.forEach(function(r, i){
-      var card = document.createElement('article');
-      card.className = 'cn-review cn-card rv';
-      if(i >= SHOW_FIRST) card.hidden = true;
-
-      var text = document.createElement('p');
-      text.className = 'cn-review-text';
-      text.dir = 'auto';
-      text.textContent = r.text.trim();
-      card.appendChild(text);
-
-      if(r.text.trim().length > 260){
-        card.classList.add('is-clamped');
-        var more = document.createElement('button');
-        more.type = 'button';
-        more.className = 'cn-link-btn';
-        more.textContent = 'اقرأ كامل';
-        more.setAttribute('aria-expanded', 'false');
-        more.addEventListener('click', function(){
-          var open = card.classList.toggle('is-clamped') === false;
-          more.textContent = open ? 'أقل' : 'اقرأ كامل';
-          more.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        card.appendChild(more);
-      }
-
-      var foot = document.createElement('div');
-      foot.className = 'cn-review-foot';
-      var name = document.createElement('span');
-      name.className = 'cn-review-name';
-      name.dir = 'auto';
-      name.textContent = r.name;
-      var date = document.createElement('span');
-      date.className = 'cn-review-date';
-      date.dir = 'ltr';
-      date.textContent = fmtDate(r.date);
-      var flag = document.createElement('img');
-      flag.className = 'cn-review-flag';
-      flag.src = '/img/flags/' + r.country + '.svg';
-      flag.alt = COUNTRY[r.country] || '';
-      flag.width = 22; flag.height = 15;
-      flag.loading = 'lazy';
-      foot.append(name, date, flag);
-      card.appendChild(foot);
-
-      grid.appendChild(card);
-    });
-
-    if(toggle && reviews.length > SHOW_FIRST){
-      toggle.hidden = false;
-      toggle.textContent = 'شوف كل التقييمات (' + toAr(reviews.length) + ')';
-      toggle.addEventListener('click', function(){
-        var hidden = grid.querySelectorAll('.cn-review[hidden]');
-        hidden.forEach(function(c){ c.hidden = false; c.classList.add('is-in'); });
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.hidden = true;
-        if(hidden[0]){ hidden[0].setAttribute('tabindex','-1'); hidden[0].focus(); }
-      });
+    function card(r, dup){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cn-review cn-card';
+      if(dup){ b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
+      else b.setAttribute('aria-label', 'تقييم ' + r.name + '، اضغط لتقرأه كامل');
+      var p = document.createElement('p');
+      p.className = 'cn-review-text'; p.dir = 'auto'; p.textContent = r.text.trim();
+      var foot = document.createElement('span'); foot.className = 'cn-review-foot';
+      var who = document.createElement('span'); who.className = 'cn-review-who';
+      var n = document.createElement('span'); n.className = 'cn-review-name'; n.dir = 'auto'; n.textContent = r.name;
+      var d = document.createElement('span'); d.className = 'cn-review-date'; d.dir = 'ltr'; d.textContent = fmtDate(r.date);
+      var img = document.createElement('img'); img.className = 'cn-review-flag'; img.src = '/img/flags/' + r.country + '.svg';
+      img.alt = COUNTRY[r.country] || ''; img.width = 30; img.height = 20; img.loading = 'lazy';
+      who.append(n, d); foot.append(who, img); b.append(p, foot);
+      b.addEventListener('click', function(){ show(r); });
+      return b;
     }
-  }
+    reviews.forEach(function(r){ track.appendChild(card(r, false)); });
+
+    // --- Dialog ---
+    var openReview = null;
+    var dName = document.getElementById('cn-dialog-name'), dText = document.getElementById('cn-dialog-text');
+    var dDate = document.getElementById('cn-dialog-date'), dFlag = document.getElementById('cn-dialog-flag');
+    function fill(r){
+      dName.textContent = r.name; dText.textContent = r.text.trim(); dDate.textContent = fmtDate(r.date);
+      dFlag.src = '/img/flags/' + r.country + '.svg'; dFlag.alt = COUNTRY[r.country] || '';
+      var body = dialog.querySelector('.cn-dialog-body'); if(body) body.scrollTop = 0;
+    }
+    function show(r){
+      openReview = r; fill(r);
+      if(dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+    }
+    function step(delta){ var i = reviews.indexOf(openReview); openReview = reviews[(i + delta + N) % N]; fill(openReview); }
+    document.getElementById('cn-dialog-prev').addEventListener('click', function(){ step(-1); });
+    document.getElementById('cn-dialog-next').addEventListener('click', function(){ step(1); });
+    document.getElementById('cn-dialog-close').addEventListener('click', function(){ dialog.close(); });
+    dialog.addEventListener('click', function(e){ if(e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function(){ openReview = null; });
+    // RTL: Pfeil links = nächste Bewertung
+    dialog.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      step(e.key === 'ArrowLeft' ? 1 : -1); e.preventDefault();
+    });
+    var touchX = null;
+    dialog.addEventListener('touchstart', function(e){ touchX = e.touches[0].clientX; }, { passive:true });
+    dialog.addEventListener('touchend', function(e){
+      if(touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if(Math.abs(dx) >= 60) step(dx > 0 ? 1 : -1);
+    }, { passive:true });
+
+    // Ohne Bewegung: kein Laufband, nur waagerecht scrollbar.
+    if(reduced || !track.animate){ marquee.classList.add('is-static'); return; }
+
+    // --- Endlos-Laufband: Web-Animation auf transform (Compositor), Ziehen per JS ---
+    var setWidth = 0, x = 0, anim = null, animDur = 0, paused = false, dragging = false, manual = false;
+    var inertia = 0, suppressClick = false, raf = 0, wheelTimer = null;
+    function speed(){ return window.innerWidth < 760 ? 26 : 30; } // Pixel pro Sekunde
+    function normalize(){ if(setWidth) x = ((x % setWidth) + setWidth) % setWidth; }
+    function apply(){ track.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
+    function currentX(){ return (anim && animDur) ? (((anim.currentTime || 0) % animDur) / animDur) * setWidth : x; }
+    function stopAuto(){ if(anim){ x = currentX(); anim.cancel(); anim = null; apply(); } }
+    function startAuto(){
+      stopAuto();
+      if(!setWidth) return;
+      animDur = setWidth / speed() * 1000;
+      anim = track.animate([{ transform:'translate3d(0,0,0)' }, { transform:'translate3d(' + (-setWidth) + 'px,0,0)' }],
+        { duration: animDur, iterations: Infinity, easing: 'linear' });
+      anim.currentTime = (x / setWidth) * animDur;
+      if(paused) anim.pause();
+    }
+    function layout(){
+      if(anim){ x = currentX(); anim.cancel(); anim = null; }
+      while(track.children.length > N) track.removeChild(track.lastChild);
+      if(!marquee.clientWidth){ setWidth = 0; return; }
+      track.appendChild(card(reviews[0], true));
+      setWidth = track.children[N].offsetLeft - track.children[0].offsetLeft;
+      var need = marquee.clientWidth + track.children[0].offsetWidth + 40, j = 1;
+      while(track.scrollWidth - setWidth < need && j < N){ track.appendChild(card(reviews[j % N], true)); j++; }
+      normalize(); apply();
+      if(!manual) startAuto();
+    }
+    var lastFrame = 0;
+    function manualLoop(now){
+      var dt = Math.min((now - lastFrame) / 1000, 0.05); lastFrame = now;
+      if(!dragging){
+        if(Math.abs(inertia) > speed()){ x += inertia * dt; inertia *= Math.pow(0.92, dt * 60); normalize(); apply(); }
+        else { inertia = 0; manual = false; startAuto(); return; }
+      }
+      raf = requestAnimationFrame(manualLoop);
+    }
+    function beginManual(){ stopAuto(); manual = true; inertia = 0; cancelAnimationFrame(raf); lastFrame = performance.now(); raf = requestAnimationFrame(manualLoop); }
+
+    var startX = 0, lastX = 0, lastT = 0, vel = 0, captured = false;
+    marquee.addEventListener('pointerdown', function(e){
+      if(e.pointerType === 'mouse' && e.button !== 0) return;
+      if(!setWidth) return;
+      dragging = true; captured = false; vel = 0; startX = lastX = e.clientX; lastT = performance.now();
+      beginManual();
+    });
+    marquee.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      var dx = e.clientX - lastX, now = performance.now();
+      if(!captured && Math.abs(e.clientX - startX) > 6){ captured = true; try{ marquee.setPointerCapture(e.pointerId); }catch(err){} }
+      if(captured){ x -= dx; normalize(); apply(); vel = 0.8 * vel + 0.2 * (-dx / Math.max(now - lastT, 1) * 1000); }
+      lastX = e.clientX; lastT = now;
+    });
+    function end(e){
+      if(!dragging) return;
+      dragging = false;
+      if(captured){
+        inertia = Math.max(-2500, Math.min(2500, vel));
+        suppressClick = true; setTimeout(function(){ suppressClick = false; }, 80);
+        try{ marquee.releasePointerCapture(e.pointerId); }catch(err){}
+      }
+    }
+    marquee.addEventListener('pointerup', end);
+    marquee.addEventListener('pointercancel', end);
+    marquee.addEventListener('click', function(e){ if(suppressClick){ e.stopPropagation(); e.preventDefault(); } }, true);
+    marquee.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ paused = true; if(anim) anim.pause(); } });
+    marquee.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse'){ paused = false; if(anim) anim.play(); } });
+    marquee.addEventListener('focusin', function(e){
+      paused = true;
+      var c = e.target.closest ? e.target.closest('.cn-review') : null;
+      // nur bei Tastatur-Fokus nachschieben; ein Mausklick fokussiert den Button auch
+      if(c && setWidth && !dragging && c.matches(':focus-visible')){ stopAuto(); x = c.offsetLeft - 24; normalize(); apply(); }
+    });
+    marquee.addEventListener('focusout', function(){ paused = false; if(!manual) startAuto(); });
+    marquee.addEventListener('scroll', function(){ marquee.scrollLeft = 0; }, { passive:true });
+    marquee.addEventListener('wheel', function(e){
+      if(Math.abs(e.deltaX) > Math.abs(e.deltaY) && setWidth){
+        stopAuto(); x += e.deltaX; normalize(); apply(); e.preventDefault();
+        clearTimeout(wheelTimer); wheelTimer = setTimeout(function(){ if(!manual && !dragging) startAuto(); }, 250);
+      }
+    }, { passive:false });
+    if(window.ResizeObserver) new ResizeObserver(function(){ layout(); }).observe(marquee);
+    window.addEventListener('load', layout);
+    layout();
+  })();
 
   // ---------- 2) Scroll-Reveal ----------
   // Jedes .rv wird beobachtet; was im selben Durchlauf sichtbar wird, erscheint

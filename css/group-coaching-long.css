@@ -198,22 +198,50 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-sessions p{color:var(--cn-text); line-height:1.8;}
 @media (min-width:860px){ .cn-sessions{grid-template-columns:repeat(3,1fr); gap:18px;} .cn-sessions li{padding:30px 28px;} .cn-meta{display:block;} }
 
-/* ---------- 7. Bewertungen ---------- */
-.cn-reviews{display:grid; gap:14px; margin-top:8px;}
-@media (min-width:720px){ .cn-reviews{grid-template-columns:repeat(2,1fr); gap:16px;} }
-@media (min-width:1040px){ .cn-reviews{grid-template-columns:repeat(3,1fr);} }
-.cn-review{display:flex; flex-direction:column; gap:14px; padding:22px; align-self:start;}
-.cn-review-text{font-size:15.5px; line-height:1.8; white-space:pre-line; overflow-wrap:anywhere;}
-.cn-review.is-clamped .cn-review-text{display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden;}
-.cn-review-foot{display:flex; align-items:center; gap:10px; margin-top:auto; padding-top:12px; border-top:1px solid var(--cn-border);}
+/* ---------- 7. Bewertungen: Laufband wie auf /coaching/ ----------
+   Läuft langsam von selbst (26–30 px/s), stoppt bei Maus/Fokus, lässt sich
+   ziehen; Klick öffnet die ganze Bewertung im Dialog. */
+.cn-reviews-hint{color:var(--cn-muted); font-size:15px; margin-top:-.2em;}
+.cn-marquee{
+  margin-top:clamp(20px,3vw,28px); overflow:hidden; direction:ltr; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.cn-marquee::-webkit-scrollbar{display:none;}
+.cn-track{display:flex; gap:18px; width:max-content; padding:14px 24px 30px; will-change:transform;}
+.cn-review{
+  flex:0 0 340px; height:300px; padding:24px; text-align:start; direction:rtl; font:inherit; color:var(--cn-text); cursor:pointer;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.cn-review-text{font-size:15.5px; line-height:1.75; white-space:pre-line; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden;}
+.cn-review-foot{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--cn-border);}
+.cn-review-who{display:flex; flex-direction:column; gap:2px;}
 .cn-review-name{font-weight:700; font-size:15px;}
-.cn-review-date{font-size:13.5px; color:var(--cn-muted); font-variant-numeric:tabular-nums;}
-.cn-review-flag{width:22px; height:15px; border-radius:2px; margin-inline-start:auto; box-shadow:0 0 0 1px rgba(14,21,20,.1);}
-.cn-link-btn{background:none; border:0; padding:6px 2px; font:inherit; font-weight:600; font-size:15px; color:var(--cn-text); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; cursor:pointer;}
-.cn-link-btn:hover{text-decoration-thickness:2px;}
-.cn-review .cn-link-btn{align-self:flex-start; font-size:14px; padding:0;}
-.cn-reviews-more{margin-top:20px;}
-.cn-review[hidden]{display:none;}
+.cn-review-date{font-size:13px; color:var(--cn-muted); font-variant-numeric:tabular-nums;}
+.cn-review-flag{width:30px; height:20px; border-radius:4px; object-fit:cover; box-shadow:0 0 0 1px rgba(14,21,20,.12);}
+@media (max-width:760px){ .cn-review{flex-basis:290px; height:320px;} }
+@media (min-width:761px){ .cn-review-text{-webkit-line-clamp:6;} }
+/* ohne Bewegung: kein Laufband, stattdessen normal waagerecht scrollbar */
+.cn-marquee.is-static{overflow-x:auto; cursor:auto; user-select:auto; -webkit-user-select:auto; -webkit-mask-image:none; mask-image:none; scroll-snap-type:x mandatory;}
+.cn-marquee.is-static .cn-review{scroll-snap-align:start;}
+
+/* Dialog mit der ganzen Bewertung */
+.cn-dialog{width:min(560px,calc(100vw - 32px)); max-height:calc(100dvh - 48px); padding:0; border:0; border-radius:var(--cn-radius-lg); overflow:hidden; background:var(--cn-surface); color:var(--cn-text); box-shadow:0 24px 60px rgba(0,0,0,.28);}
+.cn-dialog[open]{display:flex; flex-direction:column; animation:cn-dlg-in .22s var(--cn-ease);}
+@keyframes cn-dlg-in{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+.cn-dialog::backdrop{background:rgba(14,21,20,.6);}
+.cn-dialog-head{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 24px 0;}
+.cn-dialog-name{font-size:19px; line-height:1.3; min-width:0; overflow-wrap:anywhere;}
+.cn-dialog-close{width:44px; height:44px; flex:0 0 auto; border:0; border-radius:50%; background:var(--cn-text); color:var(--cn-bg); display:inline-grid; place-items:center; cursor:pointer; transition:transform var(--cn-fast) ease-out;}
+.cn-dialog-close:hover{transform:scale(1.06);}
+.cn-dialog-body{padding:14px 24px 6px; overflow-y:auto; flex:1 1 auto; scrollbar-width:thin;}
+.cn-dialog-text{font-size:16.5px; line-height:1.85; white-space:pre-line;}
+.cn-dialog-meta{display:flex; align-items:center; gap:12px; margin-top:16px; font-size:13px; color:var(--cn-muted);}
+.cn-dialog-line{flex:1 1 auto; height:1px; background:var(--cn-border); min-width:16px;}
+.cn-dialog-meta img{width:32px; height:22px; border-radius:4px; object-fit:cover; box-shadow:0 0 0 1px rgba(14,21,20,.15);}
+.cn-dialog-nav{display:flex; justify-content:center; gap:16px; padding:14px 24px 22px;}
+.cn-dialog-btn{width:44px; height:44px; border-radius:50%; border:1px solid var(--cn-border); background:transparent; color:var(--cn-text); display:inline-grid; place-items:center; cursor:pointer; transition:transform var(--cn-fast) ease-out, background-color var(--cn-fast) ease-out;}
+.cn-dialog-btn:hover{background:var(--cn-subtle); transform:translateY(-1px);}
 
 /* ---------- 8. Über Rami ---------- */
 .cn-about{display:grid; gap:clamp(40px,6vw,72px); align-items:start;}

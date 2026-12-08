@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-long.css?v=3">
+<link rel="stylesheet" href="/css/group-coaching-long.css?v=4">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -185,10 +185,10 @@
 <section class="cn-section cn-tinted" id="reviews" aria-labelledby="s7-title">
   <div class="cn-wrap">
     <h2 class="cn-h2 rv" id="s7-title">شو بيقولوا المشاركين</h2>
-    <div class="cn-reviews" id="cn-reviews"></div>
-    <div class="cn-reviews-more rv">
-      <button type="button" class="cn-link-btn" id="cn-reviews-toggle" hidden aria-controls="cn-reviews" aria-expanded="false">شوف كل التقييمات</button>
-    </div>
+    <p class="cn-reviews-hint rv">اضغط على أي تقييم لتقرأه كامل.</p>
+  </div>
+  <div class="cn-marquee rv" id="cn-marquee"><div class="cn-track" id="cn-track"></div></div>
+  <div class="cn-wrap">
     <div class="cn-cta-block rv">
       <a class="cn-btn" href="#STRIPE_LINK" data-cta>احجز مقعدك <span class="cn-sep">·</span> ٢٤٠ يورو</a>
     </div>
@@ -374,7 +374,26 @@
 
 
 
+<dialog class="cn-dialog" id="cn-dialog" aria-labelledby="cn-dialog-name">
+  <div class="cn-dialog-head">
+    <strong class="cn-dialog-name" id="cn-dialog-name" dir="auto"></strong>
+    <button type="button" class="cn-dialog-close" id="cn-dialog-close" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cn-dialog-body" tabindex="0">
+    <p class="cn-dialog-text" id="cn-dialog-text" dir="auto"></p>
+    <div class="cn-dialog-meta">
+      <span id="cn-dialog-date" dir="ltr"></span>
+      <span class="cn-dialog-line" aria-hidden="true"></span>
+      <img id="cn-dialog-flag" alt="" width="32" height="22">
+    </div>
+  </div>
+  <div class="cn-dialog-nav">
+    <button type="button" class="cn-dialog-btn" id="cn-dialog-prev" aria-label="التقييم السابق"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="cn-dialog-btn" id="cn-dialog-next" aria-label="التقييم التالي"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polyline points="15 5 8 12 15 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</dialog>
+
 <script src="/js/coaching-reviews.js?v=114dc3b4" defer></script>
-<script src="/js/group-coaching-long.js?v=3" defer></script>
+<script src="/js/group-coaching-long.js?v=4" defer></script>
 </body>
 </html>
