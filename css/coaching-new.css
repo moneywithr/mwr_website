@@ -32,8 +32,8 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
   border-radius:10px; background:var(--cn-accent); color:#12160A; font-family:inherit; font-weight:700; font-size:16px;
   text-decoration:none; border:1px solid var(--cn-accent); white-space:nowrap; transition:background .15s ease, transform .15s ease;
 }
-.cn-btn:hover{background:var(--cn-accent-hover); transform:translateY(-2px); box-shadow:0 10px 20px -10px rgba(14,21,20,.3);}
-.cn-hero-cta .cn-btn{width:100%; padding:0 44px; border-radius:14px;}
+.cn-btn:hover{background:var(--cn-accent-hover);}
+.cn-hero-cta .cn-btn{width:100%; padding:0 44px; border-radius:14px; transition:background .5s ease, transform .5s ease;}
 .cn-btn[disabled], .cn-btn.cn-btn-soon{opacity:.55; cursor:not-allowed;}
 
 /* Hero */
@@ -56,19 +56,14 @@ body.coaching-new-page .cn-wrap{max-width:1160px; margin:0 auto; padding:0 24px;
 /* Einstiegs-Animation (einmalig beim Laden, Hero ist ja schon im Blickfeld):
    gleiche Fade-up-mit-Blur-Mechanik wie unser Scroll-Reveal, nur als
    Zeitstaffel statt Scroll-Trigger. */
-.cn-in{animation:cn-up .5s ease-out both;}
-.cn-in.cn-d1{animation-delay:0ms;} .cn-in.cn-d2{animation-delay:80ms;}
-.cn-in.cn-d3{animation-delay:160ms;} .cn-in.cn-d4{animation-delay:240ms;}
-@keyframes cn-up{0%{opacity:0; transform:translateY(16px);} 100%{opacity:1; transform:none;}}
+.cn-in{animation:cn-up .9s cubic-bezier(.2,.7,.2,1) both;}
+.cn-in.cn-d1{animation-delay:.05s;} .cn-in.cn-d2{animation-delay:.15s;}
+.cn-in.cn-d3{animation-delay:.3s;} .cn-in.cn-d4{animation-delay:.45s;}
+@keyframes cn-up{0%{opacity:0; transform:translateY(16px); filter:blur(8px);} 100%{opacity:1; transform:none; filter:none;}}
 
-/* Scroll-Reveal: pro Element einzeln ausgelöst, nur transform/opacity. */
-.cn-reveal.cn-reveal-anim{opacity:0; transform:translateY(16px); transition:opacity .5s ease-out, transform .5s ease-out;}
-.cn-reveal.cn-reveal-anim.is-in{opacity:1; transform:none;}
-
-/* Gestaffelte Kindelemente (Problemliste, Kennzahlen, Sitzungskarten,
-   Passend/nicht-passend-Spalten): JS setzt transition-delay = Index * 80ms. */
-.cn-reveal-item{opacity:0; transform:translateY(16px); transition:opacity .5s ease-out, transform .5s ease-out;}
-.cn-reveal-item.is-in{opacity:1; transform:none;}
+/* Scroll-Reveal (wie auf /coaching/): pro Element einzeln ausgelöst. */
+.cn-reveal.cn-reveal-anim{opacity:0; transform:translateY(24px); filter:blur(6px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease;}
+.cn-reveal.cn-reveal-anim.is-in{opacity:1; transform:none; filter:none;}
 
 /* Allgemeiner Abschnitts-Rahmen, wie die "band"-Sections der Referenz.
    Keine Trennlinie mehr zwischen den Abschnitten (Referenz hat auch keine,
@@ -213,130 +208,8 @@ body.coaching-new-page .coaching-reviews{margin:0; padding-top:0;}
 body.coaching-new-page .coaching-reviews h2, body.coaching-new-page .coaching-reviews-hint{max-width:640px; margin-inline:auto; padding-inline:24px;}
 body.coaching-new-page .review-dialog, body.coaching-new-page .review-dialog *, body.coaching-new-page .review-card{font-family:inherit;}
 
-/* Hero: Social-Proof-Zeile und Detailzeile unter der H1, Hinweistext unter dem CTA. */
-.cn-hero-proof{font-size:14.5px; font-weight:600; color:var(--cn-muted);}
-.cn-hero-details{font-size:14.5px; color:var(--cn-muted); line-height:1.8; max-width:620px;}
-.cn-hero-note{margin:0; max-width:520px; font-size:13.5px; color:var(--cn-muted); line-height:1.7;}
-
-/* Zusätzlicher CTA mitten im Fliesstext (Abschnitte 3/7), gleicher Button,
-   eigener Wrapper nur für den Abstand. */
-.cn-section-cta{padding-top:4px;}
-
-/* Problemliste (Abschnitt 2): Aufzählung mit eigenem Haken-Look statt
-   Standard-Bullet, jeder Punkt wird einzeln gestaffelt eingeblendet. */
-.cn-problem-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; max-width:640px;}
-.cn-problem-item{position:relative; padding-inline-start:28px; color:var(--cn-text); font-size:16px; line-height:1.75;}
-.cn-problem-item::before{content:""; position:absolute; inset-inline-start:0; top:9px; width:9px; height:9px; border-radius:50%; background:var(--cn-accent-hover);}
-.cn-problem-close{margin:0; max-width:640px; font-size:16px; line-height:1.8; font-weight:600; color:var(--cn-text);}
-
-/* Fliesstext-Absätze mit Leseweite (Abschnitte 3 und 5). */
-.cn-afford-text{display:flex; flex-direction:column; gap:14px; max-width:660px;}
-.cn-afford-text p{margin:0; color:var(--cn-muted); font-size:16px; line-height:1.8;}
-.cn-afford-text strong{color:var(--cn-text); font-weight:700;}
-.cn-afford-note{margin:0; max-width:640px; font-size:13px; color:var(--cn-muted);}
-
-/* Große Kennzahlen (Abschnitt 3): fett, zählt beim Einblenden hoch. */
-.cn-stats{display:flex; flex-wrap:wrap; gap:clamp(24px,4vw,40px);}
-.cn-stat-item{flex:1 1 200px; display:flex; flex-direction:column; gap:6px;}
-.cn-stat-num{direction:ltr; unicode-bidi:embed; font-size:clamp(34px,5vw,52px); font-weight:700; line-height:1.1; color:var(--cn-text);}
-.cn-stat-label{max-width:280px; font-size:14px; color:var(--cn-muted); line-height:1.6;}
-
-/* Sitzungskarten (Abschnitt 6): drei gleich große Karten im gleichen
-   Kartenstil wie der Rest der Seite. */
-.cn-session-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-.cn-session-card{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:24px; display:flex; flex-direction:column; gap:12px; transition:transform .15s ease, box-shadow .15s ease;}
-@media (hover:hover){ .cn-session-card:hover{transform:translateY(-3px); box-shadow:0 16px 32px -20px rgba(14,21,20,.22);} }
-.cn-session-badge{margin:0; display:inline-flex; width:fit-content; padding:6px 12px; border-radius:999px; background:var(--cn-tint); border:1px solid var(--cn-tint-border); color:#2E3A05; font-size:13px; font-weight:600;}
-.cn-session-card p{margin:0; color:var(--cn-muted); font-size:15px; line-height:1.75;}
-@media (max-width:820px){ .cn-session-grid{grid-template-columns:1fr;} }
-
-/* Lmein mnasbe / mo mnasbe (Abschnitt 9): zwei gegenüberstehende Spalten. */
-.cn-fit-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
-.cn-fit-col{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:clamp(22px,3.4vw,30px);}
-.cn-fit-col h3{margin:0 0 16px; font-size:17px; font-weight:700;}
-.cn-fit-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px;}
-.cn-fit-col li{display:flex; align-items:flex-start; gap:10px; font-size:15px; line-height:1.7; color:var(--cn-text);}
-.cn-fit-col li svg{flex:0 0 auto; margin-top:3px;}
-.cn-fit-yes h3{color:#3E5200;}
-.cn-fit-no h3{color:#8C2E27;}
-@media (max-width:760px){ .cn-fit-grid{grid-template-columns:1fr;} }
-
-/* Preisvergleich-Satz unter dem Buchungskasten (Abschnitt 10). */
-.cn-register-compare{margin:0; max-width:460px; font-size:14px; color:var(--cn-muted); line-height:1.7;}
-
-/* E-Mail-Erfassung (Abschnitt 10): eigenes, schlichtes Formular an Brevo,
-   gleiche Kastenform wie Preis-/Detailkasten darüber. */
-.cn-email-box{width:100%; display:flex; flex-direction:column; gap:12px; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:clamp(20px,3vw,26px); box-shadow:0 1px 2px rgba(14,21,20,.04), 0 16px 32px -16px rgba(14,21,20,.14);}
-.cn-email-label{margin:0; font-size:14.5px; color:var(--cn-muted); text-align:center;}
-.cn-email-form{display:flex; flex-direction:column; gap:10px; align-items:center;}
-.cn-email-row{display:flex; gap:10px; width:100%; max-width:420px;}
-.cn-email-input{flex:1 1 auto; min-width:0; height:46px; padding:0 16px; border-radius:10px; border:1px solid var(--cn-border); background:var(--cn-bg); color:var(--cn-text); font-family:inherit; font-size:15px;}
-.cn-email-input::placeholder{color:var(--cn-muted);}
-.cn-email-submit{height:46px; padding:0 20px;}
-.cn-email-consent{display:flex; align-items:flex-start; gap:8px; max-width:420px; font-size:12.5px; color:var(--cn-muted); line-height:1.6; text-align:start;}
-.cn-email-consent input{margin-top:3px; flex:0 0 auto;}
-.cn-email-consent a{color:var(--cn-text); text-decoration:underline;}
-.cn-email-status{margin:0; min-height:16px; font-size:13px;}
-.cn-email-status.ok{color:#3E5200;} .cn-email-status.err{color:#8C2E27;}
-.cn-email-hp{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); opacity:0;}
-.cn-sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}
-@media (max-width:480px){ .cn-email-row{flex-direction:column;} }
-
-/* Sitzplätze-Hinweis (Abschnitt 11). */
-.cn-seats-card{max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:12px; text-align:center; align-items:center;}
-.cn-seats-badge{display:inline-flex; padding:8px 18px; border-radius:999px; background:var(--cn-tint); border:1px solid var(--cn-tint-border); color:#2E3A05; font-weight:700; font-size:15px;}
-.cn-seats-card p{margin:0; color:var(--cn-muted); font-size:15px; line-height:1.75; max-width:520px;}
-
-/* Bewertungen: einfache Karten statt Karussell/Dialog, eigene Daten aus
-   window.COACHING_REVIEWS, per <details> ausklappbar (kein eigenes JS-Modal). */
-.cn-reviews-hint{margin:0; color:var(--cn-muted); font-size:14.5px;}
-.cn-review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
-.cn-review-card{background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); padding:20px; display:flex; flex-direction:column; gap:10px;}
-.cn-review-head{display:flex; align-items:center; gap:10px;}
-.cn-review-flag{width:22px; height:15px; border-radius:3px; object-fit:cover; box-shadow:0 0 0 1px rgba(14,21,20,.12); flex:0 0 auto;}
-.cn-review-name{font-weight:700; font-size:14.5px; color:var(--cn-text); overflow-wrap:anywhere;}
-.cn-review-date{margin-inline-start:auto; font-size:12.5px; color:var(--cn-muted); direction:ltr;}
-.cn-review-text{margin:0; font-size:14px; line-height:1.75; color:var(--cn-muted); white-space:pre-line;}
-.cn-review-card details summary{cursor:pointer; font-size:14px; line-height:1.75; color:var(--cn-muted); white-space:pre-line; list-style:none;}
-.cn-review-card details summary::-webkit-details-marker{display:none;}
-.cn-review-card details[open] summary{display:none;}
-.cn-review-more{color:var(--cn-text); font-weight:600; white-space:nowrap;}
-@media (max-width:980px){ .cn-review-grid{grid-template-columns:repeat(2,1fr);} }
-@media (max-width:620px){ .cn-review-grid{grid-template-columns:1fr;} }
-
-/* Footer: Rechtslinks, die noch nicht existieren, werden als reiner Text
-   statt als Link angezeigt, bis die jeweilige Seite steht. */
-.cn-footer-legal-pending{color:var(--cn-muted); font-size:14.5px; cursor:default;}
-.cn-footer-disclaimer{display:flex; flex-direction:column; gap:10px; padding:28px 0; color:var(--cn-muted); font-size:12.5px; line-height:1.7; border-bottom:1px solid var(--cn-border);}
-.cn-footer-disclaimer p{margin:0;}
-
-/* Sticky-CTA (nur Mobile): erscheint erst, nachdem der Hero den Viewport
-   verlassen hat; reine transform/opacity-Transition, kein Reflow. */
-.cn-sticky-cta{
-  position:fixed; inset-inline:12px; bottom:12px; z-index:40; display:none;
-  align-items:center; justify-content:center; height:52px; border-radius:14px;
-  background:var(--cn-accent); color:#12160A; font-weight:700; font-size:15.5px; text-decoration:none;
-  box-shadow:0 12px 28px -10px rgba(14,21,20,.35);
-  opacity:0; transform:translateY(16px); pointer-events:none;
-  transition:opacity .3s ease, transform .3s ease, background .15s ease;
-}
-.cn-sticky-cta:hover{background:var(--cn-accent-hover);}
-.cn-sticky-cta.is-visible{opacity:1; transform:none; pointer-events:auto;}
-@media (max-width:760px){ .cn-sticky-cta{display:flex;} }
-
-/* Fokus-Sichtbarkeit (Tastatur) für alle interaktiven Elemente der Seite. */
-body.coaching-new-page a:focus-visible,
-body.coaching-new-page button:focus-visible,
-body.coaching-new-page input:focus-visible,
-body.coaching-new-page summary:focus-visible{
-  outline:3px solid #AEC0F2; outline-offset:2px; border-radius:6px;
-}
-
 @media (prefers-reduced-motion:reduce){
   .cn-in{animation:none; opacity:1; transform:none; filter:none;}
   .cn-reveal.cn-reveal-anim{transition:none; opacity:1; transform:none; filter:none;}
-  .cn-reveal-item{transition:none !important; opacity:1 !important; transform:none !important;}
   .cn-faq-plus{animation:none !important;}
-  .cn-session-card{transition:none;}
-  .cn-sticky-cta{transition:none;}
 }
