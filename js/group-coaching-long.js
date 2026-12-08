@@ -18,9 +18,6 @@
   var year = document.getElementById('cn-year');
   if(year) year.textContent = new Date().getFullYear();
 
-  // ---------- Arabisch-indische Ziffern ----------
-  var AR = '٠١٢٣٤٥٦٧٨٩';
-  function toAr(n){ return String(n).replace(/\d/g, function(d){ return AR[d]; }); }
 
   // ---------- 5) Bewertungen: Reihe zum Wischen + Dialog (bewegt sich nicht von selbst) ----------
   // Gleiche Daten wie dort (Name, Text, Datum, Flagge), Reihenfolge bei jedem Aufruf zufällig.
@@ -144,10 +141,10 @@
       if(t0 === null) t0 = t;
       var p = Math.min((t - t0) / 800, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + toAr(Math.round(target * eased));
+      el.textContent = prefix + Math.round(target * eased);
       if(p < 1) requestAnimationFrame(step); else el.textContent = final;
     }
-    el.textContent = prefix + toAr(0);
+    el.textContent = prefix + 0;
     requestAnimationFrame(step);
   }
   if(!reduced && hasIO && nums.length){
@@ -176,58 +173,49 @@
   }
 
   // ---------- 8) Rechner: Kosten pro Tag Aufschub ----------
-  // Endwert einer monatlichen Sparrate (nachschüssig), 7 % p. a. monatlich verzinst.
-  // "Heute" = 30 Jahre, "später" = 30 - Aufschub Jahre (gleiches Enddatum).
+  // Bewusst einfach: nur der Monatsbetrag ist einstellbar. Annahmen fest:
+  // 7 % p. a. (monatlich verzinst), Vergleich "heute starten" vs. "in 5 Jahren
+  // starten", beides bis 30 Jahre ab heute. Kosten/Tag = Differenz / (5 × 365).
   (function(){
     var calc = document.getElementById('cn-calc');
     if(!calc) return;
-    var YEARS = 30, R = 0.07 / 12, MIN = 1, MAX = 100000;
+    var YEARS = 30, DELAY = 5, R = 0.07 / 12, MAX = 100000;
     var amountEl = document.getElementById('cn-calc-amount');
     var range = document.getElementById('cn-calc-range');
-    var dayEl = document.getElementById('cn-calc-day');
-    var nowEl = document.getElementById('cn-calc-now'), lateEl = document.getElementById('cn-calc-late');
-    var lateLabel = document.getElementById('cn-calc-late-label'), diffEl = document.getElementById('cn-calc-diff');
-    var fillNow = document.getElementById('cn-calc-fill-now'), fillLate = document.getElementById('cn-calc-fill-late');
-    var amountBtns = calc.querySelectorAll('[data-amount]'), delayBtns = calc.querySelectorAll('[data-delay]');
-    var fmt = window.Intl ? new Intl.NumberFormat('ar-EG', { maximumFractionDigits:0 }) : { format: function(n){ return toAr(Math.round(n)); } };
-    var fmt1 = window.Intl ? new Intl.NumberFormat('ar-EG', { maximumFractionDigits:1 }) : fmt;
-    function dayTxt(n){ return n < 10 ? fmt1.format(Math.round(n * 10) / 10) : fmt.format(Math.round(n)); }
-    var amount = 200, delay = 5, shown = 0, anim = null, first = true;
-    var DELAY_TXT = { 1:'إذا بلّشت بعد سنة', 3:'إذا بلّشت بعد ٣ سنين', 5:'إذا بلّشت بعد ٥ سنين', 10:'إذا بلّشت بعد ١٠ سنين' };
+    var dayEl = document.getElementById('cn-calc-day'), diffEl = document.getElementById('cn-calc-diff');
+    var amountBtns = calc.querySelectorAll('[data-amount]');
+    var fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits:0 });
+    var amount = 200, shown = 0, anim = null, first = true;
 
     function fv(m, years){ var n = years * 12; return m * (Math.pow(1 + R, n) - 1) / R; }
-    function parse(v){ v = String(v).replace(/[٠-٩]/g, function(d){ return AR.indexOf(d); }).replace(/[^\d]/g, ''); return v ? parseInt(v, 10) : 0; }
-    function euro(n){ return fmt.format(Math.round(n / 100) * 100) + ' €'; }
+    function parse(v){ v = String(v).replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 0x0660; }).replace(/[^\d]/g, ''); return v ? parseInt(v, 10) : 0; }
     function setRangeFill(){ var p = (Math.min(Math.max(amount, 25), 2000) - 25) / (2000 - 25) * 100; range.style.setProperty('--p', p + '%'); }
 
     function animateDay(to){
       if(anim) cancelAnimationFrame(anim);
-      if(reduced || first){ first = false; shown = to; dayEl.textContent = dayTxt(to); return; }
+      if(reduced || first){ first = false; shown = to; dayEl.textContent = fmt.format(to); return; }
       var from = shown, t0 = null;
       dayEl.classList.remove('is-bump'); void dayEl.offsetWidth; dayEl.classList.add('is-bump');
       (function step(t){
         if(t0 === null) t0 = t;
         var p = Math.min((t - t0) / 450, 1), e = 1 - Math.pow(1 - p, 3);
         shown = from + (to - from) * e;
-        dayEl.textContent = dayTxt(p < 1 && to >= 10 ? Math.round(shown) : shown);
+        dayEl.textContent = fmt.format(Math.round(shown));
         if(p < 1) anim = requestAnimationFrame(step); else { shown = to; anim = null; }
       })(performance.now());
     }
 
     function render(){
-      var now = fv(amount, YEARS), late = fv(amount, YEARS - delay), diff = now - late;
-      var perDay = diff / (delay * 365);
-      nowEl.textContent = euro(now); lateEl.textContent = euro(late); diffEl.textContent = euro(diff);
-      lateLabel.textContent = DELAY_TXT[delay];
-      fillNow.style.setProperty('--w', 1); fillLate.style.setProperty('--w', now ? (late / now).toFixed(3) : 0);
-      animateDay(perDay >= 10 ? Math.round(perDay) : Math.round(perDay * 10) / 10);
+      var diff = fv(amount, YEARS) - fv(amount, YEARS - DELAY);
+      diffEl.textContent = fmt.format(Math.round(diff / 1000) * 1000) + ' €';
+      animateDay(Math.max(1, Math.round(diff / (DELAY * 365))));
       amountBtns.forEach(function(b){ b.classList.toggle('is-on', +b.getAttribute('data-amount') === amount); });
       setRangeFill();
     }
 
     amountEl.addEventListener('input', function(){
       var v = Math.min(parse(amountEl.value), MAX);
-      amount = Math.max(v, MIN);
+      amount = Math.max(v, 1);
       if(v) amountEl.value = v;
       if(amount >= 25 && amount <= 2000) range.value = amount;
       render();
@@ -235,11 +223,6 @@
     amountEl.addEventListener('blur', function(){ amountEl.value = amount; });
     range.addEventListener('input', function(){ amount = +range.value; amountEl.value = amount; render(); });
     amountBtns.forEach(function(b){ b.addEventListener('click', function(){ amount = +b.getAttribute('data-amount'); amountEl.value = amount; range.value = amount; render(); }); });
-    delayBtns.forEach(function(b){ b.addEventListener('click', function(){
-      delay = +b.getAttribute('data-delay');
-      delayBtns.forEach(function(x){ var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
-      render();
-    }); });
     render();
   })();
 

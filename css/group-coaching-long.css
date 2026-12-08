@@ -12,6 +12,11 @@
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;}
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;}
 
+/* Ziffern wie auf der Hauptseite (IBM Plex Mono), nur für 0-9 und Zahlzeichen */
+@font-face{font-family:'MWR Digits';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0030-0039;}
+@font-face{font-family:'MWR Digits';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0030-0039;}
+@font-face{font-family:'MWR Digits';font-style:normal;font-weight:600 800;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');unicode-range:U+0030-0039;}
+
 /* ---------- Design-Tokens ---------- */
 :root{
   /* Farben (aus der früheren /coaching-new/-Vorschau) */
@@ -39,7 +44,7 @@
   --cn-shadow-md:0 1px 2px rgba(14,21,20,.05),0 18px 36px -18px rgba(14,21,20,.22);
 
   /* Typo */
-  --cn-font:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;
+  --cn-font:'MWR Digits','IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;
   --cn-fs:17px;
   --cn-measure:58ch;           /* ~55–75 Zeichen pro Zeile */
 
@@ -374,8 +379,7 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
   .cn-sticky{transform:none;}
 }
 
-/* Mittelpunkt als Trenner: neben arabisch-indischen Ziffern sieht "·" sonst wie
-   eine Null (٠) aus, deshalb mit Luft und gedämpft. */
+/* Mittelpunkt als Trenner: mit Luft und gedämpft. */
 .cn-sep{display:inline-block; margin-inline:.35em; opacity:.45; font-weight:400;}
 
 
@@ -486,48 +490,13 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 /* Lesefortschritt oben (Lime) */
 .cn-progress{position:fixed; inset-inline:0; top:0; height:3px; z-index:60; background:var(--cn-accent); transform-origin:right; transform:scaleX(0); pointer-events:none;}
 
-/* =====================================================================
-   v8: 5 Schritte als Treppe (RTL: rechts "هاد انت", links "راحة مالية")
-   ===================================================================== */
-.cn-stairs{margin:clamp(12px,2vw,20px) 0 clamp(32px,5vw,52px);}
-.cn-stairs-list{--u:18px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); align-items:end; gap:clamp(4px,1.2vw,14px); padding-top:16px;}
-.cn-stair{display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0;}
-.cn-stair-bar{display:block; width:100%; height:calc(var(--i) * var(--u) * 1.6 + var(--u)); border-radius:10px 10px 4px 4px;
-  background:linear-gradient(to top, rgba(218,255,0,calc(.08 + var(--i) * .07)), rgba(218,255,0,calc(.18 + var(--i) * .09)));
-  border:1px solid rgba(218,255,0,.28); border-bottom:0; transform-origin:bottom;}
-.cn-stair-n{display:grid; place-items:center; width:clamp(34px,5vw,52px); height:clamp(34px,5vw,52px); border-radius:50%; background:var(--cn-accent); color:var(--cn-on-accent); font-weight:700; font-size:clamp(15px,2vw,21px); box-shadow:0 8px 24px -6px rgba(218,255,0,.5);}
-.cn-stair-label{font-size:clamp(11.5px,1.5vw,15px); font-weight:600; color:var(--cn-bg); text-align:center; line-height:1.35;}
-.cn-stair-you .cn-stair-n{background:var(--cn-ink); border:2px dashed rgba(251,251,250,.55); box-shadow:none; animation:cn-ring 2.2s ease-out infinite;}
-.cn-stair-you .cn-stair-n::after{content:""; width:10px; height:10px; border-radius:50%; background:var(--cn-bg);}
-.cn-stair-you .cn-stair-bar{background:rgba(251,251,250,.06); border-color:rgba(251,251,250,.15);}
-.cn-stair-you .cn-stair-label{color:rgba(251,251,250,.7);}
-.cn-stair-goal .cn-stair-n{background:var(--cn-on-accent); color:var(--cn-accent); border:2px solid var(--cn-accent);}
-.cn-stair-goal .cn-stair-bar{background:var(--cn-accent); border-color:var(--cn-accent); animation:cn-goal-glow 3s ease-in-out infinite;}
-.cn-stair-goal .cn-stair-label{color:var(--cn-accent); font-weight:700;}
 @keyframes cn-ring{0%{box-shadow:0 0 0 0 rgba(218,255,0,.55);} 100%{box-shadow:0 0 0 16px rgba(218,255,0,0);}}
-@keyframes cn-goal-glow{0%,100%{box-shadow:0 10px 30px -12px rgba(218,255,0,.35);} 50%{box-shadow:0 14px 50px -6px rgba(218,255,0,.75);}}
-.cn-stairs-goal{margin-top:20px; padding:14px 18px; border-radius:12px; background:rgba(218,255,0,.08); border:1px solid rgba(218,255,0,.25); max-width:var(--cn-measure);}
-.cn-dark .cn-stairs-goal{color:var(--cn-bg);}
-.cn-stairs-goal b{color:var(--cn-accent);}
-@media (min-width:760px){ .cn-stairs-list{--u:26px;} }
-@media (hover:hover){ .cn-stair .cn-stair-n{transition:transform 300ms cubic-bezier(.34,1.56,.64,1);} .cn-stair:hover .cn-stair-n{transform:translateY(-4px) scale(1.08);} }
-/* Animation: Stufen wachsen nacheinander, Zahlen ploppen drauf */
-.js .cn-stairs.rv{opacity:1; transform:none;}
-.js .cn-stair-bar{transform:scaleY(0); transition:transform 700ms var(--cn-ease); transition-delay:calc(var(--i) * 120ms + 100ms);}
-.js .cn-stair-n, .js .cn-stair-label{opacity:0; translate:0 10px; transition:opacity 450ms var(--cn-ease), translate 450ms cubic-bezier(.34,1.56,.64,1); transition-delay:calc(var(--i) * 120ms + 450ms);}
-.js .cn-stairs.is-in .cn-stair-bar{transform:scaleY(1);}
-.js .cn-stairs.is-in .cn-stair-n, .js .cn-stairs.is-in .cn-stair-label{opacity:1; translate:0 0;}
-@media (prefers-reduced-motion:reduce){
-  .js .cn-stair-bar{transform:none;}
-  .js .cn-stair-n, .js .cn-stair-label{opacity:1; translate:none;}
-}
 
 /* =====================================================================
    v8: Rechner "كم عم يكلفك كل يوم تأجيل"
    ===================================================================== */
 .cn-calc{margin-top:clamp(28px,4vw,44px); background:var(--cn-ink); color:var(--cn-bg); border-radius:var(--cn-radius-lg); padding:clamp(22px,4vw,40px); position:relative; overflow:hidden; isolation:isolate; box-shadow:0 30px 60px -30px rgba(14,21,20,.6);}
 .cn-calc::before{content:""; position:absolute; z-index:-1; width:520px; height:520px; inset-inline-start:-180px; top:-260px; border-radius:50%; background:radial-gradient(circle,rgba(218,255,0,.2),transparent 65%); animation:cn-float 12s ease-in-out infinite alternate;}
-.cn-calc-head{display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin-bottom:clamp(20px,3vw,30px);}
 .cn-calc-badge{font-size:12.5px; font-weight:700; padding:3px 12px; border-radius:999px; background:rgba(218,255,0,.14); color:var(--cn-accent); border:1px solid rgba(218,255,0,.3);}
 .cn-calc h3{font-size:clamp(21px,3vw,28px); line-height:1.4;}
 .cn-calc-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(22px,3vw,36px);}
@@ -549,7 +518,6 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-calc-presets button:hover{border-color:var(--cn-accent); transform:translateY(-1px);}
 .cn-calc-presets button.is-on{background:var(--cn-accent); color:var(--cn-on-accent); border-color:var(--cn-accent);}
 .cn-calc-presets button:focus-visible{outline:2px solid var(--cn-accent); outline-offset:2px;}
-.cn-calc-assume{font-size:13.5px; color:rgba(251,251,250,.6);}
 .cn-calc-out{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:var(--cn-radius-md); padding:clamp(20px,3vw,28px); display:flex; flex-direction:column; gap:14px;}
 .cn-calc-day-label{font-weight:600; color:rgba(251,251,250,.75);}
 .cn-calc-day{display:flex; align-items:baseline; gap:10px; line-height:1; margin-top:-4px !important;}
@@ -557,14 +525,66 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-calc-day span{font-size:22px; font-weight:700;}
 .cn-calc-day b.is-bump{animation:cn-bump 350ms var(--cn-ease);}
 @keyframes cn-bump{0%{transform:scale(1);} 40%{transform:scale(1.06);} 100%{transform:scale(1);}}
-.cn-calc-bars{display:flex; flex-direction:column; gap:14px; margin-top:6px;}
-.cn-calc-bar-top{display:flex; justify-content:space-between; gap:12px; font-size:14.5px; margin-bottom:6px;}
-.cn-calc-bar-top span{color:rgba(251,251,250,.75);}
-.cn-calc-bar-top b{font-variant-numeric:tabular-nums;}
-.cn-calc-track{display:block; height:10px; border-radius:10px; background:rgba(255,255,255,.08); overflow:hidden;}
-.cn-calc-fill{display:block; height:100%; width:100%; border-radius:10px; background:var(--cn-accent); transform-origin:right; transform:scaleX(var(--w,1)); transition:transform 600ms var(--cn-ease);}
-.is-late .cn-calc-fill{background:rgba(251,251,250,.45);}
-.cn-calc-diff{margin-top:4px !important; padding-top:14px; border-top:1px solid rgba(255,255,255,.1); color:rgba(251,251,250,.8);}
-.cn-calc-diff b{color:var(--cn-bg);}
 .cn-calc :focus-visible{outline-color:var(--cn-accent);}
 .cn-section .cn-calc p + p{margin-top:0;}
+
+/* Rechner v9: einfacher (nur Betrag), Ergebnis groß */
+.cn-calc-inputs > h3{margin-bottom:4px;}
+.cn-calc-inputs{gap:16px; align-items:stretch;}
+.cn-calc-inputs .cn-calc-badge{align-self:flex-start;}
+.cn-calc-out{justify-content:center; text-align:start;}
+.cn-calc-total{font-size:clamp(16px,1.8vw,18px); color:rgba(251,251,250,.8); line-height:1.7; padding-top:14px; border-top:1px solid rgba(255,255,255,.1);}
+.cn-calc-total b{color:var(--cn-bg); font-size:1.25em; white-space:nowrap;}
+.cn-calc-day b{font-size:clamp(64px,12vw,104px);}
+
+/* =====================================================================
+   v9: 5 Schritte als Prozess (Desktop: waagrecht, Mobil: senkrecht)
+   ===================================================================== */
+.cn-proc{margin:clamp(12px,2vw,20px) 0 clamp(36px,5vw,56px); display:flex; flex-direction:column; gap:18px;}
+.cn-proc-end{display:flex; align-items:center; gap:12px; font-weight:600;}
+.cn-proc-start{color:rgba(251,251,250,.75);}
+.cn-proc-dot{width:44px; height:44px; flex:0 0 44px; border-radius:50%; border:2px dashed rgba(251,251,250,.55); display:grid; place-items:center; animation:cn-ring 2.2s ease-out infinite;}
+.cn-proc-dot::after{content:""; width:10px; height:10px; border-radius:50%; background:var(--cn-bg);}
+.cn-proc-goal{align-self:stretch; padding:16px 18px; border-radius:var(--cn-radius-md); background:var(--cn-accent); color:var(--cn-on-accent); animation:cn-goal-glow 3s ease-in-out infinite; line-height:1.6;}
+.cn-proc-goal b{display:block; font-size:18px;}
+.cn-proc-flag{flex:0 0 44px; width:44px; height:44px; border-radius:50%; background:var(--cn-on-accent); color:var(--cn-accent); display:grid; place-items:center;}
+@keyframes cn-goal-glow{0%,100%{box-shadow:0 10px 30px -12px rgba(218,255,0,.35);} 50%{box-shadow:0 14px 50px -6px rgba(218,255,0,.7);}}
+
+.cn-proc-track{position:relative;}
+.cn-proc-line{position:absolute; inset-inline-start:21px; top:8px; bottom:8px; width:2px; background:rgba(251,251,250,.14); border-radius:2px;}
+.cn-proc-line-fill{position:absolute; inset:0; background:var(--cn-accent); transform-origin:top; border-radius:2px; box-shadow:0 0 12px rgba(218,255,0,.6);}
+.cn-proc-list{position:relative; display:flex; flex-direction:column; gap:14px;}
+.cn-proc-step{display:flex; gap:16px; align-items:flex-start;}
+.cn-proc-n{position:relative; z-index:1; flex:0 0 44px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--cn-accent); color:var(--cn-on-accent); font-weight:600; font-size:18px; box-shadow:0 0 0 6px var(--cn-ink), 0 8px 24px -6px rgba(218,255,0,.5);}
+.cn-proc-body{flex:1; padding:16px 18px; border-radius:var(--cn-radius-md); background:#18211F; border:1px solid #2A3533; transition:border-color var(--cn-fast), transform var(--cn-fast);}
+.cn-proc-body h3{font-size:17.5px; color:var(--cn-bg); margin-bottom:4px;}
+.cn-dark .cn-proc-body p{font-size:15px; line-height:1.7; color:rgba(251,251,250,.72);}
+@media (hover:hover){ .cn-proc-step:hover .cn-proc-body{border-color:rgba(218,255,0,.5); transform:translateY(-3px);} }
+
+@media (min-width:900px){
+  .cn-proc-line{inset-inline:10%; top:25px; bottom:auto; width:auto; height:2px;}
+  .cn-proc-line-fill{transform-origin:right;}
+  .cn-proc-line::after{content:""; position:absolute; top:50%; right:0; width:10px; height:10px; margin:-5px -5px 0 0; border-radius:50%; background:#fff; box-shadow:0 0 14px 4px rgba(218,255,0,.9); animation:cn-travel 3.6s ease-in-out infinite; animation-delay:1.6s; opacity:0;}
+  .cn-proc-list{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px;}
+  .cn-proc-step{flex-direction:column; align-items:center; gap:14px; text-align:center;}
+  .cn-proc-n{width:52px; height:52px; flex-basis:52px; font-size:21px; box-shadow:0 0 0 8px var(--cn-ink), 0 10px 30px -6px rgba(218,255,0,.5);}
+  .cn-proc-body{width:100%; padding:18px 16px;}
+  .cn-proc-goal{align-self:flex-end; max-width:420px;}
+}
+@keyframes cn-travel{0%{right:0; opacity:0;} 10%{opacity:1;} 90%{opacity:1;} 100%{right:100%; opacity:0;}}
+
+/* Ablauf: Linie füllt sich, Schritte kommen nacheinander, Zahlen ploppen */
+.js .cn-proc.rv{opacity:1; transform:none;}
+.js .cn-proc-line-fill{transform:scaleY(0); transition:transform 1400ms var(--cn-ease) 200ms;}
+@media (min-width:900px){ .js .cn-proc-line-fill{transform:scaleX(0);} }
+.js .cn-proc.is-in .cn-proc-line-fill{transform:none;}
+.js .cn-proc-step, .js .cn-proc-end{opacity:0; translate:0 14px; transition:opacity 500ms var(--cn-ease), translate 500ms var(--cn-ease); transition-delay:calc(var(--i,0) * 180ms + 150ms);}
+.js .cn-proc-goal{--i:6;}
+.js .cn-proc.is-in .cn-proc-step, .js .cn-proc.is-in .cn-proc-end{opacity:1; translate:0 0;}
+.js .cn-proc-n{scale:.4; transition:scale 600ms cubic-bezier(.34,1.56,.64,1); transition-delay:calc(var(--i) * 180ms + 300ms);}
+.js .cn-proc.is-in .cn-proc-n{scale:1;}
+@media (prefers-reduced-motion:reduce){
+  .js .cn-proc-line-fill{transform:none !important;}
+  .js .cn-proc-step, .js .cn-proc-end{opacity:1; translate:none;}
+  .js .cn-proc-n{scale:1;}
+}
