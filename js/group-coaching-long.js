@@ -226,19 +226,19 @@
     render();
   })();
 
-  // ---------- 9) Inflation: 100 € verlieren Kaufkraft (2,5 % p. a. angenommen) ----------
+  // ---------- 9) Inflation: 1000 € verlieren Kaufkraft (2,5 % p. a. angenommen) ----------
   (function(){
     var r = document.getElementById('cn-infl-range');
     if(!r) return;
     var yEl = document.getElementById('cn-infl-years'), vEl = document.getElementById('cn-infl-val');
     var lEl = document.getElementById('cn-infl-loss'), bill = document.getElementById('cn-infl-bill');
     function render(){
-      var y = +r.value, v = Math.round(100 / Math.pow(1.025, y));
-      yEl.textContent = y; document.getElementById('cn-infl-unit').textContent = y === 1 ? 'سنة' : y === 2 ? 'سنين' : y <= 10 ? 'سنين' : 'سنة'; vEl.textContent = v + ' €'; lEl.textContent = (100 - v) + ' €';
-      bill.style.setProperty('--k', Math.sqrt(v / 100));
+      var y = +r.value, v = Math.round(1000 / Math.pow(1.025, y));
+      yEl.textContent = y; document.getElementById('cn-infl-unit').textContent = y === 1 ? 'سنة' : y === 2 ? 'سنين' : y <= 10 ? 'سنين' : 'سنة'; vEl.textContent = v + ' €'; lEl.textContent = (1000 - v) + ' €';
+      bill.style.setProperty('--k', Math.sqrt(v / 1000));
       bill.querySelector('span').textContent = v + ' €';
       r.style.setProperty('--p', ((y - 1) / 29 * 100) + '%');
-      r.setAttribute('aria-valuetext', y + ' سنين: ' + v + ' يورو');
+      r.setAttribute('aria-valuetext', y + ' سنين: ' + v + ' يورو من 1000');
     }
     r.addEventListener('input', render); render();
   })();

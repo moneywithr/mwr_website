@@ -704,3 +704,5 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 /* v13: Preis-Karte enger */
 .cn-price-card{gap:14px;}
 .cn-price-sub{margin-top:-4px;}
+.cn-section .cn-pension .cn-pension-note{margin-top:16px; padding-top:14px; border-top:1px solid var(--cn-border); font-size:15px; line-height:1.75; color:var(--cn-text);}
+.cn-pension-note b{color:#B3261E;}
