@@ -312,7 +312,7 @@
 
   })();
 
-  // ---------- 10) 5 Schritte als S-Weg: Punkt läuft langsam von Station zu Station bis zur Zielflagge ----------
+  // ---------- 10) 5 Schritte als welliger Weg: Punkt läuft langsam von Station zu Station bis zur Zielflagge ----------
   (function(){
     var svg = document.getElementById('cn-road');
     if(!svg) return;
@@ -321,7 +321,7 @@
     var me = document.getElementById('cn-road-me'), nodesG = document.getElementById('cn-road-nodes');
     var flag = document.getElementById('cn-road-flag'), start = document.getElementById('cn-road-start');
     var L = path.getTotalLength();
-    var STOPS = [0, .13, .3, .5, .7, .87, 1]; // Start, 1–5, Ziel
+    var STOPS = [0, .12, .29, .47, .64, .82, 1]; // Start, 1–5, Ziel
     function pt(f){ return path.getPointAtLength(L * f); }
     var nodes = [];
     for(var i = 1; i <= 5; i++){
@@ -334,7 +334,7 @@
       g.appendChild(inner); nodesG.appendChild(g); nodes.push(g);
     }
     var e = pt(1); flag.setAttribute('transform', 'translate(' + (e.x - 4).toFixed(1) + ' ' + (e.y + 8).toFixed(1) + ')');
-    var s0 = pt(0); start.setAttribute('x', s0.x.toFixed(1)); start.setAttribute('y', (s0.y - 24).toFixed(1));
+    var s0 = pt(0); start.setAttribute('transform', 'translate(' + s0.x.toFixed(1) + ' ' + s0.y.toFixed(1) + ')');
     fill.style.strokeDasharray = L; 
     function setAt(f){
       fill.style.strokeDashoffset = L * (1 - f);

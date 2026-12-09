@@ -789,3 +789,12 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-road-flag.is-on .cn-road-cloth{animation:cn-wave 1.4s ease-in-out infinite alternate;}
 @keyframes cn-wave{from{transform:skewY(0) scaleX(1);} to{transform:skewY(-4deg) scaleX(.94);}}
 .cn-road .cn-road-cloth{fill:url(#cn-chk); stroke:#E9ECEA; stroke-width:1.2;}
+/* v19: Weg kleiner und unregelmäßig (Wellen), Start als Kreis */
+.cn-road{width:min(100%,400px);}
+.cn-road-base{stroke-width:22;}
+.cn-road-node circle{r:15;}
+.cn-road-start-ring{fill:none; stroke:rgba(251,251,250,.6); stroke-width:2; stroke-dasharray:3 3;}
+.cn-road-start-dot{fill:rgba(251,251,250,.85);}
+.cn-road-start{animation:none;}
+.cn-road-start-ring{transform-box:fill-box; transform-origin:center; animation:cn-spin 8s linear infinite;}
+@keyframes cn-spin{to{transform:rotate(360deg);}}
