@@ -312,6 +312,56 @@
 
   })();
 
+  // ---------- 10) 5 Schritte als S-Weg: Punkt läuft langsam von Station zu Station bis zur Zielflagge ----------
+  (function(){
+    var svg = document.getElementById('cn-road');
+    if(!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var path = document.getElementById('cn-road-path'), fill = document.getElementById('cn-road-fill');
+    var me = document.getElementById('cn-road-me'), nodesG = document.getElementById('cn-road-nodes');
+    var flag = document.getElementById('cn-road-flag'), start = document.getElementById('cn-road-start');
+    var L = path.getTotalLength();
+    var STOPS = [0, .13, .3, .5, .7, .87, 1]; // Start, 1–5, Ziel
+    function pt(f){ return path.getPointAtLength(L * f); }
+    var nodes = [];
+    for(var i = 1; i <= 5; i++){
+      var p = pt(STOPS[i]);
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cn-road-node');
+      g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '17');
+      var t = document.createElementNS(NS, 'text'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('y', '6'); t.textContent = i;
+      var inner = document.createElementNS(NS, 'g'); inner.setAttribute('class', 'cn-road-node-in'); inner.append(c, t);
+      g.appendChild(inner); nodesG.appendChild(g); nodes.push(g);
+    }
+    var e = pt(1); flag.setAttribute('transform', 'translate(' + (e.x - 4).toFixed(1) + ' ' + (e.y + 8).toFixed(1) + ')');
+    var s0 = pt(0); start.setAttribute('x', s0.x.toFixed(1)); start.setAttribute('y', (s0.y - 24).toFixed(1));
+    fill.style.strokeDasharray = L; 
+    function setAt(f){
+      fill.style.strokeDashoffset = L * (1 - f);
+      var p = pt(f); me.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      nodes.forEach(function(n, k){ n.classList.toggle('is-on', f >= STOPS[k + 1] - 0.001); });
+      flag.classList.toggle('is-on', f >= 0.999);
+    }
+    if(reduced || !hasIO){ setAt(1); return; }
+    setAt(0);
+    var LEG = 1100, PAUSE = 450; // langsam: pro Etappe gut 1,5 s
+    function leg(i){
+      if(i >= STOPS.length) return;
+      var from = STOPS[i - 1], to = STOPS[i], t0 = null;
+      (function step(t){
+        if(t0 === null) t0 = t;
+        var q = Math.min((t - t0) / LEG, 1), k = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+        setAt(from + (to - from) * k);
+        if(q < 1) requestAnimationFrame(step); else setTimeout(function(){ leg(i + 1); }, PAUSE);
+      })(performance.now());
+    }
+    var io = new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting) return;
+      io.disconnect(); setTimeout(function(){ leg(1); }, 400);
+    }, { threshold: 0.45 });
+    io.observe(svg);
+  })();
+
   // ---------- 7) Lesefortschritt (Lime-Linie oben) ----------
   var bar = document.getElementById('cn-progress');
   if(bar && !reduced){

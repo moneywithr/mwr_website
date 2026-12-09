@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-long.css?v=bb1617f3">
+<link rel="stylesheet" href="/css/group-coaching-long.css?v=1fee65b5">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -223,18 +223,22 @@
     </div>
     <div class="cn-proc rv" id="cn-proc">
       <span class="cn-sr">نظام الخطوات الخمسة: من "هاد انت اليوم" خطوة خطوة لحد "راحة مالية".</span>
-      <div class="cn-proc-track">
-        <span class="cn-proc-line" aria-hidden="true"><span class="cn-proc-line-fill"></span></span>
-        <ol class="cn-proc-list" aria-hidden="true">
-        <li class="cn-proc-step cn-proc-start" style="--i:0"><span class="cn-proc-dot"></span><span class="cn-proc-label">هاد انت</span></li>
-        <li class="cn-proc-step" style="--i:1"><span class="cn-proc-n">1</span></li>
-        <li class="cn-proc-step" style="--i:2"><span class="cn-proc-n">2</span></li>
-        <li class="cn-proc-step" style="--i:3"><span class="cn-proc-n">3</span></li>
-        <li class="cn-proc-step" style="--i:4"><span class="cn-proc-n">4</span></li>
-        <li class="cn-proc-step" style="--i:5"><span class="cn-proc-n">5</span></li>
-        <li class="cn-proc-step cn-proc-goal-step" style="--i:6"><span class="cn-proc-flag"><svg width="22" height="22"><use href="#i-trophy"/></svg></span><span class="cn-proc-label">راحة مالية</span></li>
-        </ol>
-      </div>
+      <svg class="cn-road" id="cn-road" viewBox="0 0 360 440" aria-hidden="true">
+        <defs>
+          <pattern id="cn-chk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#0E1514"/><rect x="4" y="4" width="4" height="4" fill="#0E1514"/></pattern>
+        </defs>
+        <path id="cn-road-path" class="cn-road-base" d="M318 60H96C42 60 42 210 96 210H264C318 210 318 360 264 360H52"/>
+        <path class="cn-road-mid" d="M318 60H96C42 60 42 210 96 210H264C318 210 318 360 264 360H52"/>
+        <path id="cn-road-fill" class="cn-road-fill" d="M318 60H96C42 60 42 210 96 210H264C318 210 318 360 264 360H52"/>
+        <g id="cn-road-nodes"></g>
+        <g class="cn-road-flag" id="cn-road-flag">
+          <path d="M0 0V-58" class="cn-road-pole"/>
+          <path d="M0 -58C10 -62 20 -54 30 -58C40 -62 46 -58 46 -58V-30C46 -30 40 -34 30 -30C20 -26 10 -34 0 -30Z" fill="url(#cn-chk)" class="cn-road-cloth"/>
+          <text x="22" y="26" text-anchor="middle" class="cn-road-label cn-road-goal">راحة مالية</text>
+        </g>
+        <g class="cn-road-me" id="cn-road-me"><circle r="11" class="cn-road-me-ring"/><circle r="6" class="cn-road-me-dot"/></g>
+        <text id="cn-road-start" text-anchor="middle" class="cn-road-label">هاد انت</text>
+      </svg>
     </div>
   </div>
 </section>
@@ -499,6 +503,6 @@
 </dialog>
 
 <script src="/js/coaching-reviews.js?v=114dc3b4" defer></script>
-<script src="/js/group-coaching-long.js?v=8f14b5d5" defer></script>
+<script src="/js/group-coaching-long.js?v=f36edbe6" defer></script>
 </body>
 </html>
