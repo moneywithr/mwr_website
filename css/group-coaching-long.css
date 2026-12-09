@@ -793,3 +793,13 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-road{width:min(100%,400px);}
 .cn-road-base{stroke-width:22;}
 .cn-road-node circle{r:15;}
+/* v20: keine Straße mehr: Punktlinie wächst, Stationen und Flagge erscheinen nacheinander */
+.cn-road .cn-road-dots{stroke:var(--cn-accent); stroke-width:4.5; stroke-dasharray:0 11; stroke-linecap:round;}
+.cn-road-node{opacity:0; transition:opacity 250ms ease-out;}
+.cn-road-node .cn-road-node-in{transform:scale(.3);}
+.cn-road-node.is-on{opacity:1;}
+.cn-road-node.is-on .cn-road-node-in{transform:scale(1);}
+.cn-road-node.is-on circle{fill:var(--cn-accent); stroke:var(--cn-ink); stroke-width:3;}
+.cn-road-flag{opacity:0; transform-box:fill-box; transform-origin:50% 100%;}
+.cn-road-flag.is-on{opacity:1; animation:cn-flag-in 500ms cubic-bezier(.34,1.56,.64,1);}
+@keyframes cn-flag-in{from{scale:.3;} to{scale:1;}}

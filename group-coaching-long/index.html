@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-long.css?v=e716f92b">
+<link rel="stylesheet" href="/css/group-coaching-long.css?v=41439814">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -227,16 +227,14 @@
         <defs>
           <pattern id="cn-chk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#0E1514"/><rect x="4" y="4" width="4" height="4" fill="#0E1514"/></pattern>
         </defs>
-        <path id="cn-road-path" class="cn-road-base" d="M326 44C286 20 256 70 214 60C168 48 150 16 104 34C58 52 48 104 92 122C138 140 196 104 250 118C306 132 330 178 296 210C262 242 206 214 158 228C108 242 82 280 40 270"/>
-        <path class="cn-road-mid" d="M326 44C286 20 256 70 214 60C168 48 150 16 104 34C58 52 48 104 92 122C138 140 196 104 250 118C306 132 330 178 296 210C262 242 206 214 158 228C108 242 82 280 40 270"/>
-        <path id="cn-road-fill" class="cn-road-fill" d="M326 44C286 20 256 70 214 60C168 48 150 16 104 34C58 52 48 104 92 122C138 140 196 104 250 118C306 132 330 178 296 210C262 242 206 214 158 228C108 242 82 280 40 270"/>
+        <mask id="cn-road-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="300"><path id="cn-road-reveal" d="M326 44C286 20 256 70 214 60C168 48 150 16 104 34C58 52 48 104 92 122C138 140 196 104 250 118C306 132 330 178 296 210C262 242 206 214 158 228C108 242 82 280 40 270" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask>
+        <path id="cn-road-path" class="cn-road-dots" d="M326 44C286 20 256 70 214 60C168 48 150 16 104 34C58 52 48 104 92 122C138 140 196 104 250 118C306 132 330 178 296 210C262 242 206 214 158 228C108 242 82 280 40 270" mask="url(#cn-road-mask)"/>
         <g id="cn-road-nodes"></g>
         <g class="cn-road-flag" id="cn-road-flag">
           <path d="M0 0V-58" class="cn-road-pole"/>
           <path d="M0 -58C10 -62 20 -54 30 -58C40 -62 46 -58 46 -58V-30C46 -30 40 -34 30 -30C20 -26 10 -34 0 -30Z" fill="url(#cn-chk)" class="cn-road-cloth"/>
           <text x="22" y="26" text-anchor="middle" class="cn-road-label cn-road-goal">راحة مالية</text>
         </g>
-        <g class="cn-road-me" id="cn-road-me"><circle r="11" class="cn-road-me-ring"/><circle r="6" class="cn-road-me-dot"/></g>
       </svg>
     </div>
   </div>
@@ -512,6 +510,6 @@
 </dialog>
 
 <script src="/js/coaching-reviews.js?v=114dc3b4" defer></script>
-<script src="/js/group-coaching-long.js?v=c01d7163" defer></script>
+<script src="/js/group-coaching-long.js?v=160a57c0" defer></script>
 </body>
 </html>

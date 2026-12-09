@@ -312,14 +312,13 @@
 
   })();
 
-  // ---------- 10) 5 Schritte als welliger Weg: Punkt läuft langsam von Station zu Station bis zur Zielflagge ----------
+  // ---------- 10) 5 Schritte als welliger Weg: Punktlinie wächst von Station zu Station, jede Station erscheint erst beim Erreichen, am Ende die Zielflagge ----------
   (function(){
     var svg = document.getElementById('cn-road');
     if(!svg) return;
     var NS = 'http://www.w3.org/2000/svg';
-    var path = document.getElementById('cn-road-path'), fill = document.getElementById('cn-road-fill');
-    var me = document.getElementById('cn-road-me'), nodesG = document.getElementById('cn-road-nodes');
-    var flag = document.getElementById('cn-road-flag');
+    var path = document.getElementById('cn-road-path'), reveal = document.getElementById('cn-road-reveal');
+    var nodesG = document.getElementById('cn-road-nodes'), flag = document.getElementById('cn-road-flag');
     var L = path.getTotalLength();
     var STOPS = [0, .2, .4, .6, .8, 1]; // 1–5, Ziel
     function pt(f){ return path.getPointAtLength(L * f); }
@@ -334,10 +333,10 @@
       g.appendChild(inner); nodesG.appendChild(g); nodes.push(g);
     }
     var e = pt(1); flag.setAttribute('transform', 'translate(' + (e.x - 4).toFixed(1) + ' ' + (e.y + 8).toFixed(1) + ')');
-    fill.style.strokeDasharray = L; 
+    // Punktlinie wird nur bis zur aktuellen Stelle aufgedeckt; Stationen erscheinen erst, wenn sie erreicht sind
+    reveal.style.strokeDasharray = L;
     function setAt(f){
-      fill.style.strokeDashoffset = L * (1 - f);
-      var p = pt(f); me.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      reveal.style.strokeDashoffset = L * (1 - f);
       nodes.forEach(function(n, k){ n.classList.toggle('is-on', f >= STOPS[k] - 0.001); });
       flag.classList.toggle('is-on', f >= 0.999);
     }
