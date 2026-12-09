@@ -724,3 +724,6 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-infl-stage.is-popped .cn-balloon-pop{opacity:1; transform:none;}
 @keyframes cn-burst{0%{opacity:1; transform:scale(.4);} 100%{opacity:0; transform:scale(1.3);}}
 @media (prefers-reduced-motion:reduce){ .cn-infl-stage.is-popped .cn-balloon-burst{opacity:1; transform:none;} }
+/* Falten, je schlaffer desto sichtbarer */
+.cn-balloon-wrinkles{stroke:var(--cn-ink); stroke-width:2.2; stroke-linecap:round; fill:none; opacity:var(--wr,0); transition:opacity 400ms ease-out;}
+.cn-balloon-skin{transition:fill 400ms ease-out;}

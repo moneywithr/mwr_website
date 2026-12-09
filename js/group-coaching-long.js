@@ -240,10 +240,33 @@
       ball.style.setProperty('--sx', Math.pow(k, 0.55).toFixed(3));
       ball.style.setProperty('--sy', Math.pow(k, 0.9).toFixed(3));
       ball.classList.toggle('is-popped', y >= 30);
+      ball.style.setProperty('--wr', Math.min(Math.max((1 - k) * 1.9, 0), .9).toFixed(2));
       r.style.setProperty('--p', ((y - 1) / 29 * 100) + '%');
       r.setAttribute('aria-valuetext', y + ' سنين: ' + v + ' يورو من 1000');
     }
-    r.addEventListener('input', render); render();
+    r.addEventListener('input', function(){ stop(); render(); });
+    render();
+
+    // Läuft einmal von selbst los, sobald sichtbar: Jahr für Jahr bis 29 (platzt nicht von selbst).
+    // Jede Berührung des Sliders stoppt das sofort.
+    var timer = null;
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){ r.addEventListener(ev, stop, { passive:true }); });
+    var box = document.getElementById('cn-infl');
+    if(!reduced && hasIO && box){
+      var io = new IntersectionObserver(function(en){
+        if(!en[0].isIntersecting) return;
+        io.disconnect();
+        r.value = 1; render();
+        setTimeout(function(){
+          timer = setInterval(function(){
+            if(+r.value >= 29){ stop(); return; }
+            r.value = +r.value + 1; render();
+          }, 260);
+        }, 700);
+      }, { threshold: 0.6 });
+      io.observe(box);
+    }
   })();
 
   // ---------- 7) Lesefortschritt (Lime-Linie oben) ----------
