@@ -226,28 +226,66 @@
     render();
   })();
 
-  // ---------- 9) Inflation: 1000 € verlieren Kaufkraft (2,5 % p. a. angenommen) ----------
+  // ---------- 9) Inflation: 1000-€-Schein brennt ab (2,5 % p. a. angenommen) ----------
+  // Verbrannter Anteil = verlorene Kaufkraft. Die Brandkante läuft von links nach rechts.
   (function(){
     var r = document.getElementById('cn-infl-range');
     if(!r) return;
-    var yEl = document.getElementById('cn-infl-years'), vEl = document.getElementById('cn-infl-val');
-    var lEl = document.getElementById('cn-infl-loss'), ball = document.getElementById('cn-infl-balloon').parentNode;
+    var whenEl = document.getElementById('cn-infl-when'), vEl = document.getElementById('cn-infl-val');
+    var lEl = document.getElementById('cn-infl-loss');
+    var cut = document.getElementById('cn-bn-cut'), charEl = document.getElementById('cn-bn-char');
+    var flames = document.getElementById('cn-bn-flames');
+    var NS = 'http://www.w3.org/2000/svg';
+    // feste, unregelmäßige Kante (gleich bei jedem Aufruf, damit sie nicht flackert)
+    var JAG = [0,9,-6,12,-3,7,-10,5,-4,11,-7,3,-8,6,0];
+    var FLAMES = [];
+    for(var f = 0; f < 5; f++){
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cn-bn-flame');
+      g.style.animationDelay = (f * 0.17) + 's';
+      var glow = document.createElementNS(NS, 'circle'); glow.setAttribute('r', '16'); glow.setAttribute('fill', 'url(#cn-bn-glow)');
+      var outer = document.createElementNS(NS, 'path'); outer.setAttribute('d', 'M0 0C-9 -6 -7 -16 -2 -26C0 -18 6 -16 5 -8C9 -10 8 -4 6 0Z'); outer.setAttribute('fill', '#FF7A1A');
+      var inner = document.createElementNS(NS, 'path'); inner.setAttribute('d', 'M0 0C-4 -3 -3 -9 0 -14C1 -9 4 -7 3 -3Z'); inner.setAttribute('fill', '#FFD34D');
+      g.append(glow, outer, inner); flames.appendChild(g); FLAMES.push(g);
+    }
+    function edge(x){
+      var pts = [], n = JAG.length - 1;
+      for(var i = 0; i <= n; i++) pts.push([x + JAG[i], 20 + 150 * i / n]);
+      return pts;
+    }
+    function draw(lost){
+      var x = 10 + 320 * lost;           // Brandkante
+      var e = edge(x);
+      var d = 'M340 0H' + e[0][0] + 'V20';
+      e.forEach(function(p){ d += 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
+      d += 'V190H340Z';
+      cut.setAttribute('d', lost > 0.005 ? d : 'M0 0H340V190H0Z');
+      var c = 'M' + e[0][0] + ' ' + e[0][1];
+      e.forEach(function(p){ c += 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
+      charEl.setAttribute('d', lost > 0.005 ? c : '');
+      FLAMES.forEach(function(g, k){
+        var p = e[2 + k * 3];
+        g.setAttribute('transform', 'translate(' + (p[0] + 2).toFixed(1) + ' ' + (p[1] + 6).toFixed(1) + ')');
+        g.style.opacity = lost > 0.005 ? 1 : 0;
+      });
+    }
+    function when(y){
+      whenEl.textContent = '';
+      if(y === 1){ whenEl.textContent = 'بعد سنة'; return; }
+      if(y === 2){ whenEl.textContent = 'بعد سنتين'; return; }
+      var b = document.createElement('b'); b.textContent = y;
+      whenEl.append('بعد ', b, ' ' + (y <= 10 ? 'سنين' : 'سنة'));
+    }
     function render(){
       var y = +r.value, v = Math.round(1000 / Math.pow(1.025, y));
-      yEl.textContent = y <= 2 ? '' : y; document.getElementById('cn-infl-unit').textContent = y === 1 ? 'سنة' : y === 2 ? 'سنتين' : y <= 10 ? 'سنين' : 'سنة'; vEl.textContent = v + ' €'; lEl.textContent = (1000 - v) + ' €';
-      var k = v / 1000;
-      // Ballon: wird schlaffer (Höhe schrumpft stärker als Breite); bei 30 Jahren platzt er
-      ball.style.setProperty('--sx', Math.pow(k, 0.55).toFixed(3));
-      ball.style.setProperty('--sy', Math.pow(k, 0.9).toFixed(3));
-      ball.classList.toggle('is-popped', y >= 30);
-      ball.style.setProperty('--wr', Math.min(Math.max((1 - k) * 1.9, 0), .9).toFixed(2));
+      when(y); vEl.textContent = v + ' €'; lEl.textContent = (1000 - v) + ' €';
+      draw((1000 - v) / 1000);
       r.style.setProperty('--p', ((y - 1) / 29 * 100) + '%');
       r.setAttribute('aria-valuetext', y + ' سنين: ' + v + ' يورو من 1000');
     }
     r.addEventListener('input', function(){ stop(); render(); });
     render();
 
-    // Läuft einmal von selbst los, sobald sichtbar: Jahr für Jahr bis 29 (platzt nicht von selbst).
+    // Läuft einmal von selbst los, sobald sichtbar: Jahr für Jahr bis 30.
     // Jede Berührung des Sliders stoppt das sofort.
     var timer = null;
     function stop(){ if(timer){ clearInterval(timer); timer = null; } }
@@ -260,7 +298,7 @@
         r.value = 1; render();
         setTimeout(function(){
           timer = setInterval(function(){
-            if(+r.value >= 29){ stop(); return; }
+            if(+r.value >= 30){ stop(); return; }
             r.value = +r.value + 1; render();
           }, 260);
         }, 700);
