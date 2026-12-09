@@ -679,3 +679,28 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-gift{align-items:center; gap:12px; padding:12px 14px; font-size:15px;}
 .cn-gift-icon{flex:0 0 30px; width:30px; height:30px; border-radius:8px;}
 @media (prefers-reduced-motion:reduce){ .js .cn-bar-fill{transform:none;} }
+
+/* v13: Inflation – Geldschein schrumpft */
+.cn-infl{margin-top:clamp(24px,3.5vw,36px); padding:clamp(20px,3vw,28px); border-radius:var(--cn-radius-md); background:var(--cn-bg); border:1px solid var(--cn-border);}
+.cn-infl label{font-weight:600; font-size:clamp(17px,1.9vw,19px); line-height:1.7; display:block;}
+.cn-infl label b{display:inline-block; min-width:1.4em; text-align:center; color:var(--cn-lime-ink); font-variant-numeric:tabular-nums;}
+.cn-infl-stage{position:relative; height:150px; margin:18px 0 6px; display:grid; place-items:center;}
+.cn-bill{grid-area:1/1; width:240px; height:120px; border-radius:12px; display:grid; place-items:center; transform-origin:center;}
+.cn-bill span{font-size:34px; font-weight:700; direction:ltr; font-variant-numeric:tabular-nums;}
+.cn-bill-ghost{border:2px dashed #C9CEC9; color:#B5BBB6;}
+.cn-bill-ghost span{opacity:0;}
+.cn-bill-now{background:var(--cn-ink); color:var(--cn-accent); box-shadow:0 14px 30px -16px rgba(14,21,20,.6), inset 0 0 0 6px var(--cn-ink), inset 0 0 0 7px rgba(218,255,0,.35); transform:scale(var(--k,1)); transition:transform 450ms var(--cn-ease);}
+.cn-infl-out{text-align:center; font-weight:600;}
+.cn-infl-out b{font-size:1.35em; color:#B3261E; direction:ltr; display:inline-block; font-variant-numeric:tabular-nums;}
+.cn-infl-loss{display:block; font-size:14.5px; color:var(--cn-muted); font-weight:500;}
+.cn-infl-range{margin-top:14px; background:linear-gradient(to left, var(--cn-text) var(--p,31%), var(--cn-border) var(--p,31%));}
+.cn-infl-range::-webkit-slider-thumb{background:var(--cn-accent); border-color:var(--cn-text); box-shadow:0 0 0 2px var(--cn-text);}
+.cn-infl-range::-moz-range-thumb{background:var(--cn-accent); border-color:var(--cn-text);}
+.cn-infl-range:focus-visible{outline-color:var(--cn-text);}
+.cn-infl-scale{display:flex; justify-content:space-between; font-size:13px; color:var(--cn-muted);}
+.cn-section .cn-infl p + p{margin-top:8px;}
+.cn-infl .cn-fine{margin-top:10px; font-size:13px;}
+@media (max-width:400px){ .cn-bill{width:200px; height:100px;} .cn-bill span{font-size:28px;} .cn-infl-stage{height:124px;} }
+/* v13: Preis-Karte enger */
+.cn-price-card{gap:14px;}
+.cn-price-sub{margin-top:-4px;}

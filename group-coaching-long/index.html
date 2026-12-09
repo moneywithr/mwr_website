@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-long.css?v=59d49fcb">
+<link rel="stylesheet" href="/css/group-coaching-long.css?v=7cbfd3e6">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -103,8 +103,21 @@
 <!-- 3. الاستثمار رفاهية؟ -->
 <section class="cn-section cn-tinted" aria-labelledby="s3-title">
   <div class="cn-wrap cn-narrow">
-    <h2 class="cn-h2 rv" id="s3-title">مفكر الاستثمار <span class="cn-accent-ink">رفاهية؟</span></h2>
+    <h2 class="cn-h2 rv" id="s3-title">مفكر الاستثمار <span class="cn-accent-ink">رفاهية؟</span> خلينا نحكي.</h2>
     <p class="cn-lead-xl rv">يا ترى الـ100 يورو من 10 سنين بتعمل متل الـ100 يورو اليوم؟ الجواب أكيد بتعرفه، وهو لأ! المصاري عم تخسر قيمتها كل سنة.</p>
+    <div class="cn-infl rv" id="cn-infl">
+      <div class="cn-infl-head">
+        <label for="cn-infl-range">خبّيت 100 يورو بالبيت. بعد <b id="cn-infl-years">10</b> <span id="cn-infl-unit">سنين</span>، قديش بتسوى فعلياً؟</label>
+      </div>
+      <div class="cn-infl-stage" aria-hidden="true">
+        <div class="cn-bill cn-bill-ghost"><span>100 €</span></div>
+        <div class="cn-bill cn-bill-now" id="cn-infl-bill"><span>100 €</span></div>
+      </div>
+      <p class="cn-infl-out" aria-live="polite">قيمتها الحقيقية: <b id="cn-infl-val">78 €</b> <span class="cn-infl-loss">(خسرت <span id="cn-infl-loss">22 €</span> بدون ما تحس)</span></p>
+      <input class="cn-calc-range cn-infl-range" id="cn-infl-range" type="range" min="1" max="30" step="1" value="10">
+      <div class="cn-infl-scale" aria-hidden="true"><span>سنة</span><span>30 سنة</span></div>
+      <p class="cn-fine">حسبة تقريبية بافتراض تضخم 2.5% بالسنة.</p>
+    </div>
     <div class="cn-pension rv" id="cn-pension">
       <p class="cn-pension-q">وبتعرف إنو راتبك التقاعدي بعد 40 سنة شغل راح يكون <b>أقل من 40%</b> من راتبك الحالي؟</p>
       <div class="cn-bars" aria-hidden="true">
@@ -317,14 +330,14 @@
         <p class="cn-price-sub">للشخص الواحد، يشمل كل الجلسات.</p>
         <ul class="cn-checklist">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>شرح نظري وعملي عن الاستثمار</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>منتعلم كيف تستخدم المنصة وع شو تنتبه</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>نتعلم كيف نستغل الضرائب</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>جلسة كاملة مخصصة لأسئلتك</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>كيف تختار المنصة المناسبة وتستخدمها صح</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>كيف تستفيد من الإعفاءات الضريبية</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>جلسة كاملة مخصصة لأسئلتك، وتسجيل لكل جلسة</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>الجلسات الثلاث كلها مشمولة بالسعر</span></li>
         </ul>
         <div class="cn-gift">
           <span class="cn-gift-icon" aria-hidden="true"><svg width="16" height="16"><use href="#i-gift"/></svg></span>
-          <p><b>هدية:</b> 3 من منتجاتي بتحصل عليهم مجاناً، قيمتهم 50 يورو.</p>
+          <p><b>هدية:</b> 3 من منتجاتي بتحصل عليهم مجاناً، قيمتهم أكتر من 50 يورو.</p>
         </div>
         <a class="cn-btn cn-btn-full" href="#STRIPE_LINK" data-cta>احجز مقعدك <span class="cn-sep">·</span> 240 يورو</a>
         <p class="cn-fine">السعر نهائي، بدون ضريبة قيمة مضافة حسب <span dir="ltr" lang="de" style="white-space:nowrap">§19 UStG</span>. الدفع بالبطاقة أو PayPal.</p>
@@ -445,6 +458,6 @@
 </dialog>
 
 <script src="/js/coaching-reviews.js?v=114dc3b4" defer></script>
-<script src="/js/group-coaching-long.js?v=b82c966f" defer></script>
+<script src="/js/group-coaching-long.js?v=c52d276d" defer></script>
 </body>
 </html>
