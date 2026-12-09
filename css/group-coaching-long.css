@@ -803,3 +803,17 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-road-flag{opacity:0; transform-box:fill-box; transform-origin:50% 100%;}
 .cn-road-flag.is-on{opacity:1; animation:cn-flag-in 500ms cubic-bezier(.34,1.56,.64,1);}
 @keyframes cn-flag-in{from{scale:.3;} to{scale:1;}}
+
+/* v22: Ziel = kleines Kissen mit „zzz“ statt Flagge, Weg etwas kleiner */
+.cn-road{width:min(100%,360px);}
+.cn-road .cn-road-pillow-body{fill:#F3F1EA; stroke:rgba(14,21,20,.25); stroke-width:1;}
+.cn-road .cn-road-pillow-seam{fill:none; stroke:rgba(14,21,20,.14); stroke-width:1.2;}
+.cn-road-pillow-tuft{fill:rgba(14,21,20,.22);}
+.cn-road-pillow-in{transform-box:fill-box; transform-origin:50% 100%;}
+.cn-road-flag.is-on .cn-road-pillow-in{animation:cn-pillow-in 600ms cubic-bezier(.34,1.56,.64,1);}
+@keyframes cn-pillow-in{0%{transform:scale(.3,.3);} 60%{transform:scale(1.12,.88);} 100%{transform:none;}}
+.cn-road-z{font:700 11px 'IBM Plex Sans',system-ui,sans-serif; fill:var(--cn-accent); opacity:0;}
+.cn-road-z:nth-of-type(2){font-size:13px;} .cn-road-z:nth-of-type(3){font-size:15px;}
+.cn-road-flag.is-on .cn-road-z{animation:cn-zzz 2.1s ease-in-out var(--d) infinite;}
+@keyframes cn-zzz{0%{opacity:0; transform:translate(0,4px);} 30%{opacity:1;} 75%{opacity:1;} 100%{opacity:0; transform:translate(4px,-6px);}}
+@media (prefers-reduced-motion:reduce){ .cn-road-z{opacity:1;} .cn-road-flag.is-on .cn-road-z, .cn-road-flag.is-on .cn-road-pillow-in{animation:none;} }

@@ -312,7 +312,7 @@
 
   })();
 
-  // ---------- 10) 5 Schritte als welliger Weg: Punktlinie wächst von Station zu Station, jede Station erscheint erst beim Erreichen, am Ende die Zielflagge ----------
+  // ---------- 10) 5 Schritte als welliger Weg: Punktlinie wächst von Station zu Station, jede Station erscheint erst beim Erreichen, am Ende ein Kissen (= finanzielle Ruhe) ----------
   (function(){
     var svg = document.getElementById('cn-road');
     if(!svg) return;
@@ -332,7 +332,7 @@
       var inner = document.createElementNS(NS, 'g'); inner.setAttribute('class', 'cn-road-node-in'); inner.append(c, t);
       g.appendChild(inner); nodesG.appendChild(g); nodes.push(g);
     }
-    var e = pt(1); flag.setAttribute('transform', 'translate(' + (e.x - 4).toFixed(1) + ' ' + (e.y + 8).toFixed(1) + ')');
+    var e = pt(1); flag.setAttribute('transform', 'translate(' + (e.x + 4).toFixed(1) + ' ' + (e.y + 2).toFixed(1) + ')');
     // Punktlinie wird nur bis zur aktuellen Stelle aufgedeckt; Stationen erscheinen erst, wenn sie erreicht sind
     reveal.style.strokeDasharray = L;
     function setAt(f){
@@ -342,7 +342,7 @@
     }
     if(reduced || !hasIO){ setAt(1); return; }
     setAt(0);
-    var LEG = 650, PAUSE = 200; // pro Etappe knapp 1 s
+    var LEG = 430, PAUSE = 110; // pro Etappe gut 0,5 s
     function leg(i){
       if(i >= STOPS.length) return;
       var from = STOPS[i - 1], to = STOPS[i], t0 = null;
