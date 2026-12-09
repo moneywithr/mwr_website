@@ -608,3 +608,74 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 }
 /* FAQ hat jetzt hellen Hintergrund: Karten darin auf Seitenfarbe */
 .cn-tinted .cn-faq details{background:var(--cn-bg);}
+
+/* =====================================================================
+   v12: ruhiger & aufgeräumter. Kein Raster im Hero, kein Glanzstreifen,
+   kompakte Problem-Liste, Renten-Balken, Vergleich "جربت / هون",
+   neutrale Passt-Boxen (nur Icons grün/rot), Rechner-Label mit Icon.
+   ===================================================================== */
+/* Hero: statt Raster nur ein weicher Verlauf von oben */
+.cn-hero-dark::before{background-image:none; -webkit-mask-image:none; mask-image:none;
+  background:linear-gradient(180deg,rgba(218,255,0,.05) 0%,transparent 45%),radial-gradient(120% 80% at 100% 0%,#17211F 0%,transparent 60%);}
+.cn-btn::after{display:none;}
+
+/* Problem-Liste: eine Box, Zeilen mit Trennlinie, "لو" vorne */
+.cn-pains{margin-top:16px; gap:0; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); overflow:hidden;}
+.cn-pains li{display:flex; gap:10px; padding:11px 16px; border:0; border-radius:0; background:none; line-height:1.6; font-size:16px;}
+.cn-pains li + li{border-top:1px solid var(--cn-border);}
+.cn-pains li > b{flex:0 0 auto; color:var(--cn-lime-ink); font-weight:700;}
+@media (hover:hover){ .cn-pains li:hover{transform:none; background:var(--cn-subtle);} }
+
+/* Rente: zwei Balken */
+.cn-pension{margin-top:clamp(24px,3.5vw,36px); padding:clamp(20px,3vw,28px); border-radius:var(--cn-radius-md); background:var(--cn-bg); border:1px solid var(--cn-border);}
+.cn-pension-q{font-weight:600; font-size:clamp(17px,1.9vw,19px); line-height:1.7;}
+.cn-pension-q b{color:#B3261E;}
+.cn-bars{margin-top:18px; display:flex; flex-direction:column; gap:12px;}
+.cn-bar{display:grid; grid-template-columns:7.5em minmax(0,1fr) 3.2em; align-items:center; gap:12px; font-size:14.5px;}
+.cn-bar-label{font-weight:600; color:var(--cn-muted);}
+.cn-bar-track{height:14px; border-radius:7px; background:var(--cn-subtle); overflow:hidden;}
+.cn-bar-fill{display:block; height:100%; width:var(--w); border-radius:7px; background:var(--cn-text);}
+.cn-bar-low .cn-bar-fill{background:#D9534A;}
+.cn-bar-val{font-weight:700; text-align:end; direction:ltr; font-variant-numeric:tabular-nums;}
+.cn-bar-low .cn-bar-val{color:#B3261E;}
+.js .cn-bar-fill{transform:scaleX(0); transform-origin:right; transition:transform 1100ms var(--cn-ease);}
+.js .cn-pension.is-in .cn-bar-fill{transform:none;}
+.js .cn-pension.is-in .cn-bar-low .cn-bar-fill{transition-delay:350ms;}
+.cn-section .cn-pension p + p{margin-top:0;}
+.cn-pension + p{margin-top:clamp(20px,3vw,28px) !important;}
+
+/* Rechner: Label mit Icon statt Pille, Abstand zum Kleingedruckten */
+.cn-calc-badge{display:inline-flex; align-items:center; gap:8px; padding:0; background:none; border:0; border-radius:0; font-size:14px; font-weight:600; color:rgba(251,251,250,.7);}
+.cn-calc-badge svg{width:30px; height:30px; padding:6px; border-radius:8px; background:var(--cn-accent); color:var(--cn-on-accent);}
+.cn-calc + .cn-fine{margin-top:18px;}
+.cn-cost .cn-fine + .cn-cta-block{margin-top:clamp(28px,4vw,40px);}
+
+/* System: Ziel-Icon (Pokal) */
+.cn-proc-flag{background:var(--cn-accent); color:var(--cn-on-accent); border:0;}
+.cn-proc{margin-bottom:0;}
+
+/* Vergleich: جربت / هون */
+.cn-vs{display:grid; gap:14px; margin-top:8px;}
+.cn-vs-row{display:grid; grid-template-columns:minmax(0,1fr); border-radius:var(--cn-radius-md); overflow:hidden; border:1px solid var(--cn-border); background:var(--cn-bg);}
+.cn-vs-before, .cn-vs-after{padding:16px 18px; line-height:1.7;}
+.cn-vs-before b{display:block; font-size:17px; margin-bottom:2px;}
+.cn-vs-before p{color:var(--cn-muted); font-size:15.5px;}
+.cn-vs-after{background:var(--cn-ink); color:var(--cn-bg); font-weight:600;}
+.cn-vs-tag{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; margin-bottom:6px;}
+.cn-vs-tag svg{width:16px; height:16px; padding:2px; border-radius:5px;}
+.cn-vs-before .cn-vs-tag{color:#B3261E;} .cn-vs-before .cn-vs-tag svg{background:#FBE9E7;}
+.cn-vs-after .cn-vs-tag{color:var(--cn-accent);} .cn-vs-after .cn-vs-tag svg{background:rgba(218,255,0,.16);}
+@media (min-width:760px){ .cn-vs-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .cn-vs-before,.cn-vs-after{padding:22px 24px;} }
+.cn-vs-foot{margin-top:clamp(24px,3.5vw,36px);}
+.cn-section .cn-vs p + p{margin-top:0;}
+
+/* Passt / passt nicht: gleiche neutrale Box, nur Icons grün/rot */
+.cn-fit-yes, .cn-fit-no{background:var(--cn-bg); border-color:var(--cn-border);}
+.cn-fit-yes svg{color:#1E7A3C; background:#E6F4EA;}
+.cn-fit-no svg{color:#B3261E; background:#FBE9E7;}
+.cn-fit-yes h3{color:#1E7A3C;} .cn-fit-no h3{color:#B3261E;}
+
+/* Geschenk: kleiner */
+.cn-gift{align-items:center; gap:12px; padding:12px 14px; font-size:15px;}
+.cn-gift-icon{flex:0 0 30px; width:30px; height:30px; border-radius:8px;}
+@media (prefers-reduced-motion:reduce){ .js .cn-bar-fill{transform:none;} }
