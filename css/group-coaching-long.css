@@ -864,3 +864,6 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-road .cn-road-you-arrow{fill:none; stroke:rgba(251,251,250,.7); stroke-width:1.5; stroke-linecap:round;}
 .cn-road-you{font-size:14px; fill:#FBFBFA; font-weight:700;}
 @media (prefers-reduced-motion:reduce){ .cn-road-flag.is-on .cn-road-bed-in, .cn-road-flag.is-on .cn-road-breathe, .cn-road-flag.is-on .cn-road-mouth{animation:none;} }
+
+/* Benachrichtigung zum Termin: unter der Schluss-Karte */
+.cn-final-notify{max-width:680px; margin:clamp(18px,3vw,28px) auto 0;}
