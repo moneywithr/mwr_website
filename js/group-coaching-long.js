@@ -227,45 +227,50 @@
   })();
 
   // ---------- 9) Inflation: 1000-€-Schein brennt ab (2,5 % p. a. angenommen) ----------
-  // Verbrannter Anteil = verlorene Kaufkraft. Die Brandkante läuft von links nach rechts.
+  // Verbrannter Anteil = verlorene Kaufkraft. Die Brandkante läuft von rechts nach links.
   (function(){
     var r = document.getElementById('cn-infl-range');
     if(!r) return;
     var whenEl = document.getElementById('cn-infl-when'), vEl = document.getElementById('cn-infl-val');
     var lEl = document.getElementById('cn-infl-loss');
-    var cut = document.getElementById('cn-bn-cut'), charEl = document.getElementById('cn-bn-char');
-    var flames = document.getElementById('cn-bn-flames');
+    var cut = document.getElementById('cn-bn-cut'), scorch = document.getElementById('cn-bn-scorch');
+    var grad = document.getElementById('cn-bn-scorch-g');
+    var ember = document.getElementById('cn-bn-ember'), ember2 = document.getElementById('cn-bn-ember2');
+    var fx = document.getElementById('cn-bn-fx');
     var NS = 'http://www.w3.org/2000/svg';
-    // feste, unregelmäßige Kante (gleich bei jedem Aufruf, damit sie nicht flackert)
-    var JAG = [0,9,-6,12,-3,7,-10,5,-4,11,-7,3,-8,6,0];
-    var FLAMES = [];
-    for(var f = 0; f < 5; f++){
-      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cn-bn-flame');
-      g.style.animationDelay = (f * 0.17) + 's';
-      var glow = document.createElementNS(NS, 'circle'); glow.setAttribute('r', '16'); glow.setAttribute('fill', 'url(#cn-bn-glow)');
-      var outer = document.createElementNS(NS, 'path'); outer.setAttribute('d', 'M0 0C-9 -6 -7 -16 -2 -26C0 -18 6 -16 5 -8C9 -10 8 -4 6 0Z'); outer.setAttribute('fill', '#FF7A1A');
-      var inner = document.createElementNS(NS, 'path'); inner.setAttribute('d', 'M0 0C-4 -3 -3 -9 0 -14C1 -9 4 -7 3 -3Z'); inner.setAttribute('fill', '#FFD34D');
-      g.append(glow, outer, inner); flames.appendChild(g); FLAMES.push(g);
+    // feste, unregelmäßige Brandkante (gleich bei jedem Aufruf, damit sie nicht springt)
+    var JAG = [0,-8,5,-12,2,-6,9,-4,6,-10,3,-7,8,-3,0];
+    // Flammen (steigen nach oben) und Rauch, einmal gebaut, dann nur verschoben
+    var FL = [];
+    for(var f = 0; f < 4; f++){
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cn-bn-fl');
+      var w = document.createElementNS(NS, 'g'); w.setAttribute('class', 'cn-bn-fl-in'); w.style.animationDelay = (-f * 0.23) + 's'; w.style.animationDuration = (0.55 + f * 0.09) + 's';
+      var o = document.createElementNS(NS, 'path'); o.setAttribute('d', 'M0 0C-12 -5 -12 -20 -4 -34C-3 -24 3 -22 2 -40C10 -28 14 -14 10 -4C8 -1 4 1 0 0Z'); o.setAttribute('fill', 'url(#cn-bn-fire)');
+      var c = document.createElementNS(NS, 'path'); c.setAttribute('d', 'M0 0C-5 -3 -5 -10 -1 -17C0 -11 4 -9 3 -4C3 -2 2 0 0 0Z'); c.setAttribute('fill', '#FFF4C4'); c.setAttribute('opacity', '.9');
+      w.append(o, c); g.append(w); fx.appendChild(g);
+      var sm = document.createElementNS(NS, 'circle'); sm.setAttribute('class', 'cn-bn-smoke'); sm.setAttribute('r', '7'); sm.style.animationDelay = (f * 0.6) + 's';
+      g.appendChild(sm);
+      FL.push(g);
     }
     function edge(x){
       var pts = [], n = JAG.length - 1;
-      for(var i = 0; i <= n; i++) pts.push([x + JAG[i], 20 + 150 * i / n]);
+      for(var i = 0; i <= n; i++) pts.push([x + JAG[i], 50 + 160 * i / n]);
       return pts;
     }
+    function line(e){ return e.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''); }
+    // brennt von rechts nach links (RTL: vom Anfang der Zeile her)
     function draw(lost){
-      var x = 10 + 320 * lost;           // Brandkante
+      var on = lost > 0.005;
+      var x = 330 - 320 * lost;
       var e = edge(x);
-      var d = 'M340 0H' + e[0][0] + 'V20';
-      e.forEach(function(p){ d += 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
-      d += 'V190H340Z';
-      cut.setAttribute('d', lost > 0.005 ? d : 'M0 0H340V190H0Z');
-      var c = 'M' + e[0][0] + ' ' + e[0][1];
-      e.forEach(function(p){ c += 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
-      charEl.setAttribute('d', lost > 0.005 ? c : '');
-      FLAMES.forEach(function(g, k){
-        var p = e[2 + k * 3];
-        g.setAttribute('transform', 'translate(' + (p[0] + 2).toFixed(1) + ' ' + (p[1] + 6).toFixed(1) + ')');
-        g.style.opacity = lost > 0.005 ? 1 : 0;
+      cut.setAttribute('d', on ? 'M0 0H' + e[0][0].toFixed(1) + 'V50' + line(e).replace(/^M/, 'L') + 'V230H0Z' : 'M0 0H340V230H0Z');
+      scorch.setAttribute('x', (x - 50).toFixed(1)); scorch.setAttribute('width', on ? '70' : '0');
+      grad.setAttribute('x1', (x - 50).toFixed(1)); grad.setAttribute('x2', (x + 12).toFixed(1));
+      ember.setAttribute('d', on ? line(e) : ''); ember2.setAttribute('d', on ? line(e) : '');
+      FL.forEach(function(g, k){
+        var p = e[1 + k * 4];
+        g.setAttribute('transform', 'translate(' + (p[0] + 1).toFixed(1) + ' ' + (p[1] + 4).toFixed(1) + ') scale(' + (0.7 + Math.min(lost, .5)) + ')');
+        g.style.opacity = on ? 1 : 0;
       });
     }
     function when(y){
@@ -282,29 +287,9 @@
       r.style.setProperty('--p', ((y - 1) / 29 * 100) + '%');
       r.setAttribute('aria-valuetext', y + ' سنين: ' + v + ' يورو من 1000');
     }
-    r.addEventListener('input', function(){ stop(); render(); });
+    r.addEventListener('input', render);
     render();
 
-    // Läuft einmal von selbst los, sobald sichtbar: Jahr für Jahr bis 30.
-    // Jede Berührung des Sliders stoppt das sofort.
-    var timer = null;
-    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
-    ['pointerdown','keydown','touchstart'].forEach(function(ev){ r.addEventListener(ev, stop, { passive:true }); });
-    var box = document.getElementById('cn-infl');
-    if(!reduced && hasIO && box){
-      var io = new IntersectionObserver(function(en){
-        if(!en[0].isIntersecting) return;
-        io.disconnect();
-        r.value = 1; render();
-        setTimeout(function(){
-          timer = setInterval(function(){
-            if(+r.value >= 30){ stop(); return; }
-            r.value = +r.value + 1; render();
-          }, 260);
-        }, 700);
-      }, { threshold: 0.6 });
-      io.observe(box);
-    }
   })();
 
   // ---------- 7) Lesefortschritt (Lime-Linie oben) ----------
