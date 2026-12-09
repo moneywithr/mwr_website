@@ -706,3 +706,21 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-price-sub{margin-top:-4px;}
 .cn-section .cn-pension .cn-pension-note{margin-top:16px; padding-top:14px; border-top:1px solid var(--cn-border); font-size:15px; line-height:1.75; color:var(--cn-text);}
 .cn-pension-note b{color:#B3261E;}
+
+/* v14: Inflation als Luftballon mit €: wird schlaffer, bei 30 Jahren platzt er */
+.cn-infl-stage{height:auto; margin:14px 0 4px; position:relative;}
+.cn-balloon{display:block; width:min(200px,56vw); height:auto; margin:0 auto; overflow:visible;}
+.cn-balloon-string{stroke:#6B7370; stroke-width:2; stroke-linecap:round;}
+.cn-balloon-body{transform-box:view-box; transform-origin:100px 190px; transform:scale(var(--sx,1),var(--sy,1)); transition:transform 500ms cubic-bezier(.34,1.4,.64,1), opacity 200ms ease-out;}
+.cn-balloon-skin{fill:var(--cn-accent); stroke:var(--cn-ink); stroke-width:3;}
+.cn-balloon-shine{fill:#fff; opacity:.55;}
+.cn-balloon-knot{fill:var(--cn-ink);}
+.cn-balloon-sign{font:700 84px 'IBM Plex Sans',system-ui,sans-serif; fill:var(--cn-ink);}
+.cn-balloon-burst{stroke:#B3261E; stroke-width:5; stroke-linecap:round; fill:none; opacity:0; transform-box:view-box; transform-origin:100px 100px; transform:scale(.4);}
+.cn-balloon-pop{position:absolute; inset-inline:0; top:38%; text-align:center; font-size:28px; font-weight:700; color:#B3261E; opacity:0; transform:scale(.6); transition:opacity 200ms ease-out, transform 300ms cubic-bezier(.34,1.56,.64,1); pointer-events:none;}
+.cn-infl-stage.is-popped .cn-balloon-body{transform:scale(1.25); opacity:0; transition:transform 120ms ease-out, opacity 120ms ease-out;}
+.cn-infl-stage.is-popped .cn-balloon-burst{animation:cn-burst 450ms ease-out forwards;}
+.cn-infl-stage.is-popped .cn-balloon-string{opacity:.35;}
+.cn-infl-stage.is-popped .cn-balloon-pop{opacity:1; transform:none;}
+@keyframes cn-burst{0%{opacity:1; transform:scale(.4);} 100%{opacity:0; transform:scale(1.3);}}
+@media (prefers-reduced-motion:reduce){ .cn-infl-stage.is-popped .cn-balloon-burst{opacity:1; transform:none;} }

@@ -231,12 +231,15 @@
     var r = document.getElementById('cn-infl-range');
     if(!r) return;
     var yEl = document.getElementById('cn-infl-years'), vEl = document.getElementById('cn-infl-val');
-    var lEl = document.getElementById('cn-infl-loss'), bill = document.getElementById('cn-infl-bill');
+    var lEl = document.getElementById('cn-infl-loss'), ball = document.getElementById('cn-infl-balloon').parentNode;
     function render(){
       var y = +r.value, v = Math.round(1000 / Math.pow(1.025, y));
-      yEl.textContent = y; document.getElementById('cn-infl-unit').textContent = y === 1 ? 'سنة' : y === 2 ? 'سنين' : y <= 10 ? 'سنين' : 'سنة'; vEl.textContent = v + ' €'; lEl.textContent = (1000 - v) + ' €';
-      bill.style.setProperty('--k', Math.sqrt(v / 1000));
-      bill.querySelector('span').textContent = v + ' €';
+      yEl.textContent = y <= 2 ? '' : y; document.getElementById('cn-infl-unit').textContent = y === 1 ? 'سنة' : y === 2 ? 'سنتين' : y <= 10 ? 'سنين' : 'سنة'; vEl.textContent = v + ' €'; lEl.textContent = (1000 - v) + ' €';
+      var k = v / 1000;
+      // Ballon: wird schlaffer (Höhe schrumpft stärker als Breite); bei 30 Jahren platzt er
+      ball.style.setProperty('--sx', Math.pow(k, 0.55).toFixed(3));
+      ball.style.setProperty('--sy', Math.pow(k, 0.9).toFixed(3));
+      ball.classList.toggle('is-popped', y >= 30);
       r.style.setProperty('--p', ((y - 1) / 29 * 100) + '%');
       r.setAttribute('aria-valuetext', y + ' سنين: ' + v + ' يورو من 1000');
     }
