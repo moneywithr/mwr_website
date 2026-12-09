@@ -867,3 +867,15 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 
 /* Benachrichtigung zum Termin: unter der Schluss-Karte */
 .cn-final-notify{max-width:680px; margin:clamp(18px,3vw,28px) auto 0;}
+
+/* Rente: Balken fällt von 100 % auf 45 %, darunter das Beispiel in Euro */
+.js .cn-pension.is-in .cn-bar-low .cn-bar-fill{transition-delay:0ms;}
+.cn-bar-low .cn-bar-fill{transition:transform 1100ms var(--cn-ease), background-color 1400ms ease;}
+.cn-bar-low.is-full .cn-bar-fill{background:var(--cn-text);}
+.cn-bar-low.is-full .cn-bar-val{color:var(--cn-text);}
+.cn-bar-low .cn-bar-val{transition:color 1400ms ease;}
+.cn-section .cn-pension .cn-pension-ex{margin-top:18px; font-size:clamp(16px,1.8vw,18px); line-height:1.8;}
+.cn-pen-eur{color:#B3261E; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.cn-pension-ask{display:block; margin-top:6px; font-weight:800; font-size:clamp(19px,2.3vw,23px); color:var(--cn-text);}
+.js .cn-pension.is-wait .cn-pension-ask{opacity:0; translate:0 6px;}
+.cn-pension-ask{transition:opacity 500ms ease, translate 500ms var(--cn-ease);}

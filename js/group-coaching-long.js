@@ -158,6 +158,42 @@
     nums.forEach(function(el){ numIO.observe(el); });
   }
 
+  // ---------- 3b) Rente: Balken fällt von 100 % auf 45 %, Euro-Beispiel zählt mit ----------
+  // Ohne JS / bei reduzierter Bewegung bleibt der Endzustand aus dem HTML stehen.
+  (function(){
+    var box = document.getElementById('cn-pension');
+    var fill = document.getElementById('cn-pen-fill');
+    var val = document.getElementById('cn-pen-val');
+    var eur = document.getElementById('cn-pen-eur');
+    if(!box || !fill || !val || !eur || reduced || !hasIO) return;
+    var row = fill.closest('.cn-bar');
+    function set(pct){
+      fill.style.setProperty('--w', pct + '%');
+      val.textContent = Math.round(pct) + '%';
+      eur.textContent = String(Math.round(pct * 10));
+    }
+    row.classList.add('is-full'); box.classList.add('is-wait'); set(100);
+    var io = new IntersectionObserver(function(entries){
+      if(!entries[0].isIntersecting) return;
+      io.disconnect();
+      // erst wachsen beide Balken auf 100 % (CSS), dann fällt der untere
+      setTimeout(function(){
+        row.classList.remove('is-full');
+        var t0 = null, D = 1800;
+        function step(t){
+          if(t0 === null) t0 = t;
+          var p = Math.min(1, (t - t0) / D);
+          var e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+          set(100 - 55 * e);
+          if(p < 1){ requestAnimationFrame(step); }
+          else { val.innerHTML = '&lt;45%'; box.classList.remove('is-wait'); }
+        }
+        requestAnimationFrame(step);
+      }, 1300);
+    }, { threshold: 0.6 });
+    io.observe(fill);
+  })();
+
   // ---------- 4) Sticky-CTA: erscheint, sobald der Hero aus dem Bild ist ----------
   var sticky = document.getElementById('cn-sticky');
   var hero = document.getElementById('top');
