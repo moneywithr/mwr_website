@@ -793,8 +793,3 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-road{width:min(100%,400px);}
 .cn-road-base{stroke-width:22;}
 .cn-road-node circle{r:15;}
-.cn-road-start-ring{fill:none; stroke:rgba(251,251,250,.6); stroke-width:2; stroke-dasharray:3 3;}
-.cn-road-start-dot{fill:rgba(251,251,250,.85);}
-.cn-road-start{animation:none;}
-.cn-road-start-ring{transform-box:fill-box; transform-origin:center; animation:cn-spin 8s linear infinite;}
-@keyframes cn-spin{to{transform:rotate(360deg);}}
