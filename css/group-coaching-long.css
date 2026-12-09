@@ -570,9 +570,33 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
   .js .cn-proc-step{opacity:1; scale:1;}
 }
 
-/* "وبصراحة؟": ohne Box, als ruhiger, etwas größerer Absatz */
-.cn-frank{margin-top:32px !important; font-size:clamp(18px,2vw,21px); line-height:1.85; font-weight:500;}
-.cn-frank b{display:block; font-size:1.15em; margin-bottom:4px; color:var(--cn-lime-ink);}
+/* "وبصراحة؟": Fazit des Problem-Abschnitts als dunkle Karte, mit Pfeil von der Liste */
+.cn-frank{position:relative; margin-top:56px; padding:clamp(24px,4vw,34px); border-radius:var(--cn-radius-md); background:var(--cn-text); color:var(--cn-bg); box-shadow:var(--cn-shadow-md);}
+.cn-frank::before{content:""; position:absolute; top:-40px; inset-inline-start:50%; width:2px; height:26px; translate:-50% 0; background:linear-gradient(var(--cn-border),var(--cn-muted));}
+.cn-frank::after{content:""; position:absolute; top:-16px; inset-inline-start:50%; width:9px; height:9px; translate:-50% 0; rotate:45deg; border-right:2px solid var(--cn-muted); border-bottom:2px solid var(--cn-muted);}
+.cn-section .cn-frank p{margin:0; font-size:clamp(17px,2vw,20px); line-height:1.85; color:rgba(251,251,250,.86);}
+.cn-section .cn-frank .cn-frank-label{font-size:clamp(20px,2.4vw,24px); font-weight:700; color:var(--cn-accent); margin-bottom:8px;}
+.cn-section .cn-frank .cn-frank-punch{margin-top:18px; padding-top:16px; border-top:1px solid rgba(251,251,250,.16); font-weight:700; color:var(--cn-bg); font-size:clamp(19px,2.3vw,23px); line-height:1.6;}
+.cn-frank-punch span{color:var(--cn-accent);}
+
+/* Überleitungssätze zwischen den Abschnitten */
+.cn-section .cn-bridge{margin:0 0 10px; font-weight:600; color:var(--cn-muted); font-size:clamp(16px,1.8vw,18px);}
+.cn-dark .cn-bridge{color:rgba(251,251,250,.66);}
+
+/* "رفاهية؟": zwei getrennte Themen in einem gemeinsamen Rahmen */
+.cn-lux{margin-top:clamp(24px,3.5vw,36px); padding:clamp(14px,3vw,28px); border-radius:var(--cn-radius-lg); background:var(--cn-subtle); border:1px solid var(--cn-border); display:flex; flex-direction:column; gap:clamp(28px,4vw,40px);}
+.cn-topic-head{display:flex; gap:14px; align-items:flex-start; padding-inline:6px; margin-bottom:14px;}
+.cn-topic-num{flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--cn-accent); color:var(--cn-on-accent); font-weight:700; font-size:17px; margin-top:2px;}
+.cn-topic-title{margin:0 0 4px; font-size:clamp(19px,2.3vw,23px); line-height:1.4; font-weight:700;}
+.cn-section .cn-topic-head p{margin:0; color:var(--cn-muted); line-height:1.75;}
+.cn-lux .cn-infl, .cn-lux .cn-pension{margin-top:0; background:var(--cn-surface);}
+.cn-topic + .cn-topic{padding-top:clamp(28px,4vw,40px); border-top:1px dashed #C9CEC9; margin-top:0;}
+.cn-section .cn-lux-end{margin:0 !important; padding:clamp(18px,3vw,24px); border-radius:var(--cn-radius-md); background:var(--cn-text); color:var(--cn-bg); font-size:clamp(17px,2vw,19px); line-height:1.8; font-weight:500;}
+.cn-lux-end b{color:var(--cn-accent);}
+
+/* Preis-Spalte: Preis-Karte + Benachrichtigung untereinander */
+.cn-offer-main{display:flex; flex-direction:column; gap:18px;}
+.cn-section .cn-faq-ask{margin-top:24px; text-align:center;}
 
 /* Ergebnis-Satz im Hero: schlicht, nur der Ergebnis-Teil in Lime */
 .cn-hero-dark .cn-hero-copy .cn-hero-goal{color:var(--cn-bg); font-weight:600; font-size:clamp(17px,1.9vw,19.5px); line-height:1.6;}
