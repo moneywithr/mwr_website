@@ -312,76 +312,51 @@
 
   })();
 
-  // ---------- 10) 5 Schritte als Welle (Design aus Ramis Folien): parallele Linien, Kreise abwechselnd auf Berg/Tal, Pfeil zu Titel + Untertitel, am Ende Zielflagge. Mobil vertikal, Desktop horizontal ----------
+  // ---------- 10) 5 Schritte als welliger Weg: Punktlinie wächst von Station zu Station, jede Station erscheint erst beim Erreichen, am Ende die Zielflagge ----------
   (function(){
-    var svg = document.getElementById('cn-wave');
+    var svg = document.getElementById('cn-road');
     if(!svg) return;
-    var G = document.getElementById('cn-wave-g'), NS = 'http://www.w3.org/2000/svg';
-    var STEPS = [
-      ['تعرّف على أرقامك', 'قالب الميزانية'],
-      ['سدّ ديونك', 'أي دين أو قرض إستهلاكي'],
-      ['صندوق الطوارئ', '3-6 أشهر من إحتياجاتك'],
-      ['بلّش بالإستثمار', 'محفظة إستثمارية بتناسب أهدافك'],
-      ['كلشي أوتوماتيكي', 'قرارات أقل = إلتزام أكبر']
-    ];
-    function el(tag, at, parent){ var e = document.createElementNS(NS, tag); for(var k in at) e.setAttribute(k, at[k]); (parent || G).appendChild(e); return e; }
-    function txt(x, y, cls, str, anchor, parent){ var t = el('text', { x:x, y:y, 'class':cls, 'text-anchor':anchor }, parent); t.textContent = str; return t; }
-    function flag(x, y){
-      var g = el('g', { 'class':'cn-wave-pc cn-wave-flag', style:'--i:6.2' });
-      el('path', { d:'M' + x + ' ' + y + 'V' + (y - 56), 'class':'cn-wave-pole' }, g);
-      el('path', { d:'M' + x + ' ' + (y - 56) + 'c10-4 20 4 30 0s16 0 16 0v28s-6-4-16 0-20-4-30 0z', 'class':'cn-wave-cloth' }, g);
-      return g;
+    var NS = 'http://www.w3.org/2000/svg';
+    var path = document.getElementById('cn-road-path'), reveal = document.getElementById('cn-road-reveal');
+    var nodesG = document.getElementById('cn-road-nodes'), flag = document.getElementById('cn-road-flag');
+    var L = path.getTotalLength();
+    var STOPS = [0, .2, .4, .6, .8, 1]; // 1–5, Ziel
+    function pt(f){ return path.getPointAtLength(L * f); }
+    var nodes = [];
+    for(var i = 1; i <= 5; i++){
+      var p = pt(STOPS[i - 1]);
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cn-road-node');
+      g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '17');
+      var t = document.createElementNS(NS, 'text'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('y', '6'); t.textContent = i;
+      var inner = document.createElementNS(NS, 'g'); inner.setAttribute('class', 'cn-road-node-in'); inner.append(c, t);
+      g.appendChild(inner); nodesG.appendChild(g); nodes.push(g);
     }
-    function node(x, y, i){
-      var g = el('g', { 'class':'cn-wave-pc cn-wave-node', style:'--i:' + (i + .9) });
-      el('circle', { cx:x, cy:y, r:30 }, g);
-      txt(x, y + 8, 'cn-wave-n', String(i + 1), 'middle', g);
+    var e = pt(1); flag.setAttribute('transform', 'translate(' + (e.x - 4).toFixed(1) + ' ' + (e.y + 8).toFixed(1) + ')');
+    // Punktlinie wird nur bis zur aktuellen Stelle aufgedeckt; Stationen erscheinen erst, wenn sie erreicht sind
+    reveal.style.strokeDasharray = L;
+    function setAt(f){
+      reveal.style.strokeDashoffset = L * (1 - f);
+      nodes.forEach(function(n, k){ n.classList.toggle('is-on', f >= STOPS[k] - 0.001); });
+      flag.classList.toggle('is-on', f >= 0.999);
     }
-    function wave(d){ var p = el('path', { d:d, 'class':'cn-wave-line' }); var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.setProperty('--L', L); }
-    var desk = window.matchMedia('(min-width: 760px)'), built = null;
-    function build(){
-      var horiz = desk.matches;
-      if(built === horiz) return; built = horiz;
-      G.textContent = '';
-      var k, d, i;
-      if(!horiz){
-        svg.setAttribute('viewBox', '0 0 360 850');
-        var cx = 180, A = 100, y0 = 60, SP = 150, yEnd = 735;
-        for(k = -2; k <= 2; k++){ d = ''; for(var y = 0; y <= yEnd; y += 4){ d += (y ? 'L' : 'M') + (cx + A * Math.cos(Math.PI * (y - y0) / SP) + k * 7).toFixed(1) + ' ' + y; } wave(d); }
-        STEPS.forEach(function(st, i){
-          var y = y0 + i * SP, right = i % 2 === 0, x = right ? cx + A : cx - A;
-          node(x, y, i);
-          var g = el('g', { 'class':'cn-wave-pc cn-wave-rise', style:'--i:' + (i + 1.25) });
-          el('path', { d: right ? 'M' + (x - 34) + ' ' + y + 'H' + (x - 80) : 'M' + (x + 34) + ' ' + y + 'H' + (x + 80), 'class':'cn-wave-arrow', 'marker-end':'url(#cn-wave-ah)' }, g);
-          var tx = right ? x - 92 : x + 92, an = right ? 'start' : 'end';
-          txt(tx, y - 3, 'cn-wave-t', st[0], an, g); txt(tx, y + 20, 'cn-wave-s', st[1], an, g);
-        });
-        flag(cx - 22, 812);
-        txt(cx + 34, 790, 'cn-wave-pc cn-wave-goal', 'راحة مالية', 'end').style.setProperty('--i', '6.4');
-      } else {
-        svg.setAttribute('viewBox', '0 0 1000 330');
-        var cy = 165, B = 105, x0 = 900, SPx = 170, xEnd = 120;
-        for(k = -2; k <= 2; k++){ d = ''; for(var x = 1000; x >= xEnd; x -= 4){ d += (x === 1000 ? 'M' : 'L') + x + ' ' + (cy - B * Math.cos(Math.PI * (x0 - x) / SPx) + k * 7).toFixed(1); } wave(d); }
-        STEPS.forEach(function(st, i){
-          var x = x0 - i * SPx, top = i % 2 === 0, y = top ? cy - B : cy + B;
-          node(x, y, i);
-          var g = el('g', { 'class':'cn-wave-pc cn-wave-rise', style:'--i:' + (i + 1.25) });
-          el('path', { d: top ? 'M' + x + ' ' + (y + 34) + 'V' + (y + 86) : 'M' + x + ' ' + (y - 34) + 'V' + (y - 86), 'class':'cn-wave-arrow', 'marker-end':'url(#cn-wave-ah)' }, g);
-          if(top){ txt(x, y + 120, 'cn-wave-t', st[0], 'middle', g); txt(x, y + 144, 'cn-wave-s', st[1], 'middle', g); }
-          else { txt(x, y - 126, 'cn-wave-s', st[1], 'middle', g); txt(x, y - 100, 'cn-wave-t', st[0], 'middle', g); }
-        });
-        flag(70, cy + 40);
-        txt(92, cy + 66, 'cn-wave-pc cn-wave-goal', 'راحة مالية', 'middle').style.setProperty('--i', '6.4');
-      }
-      if(svg.classList.contains('is-go')){ svg.classList.remove('is-go'); void svg.getBoundingClientRect(); svg.classList.add('is-go'); }
+    if(reduced || !hasIO){ setAt(1); return; }
+    setAt(0);
+    var LEG = 650, PAUSE = 200; // pro Etappe knapp 1 s
+    function leg(i){
+      if(i >= STOPS.length) return;
+      var from = STOPS[i - 1], to = STOPS[i], t0 = null;
+      (function step(t){
+        if(t0 === null) t0 = t;
+        var q = Math.min((t - t0) / LEG, 1), k = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+        setAt(from + (to - from) * k);
+        if(q < 1) requestAnimationFrame(step); else setTimeout(function(){ leg(i + 1); }, PAUSE);
+      })(performance.now());
     }
-    build();
-    if(desk.addEventListener) desk.addEventListener('change', build);
-    if(reduced || !hasIO){ svg.classList.add('is-go', 'is-static'); return; }
     var io = new IntersectionObserver(function(en){
       if(!en[0].isIntersecting) return;
-      io.disconnect(); svg.classList.add('is-go');
-    }, { threshold: 0.3 });
+      io.disconnect(); setTimeout(function(){ leg(1); }, 250);
+    }, { threshold: 0.45 });
     io.observe(svg);
   })();
 
