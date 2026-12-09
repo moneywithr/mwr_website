@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-long.css?v=e3210ebd">
+<link rel="stylesheet" href="/css/group-coaching-long.css?v=bb1617f3">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -107,7 +107,7 @@
     <p class="cn-lead-xl rv">يا ترى الـ100 يورو من 10 سنين بتعمل متل الـ100 يورو اليوم؟ الجواب أكيد بتعرفه، وهو لأ! المصاري عم تخسر قيمتها كل سنة.</p>
     <div class="cn-infl rv" id="cn-infl">
       <div class="cn-infl-head">
-        <label for="cn-infl-range">خبّيت 1000 يورو بالبيت. <span id="cn-infl-when">بعد <b>10</b> سنين</span>، قديش بتسوى فعلياً؟</label>
+        <label for="cn-infl-range">خبّيت 100 يورو بالبيت. <span id="cn-infl-when">بعد <b>10</b> سنين</span>، قديش بتسوى فعلياً؟</label>
       </div>
       <div class="cn-infl-stage" aria-hidden="true">
         <svg class="cn-bn" id="cn-infl-bn" viewBox="0 0 340 230" width="340" height="230">
@@ -119,6 +119,11 @@
             <linearGradient id="cn-bn-fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF2B0"/><stop offset=".25" stop-color="#FFC93C"/><stop offset=".6" stop-color="#FF7A1A"/><stop offset="1" stop-color="#E0300B" stop-opacity="0"/></linearGradient>
             <filter id="cn-bn-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
             <filter id="cn-bn-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="cn-bn-flicker" x="-60%" y="-60%" width="220%" height="220%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035 0.11" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="1.6s" values="0.035 0.11;0.045 0.15;0.03 0.09;0.035 0.11" repeatCount="indefinite"/></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <linearGradient id="cn-bn-ashg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C8682"/><stop offset=".6" stop-color="#55504C"/><stop offset="1" stop-color="#2E2A27"/></linearGradient>
             <filter id="cn-bn-shadow" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0E1514" flood-opacity=".28"/></filter>
           </defs>
           <g filter="url(#cn-bn-shadow)">
@@ -132,20 +137,23 @@
               <circle cx="170" cy="130" r="38" class="cn-bn-seal-in"/>
               <circle cx="170" cy="130" r="30" class="cn-bn-seal-in"/>
               <text x="170" y="150" text-anchor="middle" class="cn-bn-sign">€</text>
-              <text x="38" y="92" class="cn-bn-corner">1000</text>
-              <text x="302" y="186" text-anchor="end" class="cn-bn-corner">1000</text>
+              <text x="38" y="92" class="cn-bn-corner">100</text>
+              <text x="302" y="186" text-anchor="end" class="cn-bn-corner">100</text>
               <text x="302" y="88" text-anchor="end" class="cn-bn-serial">MR 2026 0417</text>
               <path d="M38 160h70M38 172h52M38 184h62" class="cn-bn-lines"/>
             </g>
             <rect id="cn-bn-scorch" x="0" y="50" width="0" height="160" fill="url(#cn-bn-scorch-g)"/>
           </g>
           </g>
+          <path id="cn-bn-ash" class="cn-bn-ash" d=""/>
+          <path id="cn-bn-char" class="cn-bn-char" d=""/>
           <path id="cn-bn-ember" class="cn-bn-ember" d=""/>
           <path id="cn-bn-ember2" class="cn-bn-ember2" d=""/>
-          <g id="cn-bn-fx"></g>
+          <g id="cn-bn-fx" filter="url(#cn-bn-flicker)"></g>
+          <g id="cn-bn-bits"></g>
         </svg>
       </div>
-      <p class="cn-infl-out" aria-live="polite">قيمتها الحقيقية: <b id="cn-infl-val">781 €</b> <span class="cn-infl-loss">(خسرت <span id="cn-infl-loss">219 €</span> بدون ما تحس)</span></p>
+      <p class="cn-infl-out" aria-live="polite">قيمتها الحقيقية: <b id="cn-infl-val">78 €</b> <span class="cn-infl-loss">(خسرت <span id="cn-infl-loss">22 €</span> بدون ما تحس)</span></p>
       <input class="cn-calc-range cn-infl-range" id="cn-infl-range" type="range" min="1" max="30" step="1" value="10">
       <div class="cn-infl-scale" aria-hidden="true"><span>سنة</span><span>30 سنة</span></div>
       <p class="cn-fine">حسبة تقريبية بافتراض تضخم 2.5% بالسنة.</p>
@@ -491,6 +499,6 @@
 </dialog>
 
 <script src="/js/coaching-reviews.js?v=114dc3b4" defer></script>
-<script src="/js/group-coaching-long.js?v=ba550413" defer></script>
+<script src="/js/group-coaching-long.js?v=8f14b5d5" defer></script>
 </body>
 </html>

@@ -753,3 +753,15 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-pains, .cn-infl, .cn-pension, .cn-vs-row, .cn-fit-col, .cn-faq details, .cn-email, .cn-details{box-shadow:var(--cn-shadow-soft);}
 .cn-pension-note b{color:var(--cn-text); font-weight:800;}
 .cn-pension-note b.cn-warn{color:#B3261E;}
+/* v17: Feuer realistischer: verkohlte Kante, Funken, Ascheflocken, Aschehaufen */
+.cn-bn-char{fill:none; stroke:#120B06; stroke-width:4; stroke-linejoin:round; stroke-dasharray:6 3 2 4; opacity:.9;}
+.cn-bn-ember{animation:cn-ember 1.4s ease-in-out infinite alternate;}
+@keyframes cn-ember{from{opacity:.65;} to{opacity:1;}}
+.cn-bn-ash{fill:url(#cn-bn-ashg); transition:d 300ms;}
+.cn-bn-spark{fill:#FFC04D; opacity:0; animation:cn-spark 1.8s ease-out infinite;}
+@keyframes cn-spark{0%{opacity:0; transform:translate(0,0);} 10%{opacity:1;} 100%{opacity:0; transform:translate(10px,-70px);}}
+.cn-bn-flake{fill:#3A3532; opacity:0; animation:cn-flake 3.2s ease-in infinite;}
+@keyframes cn-flake{0%{opacity:0; transform:translate(0,0) rotate(0);} 15%{opacity:.9;} 100%{opacity:0; transform:translate(22px,90px) rotate(220deg);}}
+.cn-bn-spark, .cn-bn-flake, .cn-bn-smoke{transform-box:fill-box; transform-origin:center;}
+.cn-bn-bits{pointer-events:none;}
+@media (prefers-reduced-motion:reduce){ .cn-bn-spark, .cn-bn-flake{display:none;} }
