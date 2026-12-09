@@ -766,40 +766,31 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-bn-bits{pointer-events:none;}
 @media (prefers-reduced-motion:reduce){ .cn-bn-spark, .cn-bn-flake{display:none;} }
 
-/* v18: 5 Schritte als S-Weg mit Zielflagge (schwarz-weiß kariert) */
-.cn-road{display:block; width:min(100%,460px); height:auto; margin:8px auto 0; direction:ltr; overflow:visible;}
-.cn-road path{fill:none; stroke-linecap:round; stroke-linejoin:round;}
-.cn-road-base{stroke:#1B2523; stroke-width:30;}
-.cn-road-mid{stroke:rgba(251,251,250,.22); stroke-width:1.6; stroke-dasharray:6 8;}
-.cn-road-fill{stroke:var(--cn-accent); stroke-width:4;}
-.cn-road-node circle{fill:#1B2523; stroke:rgba(251,251,250,.28); stroke-width:2; transition:fill 350ms, stroke 350ms;}
-.cn-road-node text{font:700 16px 'IBM Plex Sans',system-ui,sans-serif; fill:rgba(251,251,250,.55); transition:fill 350ms;}
-.cn-road-node-in{transform-box:fill-box; transform-origin:center; transition:transform 450ms cubic-bezier(.34,1.56,.64,1);}
-.cn-road-node.is-on circle{fill:var(--cn-accent); stroke:var(--cn-ink);}
-.cn-road-node.is-on text{fill:var(--cn-on-accent);}
-.cn-road-node.is-on .cn-road-node-in{transform:scale(1.12);}
-.cn-road-me-ring{fill:rgba(218,255,0,.18); stroke:var(--cn-accent); stroke-width:2;}
-.cn-road-me-dot{fill:#fff;}
-.cn-road-label{font:600 14px 'IBM Plex Sans Arabic',system-ui,sans-serif; fill:rgba(251,251,250,.75);}
-.cn-road-goal{fill:var(--cn-accent); font-weight:700; font-size:15px;}
-.cn-road-pole{stroke:#E9ECEA; stroke-width:3;}
-.cn-road-cloth{stroke:#E9ECEA; stroke-width:1;}
-.cn-road-flag{transition:opacity 300ms;}
-.cn-road-flag .cn-road-cloth{transform-box:fill-box; transform-origin:0 50%;}
-.cn-road-flag.is-on .cn-road-cloth{animation:cn-wave 1.4s ease-in-out infinite alternate;}
+/* Flaggen-Wehen (für die Zielflagge der 5 Schritte) */
 @keyframes cn-wave{from{transform:skewY(0) scaleX(1);} to{transform:skewY(-4deg) scaleX(.94);}}
-.cn-road .cn-road-cloth{fill:url(#cn-chk); stroke:#E9ECEA; stroke-width:1.2;}
-/* v19: Weg kleiner und unregelmäßig (Wellen), Start als Kreis */
-.cn-road{width:min(100%,400px);}
-.cn-road-base{stroke-width:22;}
-.cn-road-node circle{r:15;}
-/* v20: keine Straße mehr: Punktlinie wächst, Stationen und Flagge erscheinen nacheinander */
-.cn-road .cn-road-dots{stroke:var(--cn-accent); stroke-width:4.5; stroke-dasharray:0 11; stroke-linecap:round;}
-.cn-road-node{opacity:0; transition:opacity 250ms ease-out;}
-.cn-road-node .cn-road-node-in{transform:scale(.3);}
-.cn-road-node.is-on{opacity:1;}
-.cn-road-node.is-on .cn-road-node-in{transform:scale(1);}
-.cn-road-node.is-on circle{fill:var(--cn-accent); stroke:var(--cn-ink); stroke-width:3;}
-.cn-road-flag{opacity:0; transform-box:fill-box; transform-origin:50% 100%;}
-.cn-road-flag.is-on{opacity:1; animation:cn-flag-in 500ms cubic-bezier(.34,1.56,.64,1);}
-@keyframes cn-flag-in{from{scale:.3;} to{scale:1;}}
+
+/* ===== v21: 5 Schritte als Welle (Ramis Folien-Design) ===== */
+.cn-wave{display:block; width:min(100%,420px); height:auto; margin:8px auto 0; direction:ltr; overflow:visible;}
+@media (min-width:760px){ .cn-wave{width:min(100%,1000px);} }
+.cn-wave-line{fill:none; stroke:var(--cn-accent); stroke-width:2.4; stroke-linecap:round; stroke-dashoffset:var(--L);}
+.cn-wave.is-go .cn-wave-line{animation:cn-wave-draw 4.2s cubic-bezier(.45,.05,.4,1) forwards;}
+@keyframes cn-wave-draw{to{stroke-dashoffset:0;}}
+.cn-wave-node circle{fill:var(--cn-accent); stroke:var(--cn-ink); stroke-width:4;}
+.cn-wave-n{font:700 24px 'IBM Plex Sans',system-ui,sans-serif; fill:var(--cn-on-accent);}
+.cn-wave-arrow{fill:none; stroke:var(--cn-accent); stroke-width:2;}
+.cn-wave-t,.cn-wave-s,.cn-wave-goal{direction:rtl; unicode-bidi:plaintext;}
+.cn-wave-t{font:700 19px 'IBM Plex Sans Arabic',system-ui,sans-serif; fill:#FBFBFA;}
+.cn-wave-s{font:500 13.5px 'IBM Plex Sans Arabic',system-ui,sans-serif; fill:var(--cn-accent);}
+.cn-wave-goal{font:700 16px 'IBM Plex Sans Arabic',system-ui,sans-serif; fill:var(--cn-accent);}
+.cn-wave-pole{fill:none; stroke:#E9ECEA; stroke-width:3; stroke-linecap:round;}
+.cn-wave .cn-wave-cloth{fill:url(#cn-chk); stroke:#E9ECEA; stroke-width:1.2; transform-box:fill-box; transform-origin:0 50%;}
+.cn-wave-pc{opacity:0; transform-box:fill-box; transform-origin:center;}
+.cn-wave.is-go .cn-wave-pc{animation:cn-wave-pop 550ms cubic-bezier(.34,1.56,.64,1) calc(var(--i) * 680ms) both;}
+.cn-wave.is-go .cn-wave-rise{animation-name:cn-wave-rise; animation-timing-function:ease-out;}
+.cn-wave.is-go .cn-wave-flag{transform-origin:50% 100%;}
+.cn-wave.is-go .cn-wave-flag .cn-wave-cloth{animation:cn-wave 1.4s ease-in-out 4.8s infinite alternate;}
+@keyframes cn-wave-pop{from{opacity:0; transform:scale(.3);} to{opacity:1; transform:scale(1);}}
+@keyframes cn-wave-rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+.cn-wave.is-static .cn-wave-line{animation:none; stroke-dashoffset:0;}
+.cn-wave.is-static .cn-wave-pc{animation:none; opacity:1;}
+@media (prefers-reduced-motion:reduce){ .cn-wave .cn-wave-line{animation:none; stroke-dashoffset:0;} .cn-wave .cn-wave-pc{animation:none; opacity:1;} .cn-wave .cn-wave-cloth{animation:none !important;} }
