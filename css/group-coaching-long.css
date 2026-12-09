@@ -608,3 +608,233 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 }
 /* FAQ hat jetzt hellen Hintergrund: Karten darin auf Seitenfarbe */
 .cn-tinted .cn-faq details{background:var(--cn-bg);}
+
+/* =====================================================================
+   v12: ruhiger & aufgeräumter. Kein Raster im Hero, kein Glanzstreifen,
+   kompakte Problem-Liste, Renten-Balken, Vergleich "جربت / هون",
+   neutrale Passt-Boxen (nur Icons grün/rot), Rechner-Label mit Icon.
+   ===================================================================== */
+/* Hero: statt Raster nur ein weicher Verlauf von oben */
+.cn-hero-dark::before{background-image:none; -webkit-mask-image:none; mask-image:none;
+  background:linear-gradient(180deg,rgba(218,255,0,.05) 0%,transparent 45%),radial-gradient(120% 80% at 100% 0%,#17211F 0%,transparent 60%);}
+.cn-btn::after{display:none;}
+
+/* Problem-Liste: eine Box, Zeilen mit Trennlinie, "لو" vorne */
+.cn-pains{margin-top:16px; gap:0; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); overflow:hidden;}
+.cn-pains li{display:flex; gap:10px; padding:11px 16px; border:0; border-radius:0; background:none; line-height:1.6; font-size:16px;}
+.cn-pains li + li{border-top:1px solid var(--cn-border);}
+.cn-pains li > b{flex:0 0 auto; color:var(--cn-lime-ink); font-weight:700;}
+@media (hover:hover){ .cn-pains li:hover{transform:none; background:var(--cn-subtle);} }
+
+/* Rente: zwei Balken */
+.cn-pension{margin-top:clamp(24px,3.5vw,36px); padding:clamp(20px,3vw,28px); border-radius:var(--cn-radius-md); background:var(--cn-bg); border:1px solid var(--cn-border);}
+.cn-pension-q{font-weight:600; font-size:clamp(17px,1.9vw,19px); line-height:1.7;}
+.cn-pension-q b{color:#B3261E;}
+.cn-bars{margin-top:18px; display:flex; flex-direction:column; gap:12px;}
+.cn-bar{display:grid; grid-template-columns:7.5em minmax(0,1fr) 3.2em; align-items:center; gap:12px; font-size:14.5px;}
+.cn-bar-label{font-weight:600; color:var(--cn-muted);}
+.cn-bar-track{height:14px; border-radius:7px; background:var(--cn-subtle); overflow:hidden;}
+.cn-bar-fill{display:block; height:100%; width:var(--w); border-radius:7px; background:var(--cn-text);}
+.cn-bar-low .cn-bar-fill{background:#D9534A;}
+.cn-bar-val{font-weight:700; text-align:end; direction:ltr; font-variant-numeric:tabular-nums;}
+.cn-bar-low .cn-bar-val{color:#B3261E;}
+.js .cn-bar-fill{transform:scaleX(0); transform-origin:right; transition:transform 1100ms var(--cn-ease);}
+.js .cn-pension.is-in .cn-bar-fill{transform:none;}
+.js .cn-pension.is-in .cn-bar-low .cn-bar-fill{transition-delay:350ms;}
+.cn-section .cn-pension p + p{margin-top:0;}
+.cn-pension + p{margin-top:clamp(20px,3vw,28px) !important;}
+
+/* Rechner: Label mit Icon statt Pille, Abstand zum Kleingedruckten */
+.cn-calc-badge{display:inline-flex; align-items:center; gap:8px; padding:0; background:none; border:0; border-radius:0; font-size:14px; font-weight:600; color:rgba(251,251,250,.7);}
+.cn-calc-badge svg{width:30px; height:30px; padding:6px; border-radius:8px; background:var(--cn-accent); color:var(--cn-on-accent);}
+.cn-calc + .cn-fine{margin-top:18px;}
+.cn-cost .cn-fine + .cn-cta-block{margin-top:clamp(28px,4vw,40px);}
+
+/* System: Ziel-Icon (Pokal) */
+.cn-proc-flag{background:var(--cn-accent); color:var(--cn-on-accent); border:0;}
+.cn-proc{margin-bottom:0;}
+
+/* Vergleich: جربت / هون */
+.cn-vs{display:grid; gap:14px; margin-top:8px;}
+.cn-vs-row{display:grid; grid-template-columns:minmax(0,1fr); border-radius:var(--cn-radius-md); overflow:hidden; border:1px solid var(--cn-border); background:var(--cn-bg);}
+.cn-vs-before, .cn-vs-after{padding:16px 18px; line-height:1.7;}
+.cn-vs-before b{display:block; font-size:17px; margin-bottom:2px;}
+.cn-vs-before p{color:var(--cn-muted); font-size:15.5px;}
+.cn-vs-after{background:var(--cn-ink); color:var(--cn-bg); font-weight:600;}
+.cn-vs-tag{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; margin-bottom:6px;}
+.cn-vs-tag svg{width:16px; height:16px; padding:2px; border-radius:5px;}
+.cn-vs-before .cn-vs-tag{color:#B3261E;} .cn-vs-before .cn-vs-tag svg{background:#FBE9E7;}
+.cn-vs-after .cn-vs-tag{color:var(--cn-accent);} .cn-vs-after .cn-vs-tag svg{background:rgba(218,255,0,.16);}
+@media (min-width:760px){ .cn-vs-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .cn-vs-before,.cn-vs-after{padding:22px 24px;} }
+.cn-vs-foot{margin-top:clamp(24px,3.5vw,36px);}
+.cn-section .cn-vs p + p{margin-top:0;}
+
+/* Passt / passt nicht: gleiche neutrale Box, nur Icons grün/rot */
+.cn-fit-yes, .cn-fit-no{background:var(--cn-bg); border-color:var(--cn-border);}
+.cn-fit-yes svg{color:#1E7A3C; background:#E6F4EA;}
+.cn-fit-no svg{color:#B3261E; background:#FBE9E7;}
+.cn-fit-yes h3{color:#1E7A3C;} .cn-fit-no h3{color:#B3261E;}
+
+/* Geschenk: kleiner */
+.cn-gift{align-items:center; gap:12px; padding:12px 14px; font-size:15px;}
+.cn-gift-icon{flex:0 0 30px; width:30px; height:30px; border-radius:8px;}
+@media (prefers-reduced-motion:reduce){ .js .cn-bar-fill{transform:none;} }
+
+/* v13: Inflation – Geldschein schrumpft */
+.cn-infl{margin-top:clamp(24px,3.5vw,36px); padding:clamp(20px,3vw,28px); border-radius:var(--cn-radius-md); background:var(--cn-bg); border:1px solid var(--cn-border);}
+.cn-infl label{font-weight:600; font-size:clamp(17px,1.9vw,19px); line-height:1.7; display:block;}
+.cn-infl label b{display:inline-block; min-width:1.4em; text-align:center; color:var(--cn-lime-ink); font-variant-numeric:tabular-nums;}
+.cn-infl-stage{position:relative; height:150px; margin:18px 0 6px; display:grid; place-items:center;}
+.cn-bill{grid-area:1/1; width:240px; height:120px; border-radius:12px; display:grid; place-items:center; transform-origin:center;}
+.cn-bill span{font-size:34px; font-weight:700; direction:ltr; font-variant-numeric:tabular-nums;}
+.cn-bill-ghost{border:2px dashed #C9CEC9; color:#B5BBB6;}
+.cn-bill-ghost span{opacity:0;}
+.cn-bill-now{background:var(--cn-ink); color:var(--cn-accent); box-shadow:0 14px 30px -16px rgba(14,21,20,.6), inset 0 0 0 6px var(--cn-ink), inset 0 0 0 7px rgba(218,255,0,.35); transform:scale(var(--k,1)); transition:transform 450ms var(--cn-ease);}
+.cn-infl-out{text-align:center; font-weight:600;}
+.cn-infl-out b{font-size:1.35em; color:#B3261E; direction:ltr; display:inline-block; font-variant-numeric:tabular-nums;}
+.cn-infl-loss{display:block; font-size:14.5px; color:var(--cn-muted); font-weight:500;}
+.cn-infl-range{margin-top:14px; background:linear-gradient(to left, var(--cn-text) var(--p,31%), var(--cn-border) var(--p,31%));}
+.cn-infl-range::-webkit-slider-thumb{background:var(--cn-accent); border-color:var(--cn-text); box-shadow:0 0 0 2px var(--cn-text);}
+.cn-infl-range::-moz-range-thumb{background:var(--cn-accent); border-color:var(--cn-text);}
+.cn-infl-range:focus-visible{outline-color:var(--cn-text);}
+.cn-infl-scale{display:flex; justify-content:space-between; font-size:13px; color:var(--cn-muted);}
+.cn-section .cn-infl p + p{margin-top:8px;}
+.cn-infl .cn-fine{margin-top:10px; font-size:13px;}
+@media (max-width:400px){ .cn-bill{width:200px; height:100px;} .cn-bill span{font-size:28px;} .cn-infl-stage{height:124px;} }
+/* v13: Preis-Karte enger */
+.cn-price-card{gap:14px;}
+.cn-price-sub{margin-top:-4px;}
+.cn-section .cn-pension .cn-pension-note{margin-top:16px; padding-top:14px; border-top:1px solid var(--cn-border); font-size:15px; line-height:1.75; color:var(--cn-text);}
+.cn-pension-note b{color:#B3261E;}
+
+/* v14: Inflation als Luftballon mit €: wird schlaffer, bei 30 Jahren platzt er */
+.cn-infl-stage{height:auto; margin:14px 0 4px; position:relative;}
+.cn-balloon{display:block; width:min(200px,56vw); height:auto; margin:0 auto; overflow:visible;}
+.cn-balloon-string{stroke:#6B7370; stroke-width:2; stroke-linecap:round;}
+.cn-balloon-body{transform-box:view-box; transform-origin:100px 190px; transform:scale(var(--sx,1),var(--sy,1)); transition:transform 500ms cubic-bezier(.34,1.4,.64,1), opacity 200ms ease-out;}
+.cn-balloon-skin{fill:var(--cn-accent); stroke:var(--cn-ink); stroke-width:3;}
+.cn-balloon-shine{fill:#fff; opacity:.55;}
+.cn-balloon-knot{fill:var(--cn-ink);}
+.cn-balloon-sign{font:700 84px 'IBM Plex Sans',system-ui,sans-serif; fill:var(--cn-ink);}
+.cn-balloon-burst{stroke:#B3261E; stroke-width:5; stroke-linecap:round; fill:none; opacity:0; transform-box:view-box; transform-origin:100px 100px; transform:scale(.4);}
+.cn-balloon-pop{position:absolute; inset-inline:0; top:38%; text-align:center; font-size:28px; font-weight:700; color:#B3261E; opacity:0; transform:scale(.6); transition:opacity 200ms ease-out, transform 300ms cubic-bezier(.34,1.56,.64,1); pointer-events:none;}
+.cn-infl-stage.is-popped .cn-balloon-body{transform:scale(1.25); opacity:0; transition:transform 120ms ease-out, opacity 120ms ease-out;}
+.cn-infl-stage.is-popped .cn-balloon-burst{animation:cn-burst 450ms ease-out forwards;}
+.cn-infl-stage.is-popped .cn-balloon-string{opacity:.35;}
+.cn-infl-stage.is-popped .cn-balloon-pop{opacity:1; transform:none;}
+@keyframes cn-burst{0%{opacity:1; transform:scale(.4);} 100%{opacity:0; transform:scale(1.3);}}
+@media (prefers-reduced-motion:reduce){ .cn-infl-stage.is-popped .cn-balloon-burst{opacity:1; transform:none;} }
+/* Falten, je schlaffer desto sichtbarer */
+.cn-balloon-wrinkles{stroke:var(--cn-ink); stroke-width:2.2; stroke-linecap:round; fill:none; opacity:var(--wr,0); transition:opacity 400ms ease-out;}
+.cn-balloon-skin{transition:fill 400ms ease-out;}
+
+/* v15/16: Geldschein, der von rechts abbrennt (Glut, Brandfleck, Flammen, Rauch) */
+.cn-infl label #cn-infl-when b{min-width:0; display:inline; color:var(--cn-lime-ink);}
+.cn-bn{direction:ltr; display:block; width:min(340px,100%); height:auto; margin:0 auto; overflow:visible;}
+.cn-bn-frame{fill:none; stroke:#CBEBD6; stroke-width:1.4; opacity:.8;}
+.cn-bn-frame2{fill:none; stroke:#CBEBD6; stroke-width:.8; stroke-dasharray:1.5 2.5; opacity:.6;}
+.cn-bn-seal{fill:#2F6648; stroke:#CBEBD6; stroke-width:1.4;}
+.cn-bn-seal-in{fill:none; stroke:#CBEBD6; stroke-width:.8; opacity:.5;}
+.cn-bn-sign{font:700 58px 'IBM Plex Sans',system-ui,sans-serif; fill:#EEF8F1;}
+.cn-bn-corner{font:700 20px 'IBM Plex Sans',system-ui,sans-serif; fill:#EEF8F1;}
+.cn-bn-serial{font:600 10px 'IBM Plex Sans',system-ui,sans-serif; fill:#CBEBD6; letter-spacing:.08em; opacity:.85;}
+.cn-bn-lines{stroke:#CBEBD6; stroke-width:2; stroke-linecap:round; opacity:.45;}
+.cn-bn-ember{fill:none; stroke:#FF8A1F; stroke-width:6; stroke-linejoin:round; filter:url(#cn-bn-glow); opacity:.9;}
+.cn-bn-ember2{fill:none; stroke:#FFD27A; stroke-width:1.6; stroke-linejoin:round;}
+.cn-bn-fl{transition:opacity 200ms;}
+.cn-bn-fl-in{transform-box:fill-box; transform-origin:50% 100%; animation:cn-flame 600ms ease-in-out infinite alternate; mix-blend-mode:screen;}
+@keyframes cn-flame{0%{transform:scale(.8,.75) skewX(-4deg);} 50%{transform:scale(1,1.1) skewX(3deg);} 100%{transform:scale(.9,1.25) skewX(-2deg);}}
+.cn-bn-smoke{filter:url(#cn-bn-blur); fill:#7E8481; opacity:0; animation:cn-smoke 2.4s ease-out infinite;}
+@keyframes cn-smoke{0%{opacity:0; transform:translate(0,-30px) scale(.5);} 20%{opacity:.35;} 100%{opacity:0; transform:translate(-12px,-80px) scale(2.2);}}
+@media (prefers-reduced-motion:reduce){ .cn-bn-smoke{display:none;} }
+
+/* v16: feine Schatten hinter Boxen, wirkt hochwertiger */
+:root{--cn-shadow-soft:0 1px 2px rgba(14,21,20,.04),0 10px 28px -16px rgba(14,21,20,.18);}
+.cn-pains, .cn-infl, .cn-pension, .cn-vs-row, .cn-fit-col, .cn-faq details, .cn-email, .cn-details{box-shadow:var(--cn-shadow-soft);}
+.cn-pension-note b{color:var(--cn-text); font-weight:800;}
+.cn-pension-note b.cn-warn{color:#B3261E;}
+/* v17: Feuer realistischer: verkohlte Kante, Funken, Ascheflocken, Aschehaufen */
+.cn-bn-char{fill:none; stroke:#120B06; stroke-width:4; stroke-linejoin:round; stroke-dasharray:6 3 2 4; opacity:.9;}
+.cn-bn-ember{animation:cn-ember 1.4s ease-in-out infinite alternate;}
+@keyframes cn-ember{from{opacity:.65;} to{opacity:1;}}
+.cn-bn-ash{fill:url(#cn-bn-ashg); transition:d 300ms;}
+.cn-bn-spark{fill:#FFC04D; opacity:0; animation:cn-spark 1.8s ease-out infinite;}
+@keyframes cn-spark{0%{opacity:0; transform:translate(0,0);} 10%{opacity:1;} 100%{opacity:0; transform:translate(10px,-70px);}}
+.cn-bn-flake{fill:#3A3532; opacity:0; animation:cn-flake 3.2s ease-in infinite;}
+@keyframes cn-flake{0%{opacity:0; transform:translate(0,0) rotate(0);} 15%{opacity:.9;} 100%{opacity:0; transform:translate(22px,90px) rotate(220deg);}}
+.cn-bn-spark, .cn-bn-flake, .cn-bn-smoke{transform-box:fill-box; transform-origin:center;}
+.cn-bn-bits{pointer-events:none;}
+@media (prefers-reduced-motion:reduce){ .cn-bn-spark, .cn-bn-flake{display:none;} }
+
+/* v18: 5 Schritte als S-Weg mit Zielflagge (schwarz-weiß kariert) */
+.cn-road{display:block; width:min(100%,460px); height:auto; margin:8px auto 0; direction:ltr; overflow:visible;}
+.cn-road path{fill:none; stroke-linecap:round; stroke-linejoin:round;}
+.cn-road-base{stroke:#1B2523; stroke-width:30;}
+.cn-road-mid{stroke:rgba(251,251,250,.22); stroke-width:1.6; stroke-dasharray:6 8;}
+.cn-road-fill{stroke:var(--cn-accent); stroke-width:4;}
+.cn-road-node circle{fill:#1B2523; stroke:rgba(251,251,250,.28); stroke-width:2; transition:fill 350ms, stroke 350ms;}
+.cn-road-node text{font:700 16px 'IBM Plex Sans',system-ui,sans-serif; fill:rgba(251,251,250,.55); transition:fill 350ms;}
+.cn-road-node-in{transform-box:fill-box; transform-origin:center; transition:transform 450ms cubic-bezier(.34,1.56,.64,1);}
+.cn-road-node.is-on circle{fill:var(--cn-accent); stroke:var(--cn-ink);}
+.cn-road-node.is-on text{fill:var(--cn-on-accent);}
+.cn-road-node.is-on .cn-road-node-in{transform:scale(1.12);}
+.cn-road-me-ring{fill:rgba(218,255,0,.18); stroke:var(--cn-accent); stroke-width:2;}
+.cn-road-me-dot{fill:#fff;}
+.cn-road-label{font:600 14px 'IBM Plex Sans Arabic',system-ui,sans-serif; fill:rgba(251,251,250,.75);}
+.cn-road-goal{fill:var(--cn-accent); font-weight:700; font-size:15px;}
+.cn-road-pole{stroke:#E9ECEA; stroke-width:3;}
+.cn-road-cloth{stroke:#E9ECEA; stroke-width:1;}
+.cn-road-flag{transition:opacity 300ms;}
+.cn-road-flag .cn-road-cloth{transform-box:fill-box; transform-origin:0 50%;}
+.cn-road-flag.is-on .cn-road-cloth{animation:cn-wave 1.4s ease-in-out infinite alternate;}
+@keyframes cn-wave{from{transform:skewY(0) scaleX(1);} to{transform:skewY(-4deg) scaleX(.94);}}
+.cn-road .cn-road-cloth{fill:url(#cn-chk); stroke:#E9ECEA; stroke-width:1.2;}
+/* v19: Weg kleiner und unregelmäßig (Wellen), Start als Kreis */
+.cn-road{width:min(100%,400px);}
+.cn-road-base{stroke-width:22;}
+.cn-road-node circle{r:15;}
+/* v20: keine Straße mehr: Punktlinie wächst, Stationen und Flagge erscheinen nacheinander */
+.cn-road .cn-road-dots{stroke:var(--cn-accent); stroke-width:4.5; stroke-dasharray:0 11; stroke-linecap:round;}
+.cn-road-node{opacity:0; transition:opacity 250ms ease-out;}
+.cn-road-node .cn-road-node-in{transform:scale(.3);}
+.cn-road-node.is-on{opacity:1;}
+.cn-road-node.is-on .cn-road-node-in{transform:scale(1);}
+.cn-road-node.is-on circle{fill:var(--cn-accent); stroke:var(--cn-ink); stroke-width:3;}
+.cn-road-flag{opacity:0; transform-box:fill-box; transform-origin:50% 100%;}
+.cn-road-flag.is-on{opacity:1; animation:cn-flag-in 500ms cubic-bezier(.34,1.56,.64,1);}
+@keyframes cn-flag-in{from{scale:.3;} to{scale:1;}}
+
+/* v22: Ziel = kleines Kissen mit „zzz“ statt Flagge, Weg etwas kleiner */
+.cn-road{width:min(100%,360px);}
+.cn-road .cn-road-pillow-body{fill:#F3F1EA; stroke:rgba(14,21,20,.25); stroke-width:1;}
+.cn-road .cn-road-pillow-seam{fill:none; stroke:rgba(14,21,20,.14); stroke-width:1.2;}
+.cn-road-pillow-tuft{fill:rgba(14,21,20,.22);}
+.cn-road-pillow-in{transform-box:fill-box; transform-origin:50% 100%;}
+.cn-road-flag.is-on .cn-road-pillow-in{animation:cn-pillow-in 600ms cubic-bezier(.34,1.56,.64,1);}
+@keyframes cn-pillow-in{0%{transform:scale(.3,.3);} 60%{transform:scale(1.12,.88);} 100%{transform:none;}}
+.cn-road-z{font:700 11px 'IBM Plex Sans',system-ui,sans-serif; fill:var(--cn-accent); opacity:0;}
+.cn-road-z:nth-of-type(2){font-size:13px;} .cn-road-z:nth-of-type(3){font-size:15px;}
+.cn-road-flag.is-on .cn-road-z{animation:cn-zzz 2.1s ease-in-out var(--d) infinite;}
+@keyframes cn-zzz{0%{opacity:0; transform:translate(0,4px);} 30%{opacity:1;} 75%{opacity:1;} 100%{opacity:0; transform:translate(4px,-6px);}}
+@media (prefers-reduced-motion:reduce){ .cn-road-z{opacity:1;} .cn-road-flag.is-on .cn-road-z, .cn-road-flag.is-on .cn-road-pillow-in{animation:none;} }
+
+/* v23: schlafende Figur auf dem Kissen + „هاد إنت“ */
+.cn-road .cn-road-blanket{fill:var(--cn-accent); stroke:var(--cn-ink); stroke-width:1.5;}
+.cn-road .cn-road-blanket-line{fill:none; stroke:rgba(14,21,20,.25); stroke-width:1.4;}
+.cn-road-skin{fill:#F2CFA5; stroke:rgba(14,21,20,.35); stroke-width:1;}
+.cn-road .cn-road-face{fill:none; stroke:#3A2A1E; stroke-width:1.4; stroke-linecap:round;}
+.cn-road-mouth{fill:#3A2A1E;}
+.cn-road .cn-road-cap{fill:#FBFBFA; stroke:rgba(14,21,20,.3); stroke-width:1;}
+.cn-road-pom{fill:var(--cn-accent);}
+.cn-road-bed-in{transform-box:fill-box; transform-origin:50% 100%;}
+.cn-road-flag.is-on .cn-road-bed-in{animation:cn-pillow-in 600ms cubic-bezier(.34,1.56,.64,1);}
+.cn-road-breathe{transform-box:fill-box; transform-origin:50% 100%;}
+.cn-road-flag.is-on .cn-road-breathe{animation:cn-breathe 2.1s ease-in-out infinite;}
+@keyframes cn-breathe{50%{transform:scaleY(1.07);}}
+.cn-road-flag.is-on .cn-road-mouth{transform-box:fill-box; transform-origin:center; animation:cn-snore 2.1s ease-in-out infinite;}
+@keyframes cn-snore{50%{transform:scale(1.5);}}
+.cn-road-flag.is-on .cn-road-z{animation-name:cn-zzz-l;}
+@keyframes cn-zzz-l{0%{opacity:0; transform:translate(0,4px);} 30%{opacity:1;} 75%{opacity:1;} 100%{opacity:0; transform:translate(-4px,-6px);}}
+.cn-road .cn-road-you-arrow{fill:none; stroke:rgba(251,251,250,.7); stroke-width:1.5; stroke-linecap:round;}
+.cn-road-you{font-size:14px; fill:#FBFBFA; font-weight:700;}
+@media (prefers-reduced-motion:reduce){ .cn-road-flag.is-on .cn-road-bed-in, .cn-road-flag.is-on .cn-road-breathe, .cn-road-flag.is-on .cn-road-mouth{animation:none;} }

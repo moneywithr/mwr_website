@@ -226,6 +226,140 @@
     render();
   })();
 
+  // ---------- 9) Inflation: 100-€-Schein brennt ab (2,5 % p. a. angenommen) ----------
+  // Verbrannter Anteil = verlorene Kaufkraft. Die Brandkante läuft von rechts nach links.
+  (function(){
+    var r = document.getElementById('cn-infl-range');
+    if(!r) return;
+    var whenEl = document.getElementById('cn-infl-when'), vEl = document.getElementById('cn-infl-val');
+    var lEl = document.getElementById('cn-infl-loss');
+    var cut = document.getElementById('cn-bn-cut'), scorch = document.getElementById('cn-bn-scorch');
+    var grad = document.getElementById('cn-bn-scorch-g');
+    var ember = document.getElementById('cn-bn-ember'), ember2 = document.getElementById('cn-bn-ember2');
+    var fx = document.getElementById('cn-bn-fx'), bits = document.getElementById('cn-bn-bits');
+    var ash = document.getElementById('cn-bn-ash'), charEl = document.getElementById('cn-bn-char');
+    var NS = 'http://www.w3.org/2000/svg';
+    // feste, unregelmäßige Brandkante (gleich bei jedem Aufruf, damit sie nicht springt)
+    var JAG = [0,-8,5,-12,2,-6,9,-4,6,-10,3,-7,8,-3,0];
+    // Flammen (steigen nach oben) und Rauch, einmal gebaut, dann nur verschoben
+    var FL = [];
+    for(var f = 0; f < 4; f++){
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cn-bn-fl');
+      var w = document.createElementNS(NS, 'g'); w.setAttribute('class', 'cn-bn-fl-in'); w.style.animationDelay = (-f * 0.23) + 's'; w.style.animationDuration = (0.55 + f * 0.09) + 's';
+      var o = document.createElementNS(NS, 'path'); o.setAttribute('d', 'M0 0C-12 -5 -12 -20 -4 -34C-3 -24 3 -22 2 -40C10 -28 14 -14 10 -4C8 -1 4 1 0 0Z'); o.setAttribute('fill', 'url(#cn-bn-fire)');
+      var c = document.createElementNS(NS, 'path'); c.setAttribute('d', 'M0 0C-5 -3 -5 -10 -1 -17C0 -11 4 -9 3 -4C3 -2 2 0 0 0Z'); c.setAttribute('fill', '#FFF4C4'); c.setAttribute('opacity', '.9');
+      w.append(o, c); g.append(w); fx.appendChild(g);
+      FL.push(g);
+    }
+    // Rauch, Funken und Ascheflocken: hängen an der Brandkante, Animation per CSS
+    var BITS = [];
+    function bit(tag, cls, attrs, delay, k){
+      var el = document.createElementNS(NS, tag); el.setAttribute('class', cls);
+      for(var a in attrs) el.setAttribute(a, attrs[a]);
+      el.style.animationDelay = delay + 's';
+      var holder = document.createElementNS(NS, 'g'); holder.appendChild(el); bits.appendChild(holder);
+      BITS.push({ g: holder, k: k });
+    }
+    for(var q = 0; q < 3; q++) bit('circle', 'cn-bn-smoke', { r: 7 }, q * 0.8, 2 + q * 4);
+    for(q = 0; q < 6; q++) bit('circle', 'cn-bn-spark', { r: 1.3 }, q * 0.37, 1 + q * 2);
+    for(q = 0; q < 6; q++) bit('path', 'cn-bn-flake', { d: 'M0 0l3-1 2 2-1 3-3 0-2-2z' }, q * 0.55, 2 + q * 2);
+    function edge(x){
+      var pts = [], n = JAG.length - 1;
+      for(var i = 0; i <= n; i++) pts.push([x + JAG[i], 50 + 160 * i / n]);
+      return pts;
+    }
+    function line(e){ return e.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''); }
+    // brennt von rechts nach links (RTL: vom Anfang der Zeile her)
+    function draw(lost){
+      var on = lost > 0.005;
+      var x = 330 - 320 * lost;
+      var e = edge(x);
+      cut.setAttribute('d', on ? 'M0 0H' + e[0][0].toFixed(1) + 'V50' + line(e).replace(/^M/, 'L') + 'V230H0Z' : 'M0 0H340V230H0Z');
+      scorch.setAttribute('x', (x - 50).toFixed(1)); scorch.setAttribute('width', on ? '70' : '0');
+      grad.setAttribute('x1', (x - 50).toFixed(1)); grad.setAttribute('x2', (x + 12).toFixed(1));
+      ember.setAttribute('d', on ? line(e) : ''); ember2.setAttribute('d', on ? line(e) : '');
+      charEl.setAttribute('d', on ? line(e.map(function(p, i){ return [p[0] + 3 + (i % 3), p[1]]; })) : '');
+      // Aschehaufen unter dem verbrannten Teil, wächst mit
+      var h = 3 + 16 * lost, xa = Math.min(x + 6, 330);
+      ash.setAttribute('d', on ? 'M' + xa.toFixed(1) + ' 216C' + (xa + 10).toFixed(1) + ' ' + (216 - h).toFixed(1) + ' ' + (xa + 40).toFixed(1) + ' ' + (213 - h).toFixed(1) + ' ' + ((xa + 336) / 2).toFixed(1) + ' ' + (214 - h * .8).toFixed(1) + 'S338 210 338 216Z' : '');
+      BITS.forEach(function(b){
+        var p = e[b.k];
+        b.g.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
+        b.g.style.opacity = on ? 1 : 0;
+      });
+      FL.forEach(function(g, k){
+        var p = e[1 + k * 4];
+        g.setAttribute('transform', 'translate(' + (p[0] + 1).toFixed(1) + ' ' + (p[1] + 4).toFixed(1) + ') scale(' + (0.7 + Math.min(lost, .5)) + ')');
+        g.style.opacity = on ? 1 : 0;
+      });
+    }
+    function when(y){
+      whenEl.textContent = '';
+      if(y === 1){ whenEl.textContent = 'بعد سنة'; return; }
+      if(y === 2){ whenEl.textContent = 'بعد سنتين'; return; }
+      var b = document.createElement('b'); b.textContent = y;
+      whenEl.append('بعد ', b, ' ' + (y <= 10 ? 'سنين' : 'سنة'));
+    }
+    function render(){
+      var y = +r.value, v = Math.round(100 / Math.pow(1.025, y));
+      when(y); vEl.textContent = v + ' €'; lEl.textContent = (100 - v) + ' €';
+      draw(1 - 1 / Math.pow(1.025, y));
+      r.style.setProperty('--p', ((y - 1) / 29 * 100) + '%');
+      r.setAttribute('aria-valuetext', y + ' سنين: ' + v + ' يورو من 100');
+    }
+    r.addEventListener('input', render);
+    render();
+
+  })();
+
+  // ---------- 10) 5 Schritte als welliger Weg: Punktlinie wächst von Station zu Station, jede Station erscheint erst beim Erreichen, am Ende „du“ schlafend auf dem Kissen (= finanzielle Ruhe) ----------
+  (function(){
+    var svg = document.getElementById('cn-road');
+    if(!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var path = document.getElementById('cn-road-path'), reveal = document.getElementById('cn-road-reveal');
+    var nodesG = document.getElementById('cn-road-nodes'), flag = document.getElementById('cn-road-flag');
+    var L = path.getTotalLength();
+    var STOPS = [0, .2, .4, .6, .8, 1]; // 1–5, Ziel
+    function pt(f){ return path.getPointAtLength(L * f); }
+    var nodes = [];
+    for(var i = 1; i <= 5; i++){
+      var p = pt(STOPS[i - 1]);
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cn-road-node');
+      g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '17');
+      var t = document.createElementNS(NS, 'text'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('y', '6'); t.textContent = i;
+      var inner = document.createElementNS(NS, 'g'); inner.setAttribute('class', 'cn-road-node-in'); inner.append(c, t);
+      g.appendChild(inner); nodesG.appendChild(g); nodes.push(g);
+    }
+    var e = pt(1); flag.setAttribute('transform', 'translate(' + (e.x + 2).toFixed(1) + ' ' + (e.y + 2).toFixed(1) + ')');
+    // Punktlinie wird nur bis zur aktuellen Stelle aufgedeckt; Stationen erscheinen erst, wenn sie erreicht sind
+    reveal.style.strokeDasharray = L;
+    function setAt(f){
+      reveal.style.strokeDashoffset = L * (1 - f);
+      nodes.forEach(function(n, k){ n.classList.toggle('is-on', f >= STOPS[k] - 0.001); });
+      flag.classList.toggle('is-on', f >= 0.999);
+    }
+    if(reduced || !hasIO){ setAt(1); return; }
+    setAt(0);
+    var LEG = 430, PAUSE = 110; // pro Etappe gut 0,5 s
+    function leg(i){
+      if(i >= STOPS.length) return;
+      var from = STOPS[i - 1], to = STOPS[i], t0 = null;
+      (function step(t){
+        if(t0 === null) t0 = t;
+        var q = Math.min((t - t0) / LEG, 1), k = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+        setAt(from + (to - from) * k);
+        if(q < 1) requestAnimationFrame(step); else setTimeout(function(){ leg(i + 1); }, PAUSE);
+      })(performance.now());
+    }
+    var io = new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting) return;
+      io.disconnect(); setTimeout(function(){ leg(1); }, 250);
+    }, { threshold: 0.45 });
+    io.observe(svg);
+  })();
+
   // ---------- 7) Lesefortschritt (Lime-Linie oben) ----------
   var bar = document.getElementById('cn-progress');
   if(bar && !reduced){
