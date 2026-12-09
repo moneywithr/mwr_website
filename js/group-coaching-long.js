@@ -176,10 +176,10 @@
     var io = new IntersectionObserver(function(entries){
       if(!entries[0].isIntersecting) return;
       io.disconnect();
-      // erst wachsen beide Balken auf 100 % (CSS), dann fällt der untere
+      // startet erst, wenn die Balken mitten im Bild sind; dann fällt der untere langsam
       setTimeout(function(){
         row.classList.remove('is-full');
-        var t0 = null, D = 1800;
+        var t0 = null, D = 4500;
         function step(t){
           if(t0 === null) t0 = t;
           var p = Math.min(1, (t - t0) / D);
@@ -189,9 +189,9 @@
           else { val.innerHTML = '&lt;45%'; box.classList.remove('is-wait'); }
         }
         requestAnimationFrame(step);
-      }, 1300);
-    }, { threshold: 0.6 });
-    io.observe(fill);
+      }, 700);
+    }, { threshold: 1, rootMargin: '-25% 0px -30% 0px' });
+    io.observe(box.querySelector('.cn-bars'));
   })();
 
   // ---------- 4) Sticky-CTA: erscheint, sobald der Hero aus dem Bild ist ----------
