@@ -198,15 +198,32 @@
   // ---------- 4) Sticky-CTA: erscheint, sobald der Hero aus dem Bild ist ----------
   var sticky = document.getElementById('cn-sticky');
   var hero = document.getElementById('top');
+  // Blendet sich aus, solange ein anderer Buchungs-Button, das E-Mail-Formular oder der
+  // Footer im Bild ist (sonst doppelter Button bzw. verdeckte Eingabe), und solange
+  // ein Eingabefeld fokussiert ist (Tastatur offen).
   if(sticky && hero && hasIO){
     document.body.classList.add('has-sticky');
     var link = sticky.querySelector('a');
+    var pastHero = false, typing = false, inView = new Set();
+    function update(){
+      var on = pastHero && !typing && inView.size === 0;
+      sticky.classList.toggle('is-on', on);
+      sticky.setAttribute('aria-hidden', on ? 'false' : 'true');
+      link.tabIndex = on ? 0 : -1;
+    }
     new IntersectionObserver(function(entries){
-      var past = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
-      sticky.classList.toggle('is-on', past);
-      sticky.setAttribute('aria-hidden', past ? 'false' : 'true');
-      link.tabIndex = past ? 0 : -1;
+      pastHero = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+      update();
     }).observe(hero);
+    var blockIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) inView.add(en.target); else inView.delete(en.target); });
+      update();
+    }, { rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('main [data-cta], .cn-email, .cn-footer').forEach(function(el){
+      if(!sticky.contains(el)) blockIO.observe(el);
+    });
+    document.addEventListener('focusin', function(e){ if(e.target.matches('input, textarea')){ typing = true; update(); } });
+    document.addEventListener('focusout', function(e){ if(e.target.matches('input, textarea')){ typing = false; update(); } });
   }
 
   // ---------- 8) Rechner: Kosten pro Tag Aufschub ----------

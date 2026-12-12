@@ -526,13 +526,19 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-calc-amount:focus-within{border-color:var(--cn-accent);}
 .cn-calc-amount input{flex:1; min-width:0; width:100%; background:transparent; border:0; color:var(--cn-bg); font:inherit; font-size:clamp(28px,4vw,36px); font-weight:700; font-variant-numeric:tabular-nums; padding:4px 0; outline:none;}
 .cn-calc-amount span{font-size:24px; font-weight:700; color:var(--cn-accent);}
-.cn-calc-range{-webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:6px; background:linear-gradient(to left, var(--cn-accent) var(--p,9%), rgba(255,255,255,.15) var(--p,9%)); outline:none; cursor:pointer; margin:6px 0;}
-.cn-calc-range::-webkit-slider-thumb{-webkit-appearance:none; width:24px; height:24px; border-radius:50%; background:var(--cn-accent); border:4px solid var(--cn-ink); box-shadow:0 0 0 2px var(--cn-accent), 0 4px 14px rgba(218,255,0,.5); transition:transform var(--cn-fast);}
-.cn-calc-range::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--cn-accent); border:4px solid var(--cn-ink); box-shadow:0 0 0 2px var(--cn-accent);}
-.cn-calc-range:active::-webkit-slider-thumb{transform:scale(1.15);}
+/* Regler (einheitlich): weißer Knopf mit Lime-Ring, Lime-Spur */
+.cn-calc-range{-webkit-appearance:none; appearance:none; width:100%; height:8px; border-radius:8px; background:linear-gradient(to left, var(--cn-accent) var(--p,9%), rgba(255,255,255,.15) var(--p,9%)); outline:none; cursor:pointer; margin:8px 0;}
+.cn-calc-range::-webkit-slider-thumb{-webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22), 0 0 0 1px rgba(14,21,20,.08); transition:transform var(--cn-fast), box-shadow var(--cn-fast);}
+.cn-calc-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(218,255,0,.55), 0 2px 8px rgba(14,21,20,.22), 0 0 0 1px rgba(14,21,20,.08);}
+.cn-calc-range:active::-webkit-slider-thumb{transform:scale(1.08);}
+.cn-calc-range::-moz-range-thumb{width:22px; height:22px; border-radius:50%; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22);}
+/* auf dunklem Grund (Rechner): kräftiger Lime-Ring mit Leuchten statt halbtransparentem (wirkt dort olivgrün) */
+.cn-calc .cn-calc-range::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--cn-accent), 0 0 18px 4px rgba(218,255,0,.45);}
+.cn-calc .cn-calc-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--cn-accent), 0 0 24px 6px rgba(218,255,0,.55);}
+.cn-calc .cn-calc-range::-moz-range-thumb{box-shadow:0 0 0 4px var(--cn-accent), 0 0 18px 4px rgba(218,255,0,.45);}
 .cn-calc-range:focus-visible{outline:2px solid var(--cn-accent); outline-offset:6px;}
-.cn-calc-presets{display:flex; flex-wrap:wrap; gap:8px;}
-.cn-calc-presets button{min-height:40px; padding:0 16px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:transparent; color:var(--cn-bg); font:inherit; font-size:14.5px; font-weight:600; cursor:pointer; transition:background-color var(--cn-fast), color var(--cn-fast), border-color var(--cn-fast), transform var(--cn-fast);}
+.cn-calc-presets{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
+.cn-calc-presets button{min-height:44px; padding:0 6px; white-space:nowrap; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:transparent; color:var(--cn-bg); font:inherit; font-size:14.5px; font-weight:600; cursor:pointer; transition:background-color var(--cn-fast), color var(--cn-fast), border-color var(--cn-fast), transform var(--cn-fast);}
 .cn-calc-presets button:hover{border-color:var(--cn-accent); transform:translateY(-1px);}
 .cn-calc-presets button.is-on{background:var(--cn-accent); color:var(--cn-on-accent); border-color:var(--cn-accent);}
 .cn-calc-presets button:focus-visible{outline:2px solid var(--cn-accent); outline-offset:2px;}
@@ -628,7 +634,6 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-hero-dark .cn-btn, .cn-final .cn-btn{box-shadow:0 1px 0 rgba(14,21,20,.2), 0 10px 24px -14px rgba(218,255,0,.35);}
 .cn-price-card{border:1px solid var(--cn-tint-border); box-shadow:var(--cn-shadow-md);}
 .cn-calc-day b{text-shadow:none;}
-.cn-calc-range::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--cn-accent);}
 .cn-proc-n{box-shadow:0 0 0 clamp(4px,1vw,8px) var(--cn-ink);}
 .cn-proc-line-fill{box-shadow:none;}
 .cn-proc-line::after{width:8px; height:8px; margin:-4px -4px 0 0; box-shadow:0 0 8px 2px rgba(218,255,0,.45);}
@@ -739,12 +744,8 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-infl-out{text-align:center; font-weight:600;}
 .cn-infl-out b{font-size:1.35em; color:#B3261E; direction:ltr; display:inline-block; font-variant-numeric:tabular-nums;}
 .cn-infl-loss{display:block; font-size:14.5px; color:var(--cn-muted); font-weight:500;}
-/* Inflations-Regler: helle, moderne Form (weißer Knopf mit Lime-Ring statt schwarzem Rand) */
+/* Inflations-Regler auf hellem Grund: helle Spur, Knopf wie oben */
 .cn-infl-range{margin-top:14px; height:8px; border-radius:8px; background:linear-gradient(to left, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%)); box-shadow:inset 0 0 0 1px rgba(14,21,20,.08);}
-.cn-infl-range::-webkit-slider-thumb{width:26px; height:26px; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22), 0 0 0 1px rgba(14,21,20,.08); transition:transform var(--cn-fast), box-shadow var(--cn-fast);}
-.cn-infl-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(218,255,0,.55), 0 2px 8px rgba(14,21,20,.22), 0 0 0 1px rgba(14,21,20,.08);}
-.cn-infl-range:active::-webkit-slider-thumb{transform:scale(1.08);}
-.cn-infl-range::-moz-range-thumb{width:22px; height:22px; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22);}
 .cn-infl-range:focus-visible{outline-color:var(--cn-text);}
 .cn-infl-scale{display:flex; justify-content:space-between; font-size:13px; color:var(--cn-muted);}
 .cn-section .cn-infl p + p{margin-top:8px;}
@@ -954,3 +955,21 @@ body.gcl-page main{background:var(--cn-bg);}
 .js .cn-lux-end.is-in .cn-strike{background-size:100% 2.5px; opacity:.6;}
 .cn-ma{font-size:1.45em; font-weight:800; color:var(--cn-accent); text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.32em; text-decoration-skip-ink:none; line-height:1;}
 @media (prefers-reduced-motion:reduce){ .js .cn-lux-end .cn-strike{transition:none; background-size:100% 2.5px; opacity:.6;} }
+
+/* ---------- Mobil-Feinschliff (Tippflächen, volle Breite) ---------- */
+/* Regler: 32 px hohe Tippfläche, die sichtbare Spur bleibt 8 px (Spur über ::-webkit-slider-runnable-track) */
+.cn-calc-range{height:32px; margin:2px 0; background:transparent; box-shadow:none;}
+.cn-calc-range::-webkit-slider-runnable-track{height:8px; border-radius:8px; background:linear-gradient(to left, var(--cn-accent) var(--p,9%), rgba(255,255,255,.15) var(--p,9%));}
+.cn-calc-range::-webkit-slider-thumb{margin-top:-9px;}
+.cn-calc-range::-moz-range-track{height:8px; border-radius:8px; background:linear-gradient(to left, var(--cn-accent) var(--p,9%), rgba(255,255,255,.15) var(--p,9%));}
+.cn-infl-range{height:32px; margin-top:8px; background:transparent; box-shadow:none;}
+.cn-infl-range::-webkit-slider-runnable-track{background:linear-gradient(to left, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%)); box-shadow:inset 0 0 0 1px rgba(14,21,20,.08);}
+.cn-infl-range::-moz-range-track{background:linear-gradient(to left, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%)); box-shadow:inset 0 0 0 1px rgba(14,21,20,.08);}
+/* Logo im Banner: größere Tippfläche, ohne das Layout zu ändern */
+.top-banner .brand-name{padding-block:13px; margin-block:-13px;}
+/* Einwilligungs-Checkbox etwas größer */
+.cn-consent input{width:22px; height:22px; margin-top:1px;}
+@media (max-width:767.98px){
+  .cn-final .cn-btn{width:100%; padding-inline:16px;}
+  .cn-email-row .cn-btn-quiet{flex:1 1 100%;}
+}
