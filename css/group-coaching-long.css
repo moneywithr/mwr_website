@@ -994,7 +994,4 @@ html[dir="ltr"] .cn-calc-range::-moz-range-track{background:linear-gradient(to r
 html[dir="ltr"] .cn-infl-range::-webkit-slider-runnable-track{background:linear-gradient(to right, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%));}
 html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to right, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%));}
 
-/* Preis-Einordnung im Detailbereich (Preis steht nur hier und im Schluss) */
-.cn-price-anchor{margin-top:6px; padding:8px 12px; border-radius:10px; background:var(--cn-tint); border:1px solid var(--cn-tint-border); font-size:15px; font-weight:600; line-height:1.55;}
-.cn-price-anchor a{color:var(--cn-lime-ink); text-decoration:underline; text-underline-offset:3px;}
 #details{scroll-margin-top:12px;}
