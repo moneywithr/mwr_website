@@ -134,7 +134,8 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-hero-copy{margin-top:24px; max-width:var(--cn-measure); display:flex; flex-direction:column; gap:14px;}
 .cn-lead{font-size:clamp(18px,2vw,21px); font-weight:600; line-height:1.7;}
 .cn-proof{margin-top:28px; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:15px; font-weight:600;}
-.cn-proof li{display:inline-flex; align-items:center; gap:8px;}
+.cn-proof li{display:inline-flex; align-items:flex-start; gap:8px;}
+.cn-proof li::before{flex:0 0 auto; margin-top:.62em;}
 .cn-proof li::before{content:""; width:7px; height:7px; border-radius:2px; background:var(--cn-accent); box-shadow:0 0 0 1px rgba(14,21,20,.2);}
 .cn-facts{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;}
 .cn-facts li{padding:6px 12px; border-radius:999px; background:var(--cn-subtle); border:1px solid var(--cn-border); font-size:14px; line-height:1.5; color:var(--cn-text);}
@@ -983,7 +984,8 @@ body.gcl-page main{background:var(--cn-bg);}
 html[lang="de"]{--cn-font:'IBM Plex Sans',system-ui,sans-serif;}
 html[lang="de"] body{line-height:1.65;}
 html[lang="de"] .cn-road-label{font-family:'IBM Plex Sans',system-ui,sans-serif;}
-html[lang="de"] .cn-h1, html[lang="de"] .cn-h2{hyphens:auto; -webkit-hyphens:auto;}
+/* keine automatische Silbentrennung: Wörter werden nie mitten im Wort getrennt */
+html[lang="de"] body{hyphens:manual; -webkit-hyphens:manual;}
 html[lang="de"] .cn-ma{font-size:1.2em;}
 html[dir="ltr"] .cn-progress{transform-origin:left;}
 html[dir="ltr"] .cn-bar-fill{transform-origin:left;}
@@ -995,3 +997,14 @@ html[dir="ltr"] .cn-infl-range::-webkit-slider-runnable-track{background:linear-
 html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to right, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%));}
 
 #details{scroll-margin-top:12px;}
+
+/* Sehr kleine Handys (≤ 360 px): nichts darf eng werden oder über den Rand ragen */
+@media (max-width:360px){
+  .cn-calc-presets{gap:6px;}
+  .cn-calc-presets button{font-size:13px; padding:0 2px;}
+  .top-banner-inner{padding-inline:14px 6px; gap:8px;}
+  .top-banner .brand-name{font-size:13.5px;}
+  .cn-lang a{min-width:40px; padding:0 9px; font-size:13px;}
+  .cn-details{padding-inline:18px;}
+  .cn-details dt{white-space:normal;}
+}
