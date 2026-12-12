@@ -739,9 +739,12 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-infl-out{text-align:center; font-weight:600;}
 .cn-infl-out b{font-size:1.35em; color:#B3261E; direction:ltr; display:inline-block; font-variant-numeric:tabular-nums;}
 .cn-infl-loss{display:block; font-size:14.5px; color:var(--cn-muted); font-weight:500;}
-.cn-infl-range{margin-top:14px; background:linear-gradient(to left, var(--cn-text) var(--p,31%), var(--cn-border) var(--p,31%));}
-.cn-infl-range::-webkit-slider-thumb{background:var(--cn-accent); border-color:var(--cn-text); box-shadow:0 0 0 2px var(--cn-text);}
-.cn-infl-range::-moz-range-thumb{background:var(--cn-accent); border-color:var(--cn-text);}
+/* Inflations-Regler: helle, moderne Form (weißer Knopf mit Lime-Ring statt schwarzem Rand) */
+.cn-infl-range{margin-top:14px; height:8px; border-radius:8px; background:linear-gradient(to left, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%)); box-shadow:inset 0 0 0 1px rgba(14,21,20,.08);}
+.cn-infl-range::-webkit-slider-thumb{width:26px; height:26px; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22), 0 0 0 1px rgba(14,21,20,.08); transition:transform var(--cn-fast), box-shadow var(--cn-fast);}
+.cn-infl-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(218,255,0,.55), 0 2px 8px rgba(14,21,20,.22), 0 0 0 1px rgba(14,21,20,.08);}
+.cn-infl-range:active::-webkit-slider-thumb{transform:scale(1.08);}
+.cn-infl-range::-moz-range-thumb{width:22px; height:22px; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22);}
 .cn-infl-range:focus-visible{outline-color:var(--cn-text);}
 .cn-infl-scale{display:flex; justify-content:space-between; font-size:13px; color:var(--cn-muted);}
 .cn-section .cn-infl p + p{margin-top:8px;}
@@ -890,10 +893,10 @@ body.gcl-page main{background:var(--cn-bg);}
 
 /* Rente: Balken fällt von 100 % auf 45 %, darunter das Beispiel in Euro */
 .js .cn-pension.is-in .cn-bar-low .cn-bar-fill{transition-delay:0ms;}
-.cn-bar-low .cn-bar-fill{transition:transform 1100ms var(--cn-ease), background-color 4000ms ease;}
+.cn-bar-low .cn-bar-fill{transition:transform 1100ms var(--cn-ease), background-color 1400ms ease;}
 .cn-bar-low.is-full .cn-bar-fill{background:var(--cn-text);}
 .cn-bar-low.is-full .cn-bar-val{color:var(--cn-text);}
-.cn-bar-low .cn-bar-val{transition:color 4000ms ease;}
+.cn-bar-low .cn-bar-val{transition:color 1400ms ease;}
 .cn-section .cn-pension .cn-pension-ex{margin-top:18px; font-size:clamp(16px,1.8vw,18px); line-height:1.8;}
 .cn-pen-eur{color:#B3261E; font-variant-numeric:tabular-nums; white-space:nowrap;}
 .cn-pension-ask{display:block; margin-top:6px; font-weight:800; font-size:clamp(19px,2.3vw,23px); color:var(--cn-text);}
@@ -944,4 +947,3 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-how-body{margin-top:12px; padding:16px 18px; border-radius:var(--cn-radius-md); background:var(--cn-surface); border:1px solid var(--cn-border); font-size:15.5px; line-height:1.85;}
 .cn-how-body p + p{margin-top:8px;}
 .cn-how-eq{font-weight:600;}
-.cn-how-eq b:last-child{background:linear-gradient(transparent 58%,rgba(218,255,0,.75) 58%); padding:0 2px;}
