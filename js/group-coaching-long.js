@@ -241,10 +241,22 @@
       })(performance.now());
     }
 
+    var how = { amt:document.getElementById('cn-how-amt'), now:document.getElementById('cn-how-now'), late:document.getElementById('cn-how-late'), diff:document.getElementById('cn-how-diff'), day:document.getElementById('cn-how-day') };
+    function k(x){ return Math.round(x / 1000) * 1000; }
+
     function render(){
-      var diff = fv(amount, YEARS) - fv(amount, YEARS - DELAY);
-      diffEl.textContent = fmt.format(Math.round(diff / 1000) * 1000) + ' €';
-      animateDay(Math.max(1, Math.round(diff / (DELAY * 365))));
+      var now = fv(amount, YEARS), late = fv(amount, YEARS - DELAY), diff = now - late;
+      // gerundete Werte so, dass "heute − später = Differenz" auch in der Erklärung aufgeht
+      var diffK = k(now) - k(late), day = Math.max(1, Math.round(diff / (DELAY * 365)));
+      diffEl.textContent = fmt.format(diffK) + ' €';
+      if(how.amt){
+        how.amt.textContent = fmt.format(amount);
+        how.now.textContent = fmt.format(k(now)) + ' €';
+        how.late.textContent = fmt.format(k(late)) + ' €';
+        how.diff.textContent = fmt.format(diffK) + ' €';
+        how.day.textContent = fmt.format(day) + ' €';
+      }
+      animateDay(day);
       amountBtns.forEach(function(b){ b.classList.toggle('is-on', +b.getAttribute('data-amount') === amount); });
       setRangeFill();
     }

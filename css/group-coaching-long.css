@@ -933,3 +933,15 @@ body.gcl-page main{background:var(--cn-bg);}
 @keyframes cn-step-pulse{0%,100%{box-shadow:0 0 0 6px rgba(218,255,0,.12);} 50%{box-shadow:0 0 0 11px rgba(218,255,0,.03);}}
 @media (prefers-reduced-motion:reduce){ .cn-stepper .current .cn-step-dot{animation:none;} }
 
+
+/* "Wie wurde gerechnet?" unter dem Rechner: ausklappbar, Zahlen folgen dem Rechner */
+.cn-how{margin-top:16px; max-width:var(--cn-measure);}
+.cn-how summary{display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--cn-border); background:var(--cn-surface); font-weight:600; font-size:15px; cursor:pointer; list-style:none; transition:box-shadow var(--cn-fast) ease-out;}
+.cn-how summary::-webkit-details-marker{display:none;}
+.cn-how summary::after{content:""; width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform 200ms var(--cn-ease);}
+.cn-how[open] summary::after{transform:translateY(2px) rotate(-135deg);}
+.cn-how summary:hover{box-shadow:var(--cn-shadow-sm);}
+.cn-how-body{margin-top:12px; padding:16px 18px; border-radius:var(--cn-radius-md); background:var(--cn-surface); border:1px solid var(--cn-border); font-size:15.5px; line-height:1.85;}
+.cn-how-body p + p{margin-top:8px;}
+.cn-how-eq{font-weight:600;}
+.cn-how-eq b:last-child{background:linear-gradient(transparent 58%,rgba(218,255,0,.75) 58%); padding:0 2px;}

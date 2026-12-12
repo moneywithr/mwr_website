@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-long.css?v=7638eabb">
+<link rel="stylesheet" href="/css/group-coaching-long.css?v=8966f515">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -197,11 +197,9 @@
 <!-- 3ب. كلفة التأجيل + حاسبة -->
 <section class="cn-section cn-cost" aria-labelledby="s3b-title">
   <div class="cn-wrap cn-narrow">
-    <h2 class="cn-h2 rv" id="s3b-title">طيب، إنت بتعرف كل يوم بتأجل فيه الاستثمار <span class="cn-accent-ink">كم عم يكلفك؟</span></h2>
+    <h2 class="cn-h2 rv" id="s3b-title">طيب، إنت بتعرف التأجيل <span class="cn-accent-ink">كم عم يكلفك؟</span></h2>
     <p class="cn-lead-xl rv">خليني أصدمك.</p>
-    <p class="rv">خلينا ناخد مثال واقعي: بدك تستثمر 200 يورو بالشهر، بس قلت "خليني استنى شوي"، والشوي صارت <b>5 سنين</b>.</p>
-    <p class="rv">إذا بلّشت اليوم، بعد 30 سنة بتوصل لحوالي <b>244 ألف</b> (بافتراض عائد سنوي 7%). إذا أجّلت 5 سنين، بتوصل لحوالي <b>162 ألف</b> بس. يعني هالـ5 سنين تأجيل كلّفوك <b>82 ألف يورو</b>.</p>
-    <p class="rv">وإذا قسمنا الـ82 ألف على أيام الـ5 سنين (1,825 يوم)، كل يوم استنيت فيه كلّفك قرابة <b>45 يورو</b>. مو كل سنة. <b class="cn-every-day">كل يوم.</b></p>
+    <p class="rv">إذا بدك تستثمر 200 يورو بالشهر وأجّلت <b>5 سنين</b>، كل يوم من هالتأجيل بيكلفك قرابة <b>45 يورو</b>. <b class="cn-every-day">كل يوم.</b></p>
   </div>
   <div class="cn-wrap">
     <div class="cn-calc rv" id="cn-calc">
@@ -231,7 +229,14 @@
         </div>
       </div>
     </div>
-    <p class="cn-fine cn-narrow-text rv">الحسبة تقريبية: عائد سنوي 7%، ومقارنة بين إنك تبلّش اليوم أو بعد 5 سنين، لحد بعد 30 سنة من اليوم. مو وعد بعائد.</p>
+    <details class="cn-how rv">
+      <summary>كيف اشتغلت الحسبة؟</summary>
+      <div class="cn-how-body">
+        <p>مع <b><span id="cn-how-amt">200</span> يورو</b> بالشهر: إذا بلّشت اليوم، بعد 30 سنة بتوصل لحوالي <b id="cn-how-now">244,000 €</b>. إذا أجّلت 5 سنين، بتوصل لحوالي <b id="cn-how-late">162,000 €</b> بس.</p>
+        <p class="cn-how-eq">الفرق <b id="cn-how-diff">82,000 €</b> ÷ 1,825 يوم = <b id="cn-how-day">45 €</b> كل يوم.</p>
+        <p class="cn-fine">بافتراض عائد سنوي 7%. حسبة تقريبية، مو وعد بعائد.</p>
+      </div>
+    </details>
     <div class="cn-cta-block rv">
       <a class="cn-btn" href="#STRIPE_LINK" data-cta>احجز مقعدك <span class="cn-sep">·</span> 240 يورو</a>
     </div>
@@ -562,6 +567,6 @@
 </dialog>
 
 <script src="/js/coaching-reviews.js?v=3aa90ad0" defer></script>
-<script src="/js/group-coaching-long.js?v=0aaa7d87" defer></script>
+<script src="/js/group-coaching-long.js?v=7346e2fb" defer></script>
 </body>
 </html>
