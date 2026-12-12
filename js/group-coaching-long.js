@@ -8,6 +8,25 @@
   // Solange leer, bleibt href="#STRIPE_LINK" aus dem HTML stehen.
   var STRIPE_URL = '';
 
+  // Sprache: Arabisch (Standard, RTL) oder Deutsch (Testseite /group-coaching-test/de/, LTR)
+  var DE = document.documentElement.lang === 'de';
+  var RTL = document.documentElement.dir !== 'ltr';
+  var T = DE ? {
+    review: function(n){ return 'Bewertung von ' + n + ', tippen zum Lesen'; },
+    year1: 'Nach 1 Jahr', year2: null, yearsPre: 'Nach ', years: function(y){ return ' Jahren'; },
+    valuetext: function(y, v){ return y + ' Jahre: ' + v + ' Euro von 100'; },
+    badEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+    noConsent: 'Bitte stimme der Weitergabe deiner E-Mail an Brevo zu.',
+    locale: 'de-DE'
+  } : {
+    review: function(n){ return 'تقييم ' + n + '، اضغط لتقرأه كامل'; },
+    year1: 'بعد سنة', year2: 'بعد سنتين', yearsPre: 'بعد ', years: function(y){ return ' ' + (y <= 10 ? 'سنين' : 'سنة'); },
+    valuetext: function(y, v){ return y + ' سنين: ' + v + ' يورو من 100'; },
+    badEmail: 'اكتب إيميل صحيح.',
+    noConsent: 'لازم توافق ع إرسال الإيميل لـBrevo.',
+    locale: 'en-US'
+  };
+
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
@@ -38,7 +57,7 @@
       b.type = 'button';
       b.className = 'cn-review cn-card';
       if(dup){ b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
-      else b.setAttribute('aria-label', 'تقييم ' + r.name + '، اضغط لتقرأه كامل');
+      else b.setAttribute('aria-label', T.review(r.name));
       var p = document.createElement('p');
       p.className = 'cn-review-text'; p.dir = 'auto'; p.textContent = r.text.trim();
       var foot = document.createElement('span'); foot.className = 'cn-review-foot';
@@ -72,17 +91,17 @@
     document.getElementById('cn-dialog-close').addEventListener('click', function(){ dialog.close(); });
     dialog.addEventListener('click', function(e){ if(e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', function(){ openReview = null; });
-    // RTL: Pfeil links = nächste Bewertung
+    // RTL: Pfeil links = nächste Bewertung (LTR: Pfeil rechts)
     dialog.addEventListener('keydown', function(e){
       if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      step(e.key === 'ArrowLeft' ? 1 : -1); e.preventDefault();
+      step((e.key === 'ArrowLeft') === RTL ? 1 : -1); e.preventDefault();
     });
     var touchX = null;
     dialog.addEventListener('touchstart', function(e){ touchX = e.touches[0].clientX; }, { passive:true });
     dialog.addEventListener('touchend', function(e){
       if(touchX === null) return;
       var dx = e.changedTouches[0].clientX - touchX; touchX = null;
-      if(Math.abs(dx) >= 60) step(dx > 0 ? 1 : -1);
+      if(Math.abs(dx) >= 60) step((dx > 0) === RTL ? 1 : -1);
     }, { passive:true });
 
     // Pfeil-Buttons (nur Desktop sichtbar): eine Karte weiter. RTL: "weiter" = nach links.
@@ -90,7 +109,7 @@
     function stepRow(dir){
       var c = track.querySelector('.cn-review');
       var w = c ? c.offsetWidth + 16 : 320;
-      row.scrollBy({ left: -dir * w, behavior: reduced ? 'auto' : 'smooth' });
+      row.scrollBy({ left: (RTL ? -dir : dir) * w, behavior: reduced ? 'auto' : 'smooth' });
     }
     function updateNav(){
       if(!prev) return;
@@ -238,7 +257,7 @@
     var range = document.getElementById('cn-calc-range');
     var dayEl = document.getElementById('cn-calc-day'), diffEl = document.getElementById('cn-calc-diff');
     var amountBtns = calc.querySelectorAll('[data-amount]');
-    var fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits:0 });
+    var fmt = new Intl.NumberFormat(T.locale, { maximumFractionDigits:0 });
     var amount = 200, shown = 0, anim = null, first = true;
 
     function fv(m, years){ var n = years * 12; return m * (Math.pow(1 + R, n) - 1) / R; }
@@ -361,17 +380,17 @@
     }
     function when(y){
       whenEl.textContent = '';
-      if(y === 1){ whenEl.textContent = 'بعد سنة'; return; }
-      if(y === 2){ whenEl.textContent = 'بعد سنتين'; return; }
+      if(y === 1){ whenEl.textContent = T.year1; return; }
+      if(y === 2 && T.year2){ whenEl.textContent = T.year2; return; }
       var b = document.createElement('b'); b.textContent = y;
-      whenEl.append('بعد ', b, ' ' + (y <= 10 ? 'سنين' : 'سنة'));
+      whenEl.append(T.yearsPre, b, T.years(y));
     }
     function render(){
       var y = +r.value, v = Math.round(100 / Math.pow(1.025, y));
       when(y); vEl.textContent = v + ' €'; lEl.textContent = (100 - v) + ' €';
       draw(1 - 1 / Math.pow(1.025, y));
       r.style.setProperty('--p', ((y - 1) / 29 * 100) + '%');
-      r.setAttribute('aria-valuetext', y + ' سنين: ' + v + ' يورو من 100');
+      r.setAttribute('aria-valuetext', T.valuetext(y, v));
     }
     r.addEventListener('input', render);
     render();
@@ -447,8 +466,8 @@
       var email = form.elements.EMAIL.value.trim();
       var consent = document.getElementById('cn-consent').checked;
       var msg = '';
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = 'اكتب إيميل صحيح.';
-      else if(!consent) msg = 'لازم توافق ع إرسال الإيميل لـBrevo.';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = T.badEmail;
+      else if(!consent) msg = T.noConsent;
       if(msg){
         e.preventDefault();
         status.textContent = msg;
