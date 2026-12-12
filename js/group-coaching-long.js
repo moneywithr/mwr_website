@@ -31,7 +31,8 @@
   var hasIO = 'IntersectionObserver' in window;
 
   if(STRIPE_URL){
-    document.querySelectorAll('[data-cta]').forEach(function(a){ a.href = STRIPE_URL; });
+    // nur die Buttons mit Preis führen direkt zur Zahlung; die übrigen springen zu den Details
+    document.querySelectorAll('[data-cta][href="#STRIPE_LINK"]').forEach(function(a){ a.href = STRIPE_URL; });
   }
 
   var year = document.getElementById('cn-year');
