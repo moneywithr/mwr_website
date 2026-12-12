@@ -338,22 +338,41 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-final :focus-visible{outline-color:var(--cn-accent);}
 
 /* ---------- 14. Footer ---------- */
-.cn-footer{padding:clamp(48px,7vw,72px) 0 calc(28px + env(safe-area-inset-bottom)); border-top:1px solid var(--cn-border); font-size:15px;}
-.cn-footer-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:28px;}
-.cn-footer-col{display:flex; flex-direction:column; align-items:flex-start; gap:8px;}
-.cn-footer-title{font-size:13px; font-weight:700; color:var(--cn-muted);}
-.cn-footer a{text-decoration:none; padding:4px 0; text-underline-offset:3px;}
-.cn-footer a:hover{text-decoration:underline;}
-.cn-disclaimer{margin-top:40px; padding-top:28px; border-top:1px solid var(--cn-border); display:flex; flex-direction:column; gap:12px; font-size:13px; line-height:1.75; color:var(--cn-muted); max-width:90ch;}
+.cn-footer{background:var(--cn-bg); padding-top:clamp(8px,2vw,16px); font-size:15px;}
+/* dunkles "Blatt" mit runden oberen Ecken: wirkt bewusst gesetzt statt harter Kante */
+.cn-foot-sheet{position:relative; overflow:hidden; isolation:isolate; background:var(--cn-text); color:var(--cn-bg); border-radius:clamp(24px,4vw,40px) clamp(24px,4vw,40px) 0 0; padding:clamp(40px,6vw,60px) 0 calc(28px + env(safe-area-inset-bottom)); box-shadow:0 -18px 40px -24px rgba(14,21,20,.35);}
+.cn-foot-sheet::before{content:""; position:absolute; z-index:-1; width:min(560px,110vw); aspect-ratio:1; inset-inline-end:-160px; top:-300px; background:radial-gradient(circle,rgba(218,255,0,.16) 0%,transparent 65%); pointer-events:none;}
+.cn-foot-sheet::after{content:""; position:absolute; z-index:-1; inset-inline:clamp(24px,6vw,80px); top:0; height:1px; background:linear-gradient(90deg,transparent,rgba(218,255,0,.45),transparent);}
+.cn-footer :focus-visible{outline-color:var(--cn-accent);}
+.cn-foot-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding-bottom:26px; border-bottom:1px solid rgba(255,255,255,.1);}
+.cn-footer .brand-name{color:var(--cn-bg); font-size:18px; direction:ltr;}
+.cn-foot-social{display:flex; gap:10px;}
+.cn-foot-social a{width:46px; height:46px; display:grid; place-items:center; border-radius:14px; color:var(--cn-bg); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); text-decoration:none; transition:background-color var(--cn-fast) ease-out, color var(--cn-fast) ease-out, transform var(--cn-fast) ease-out;}
+.cn-foot-social a:hover{background:var(--cn-accent); color:var(--cn-on-accent); border-color:var(--cn-accent); transform:translateY(-2px);}
+.cn-foot-social svg{width:19px; height:19px; fill:currentColor;}
+.cn-foot-social svg[fill="none"]{fill:none;}
+.cn-foot-legal{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:4px 24px; padding-top:20px; font-size:14.5px;}
+.cn-foot-legal a{display:flex; align-items:center; gap:12px; min-height:44px; color:rgba(251,251,250,.86); text-decoration:none;}
+.cn-foot-ico{width:32px; height:32px; flex:0 0 auto; display:grid; place-items:center; border-radius:10px; background:rgba(255,255,255,.06); color:var(--cn-accent); transition:background-color var(--cn-fast) ease-out, color var(--cn-fast) ease-out;}
+.cn-foot-ico svg{width:17px; height:17px;}
+.cn-foot-legal a:hover{color:var(--cn-bg);}
+.cn-foot-legal a:hover .cn-foot-ico{background:var(--cn-accent); color:var(--cn-on-accent);}
+.cn-foot-legal [lang="de"]{color:rgba(251,251,250,.55); font-family:'IBM Plex Sans',sans-serif; font-size:13.5px;}
+.cn-copy{margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,.1); display:flex; flex-wrap:wrap; gap:4px 10px; font-size:13.5px; color:rgba(251,251,250,.6);}
+.cn-copy [lang="de"]{font-family:'IBM Plex Sans',sans-serif;}
+.cn-copy .cn-copy-sep{opacity:.5;}
+/* Hinweis: jetzt am Ende der Verkaufsseite (hell), nicht mehr im Footer */
+.cn-disclaimer{margin:clamp(28px,4vw,40px) auto 0; padding:18px 20px; border-radius:var(--cn-radius-md); background:var(--cn-subtle); border:1px solid var(--cn-border); display:flex; flex-direction:column; gap:10px; font-size:13px; line-height:1.75; color:var(--cn-muted); max-width:680px;}
+.cn-disclaimer p + p{margin-top:0;}
 .cn-disclaimer p[lang="de"]{text-align:left; font-family:'IBM Plex Sans',sans-serif;}
-.cn-copy{margin-top:20px; font-size:13px; color:var(--cn-muted);}
+@media (max-width:600px){ .cn-copy{flex-direction:column; gap:2px;} .cn-copy-sep1{display:none;} }
 
 /* ---------- Sticky-CTA (nur mobil) ---------- */
 .cn-sticky{position:fixed; inset-inline:0; bottom:0; z-index:50; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:rgba(251,251,250,.94); border-top:1px solid var(--cn-border); box-shadow:0 -8px 24px -12px rgba(14,21,20,.18); transform:translateY(110%); opacity:0; transition:transform 250ms var(--cn-ease), opacity 250ms var(--cn-ease); pointer-events:none;}
 .cn-sticky.is-on{transform:none; opacity:1; pointer-events:auto;}
 .cn-sticky .cn-btn{min-height:50px;}
 @supports (backdrop-filter:blur(8px)){ .cn-sticky{background:rgba(251,251,250,.82); backdrop-filter:blur(10px);} }
-@media (max-width:767.98px){ body.has-sticky .cn-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom));} }
+@media (max-width:767.98px){ body.has-sticky .cn-foot-sheet{padding-bottom:calc(96px + env(safe-area-inset-bottom));} }
 @media (min-width:768px){ .cn-sticky{display:none;} }
 
 /* ---------- Scroll-Reveal (nur mit JS, nur ohne reduced motion) ---------- */
@@ -388,8 +407,9 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-hl{background:linear-gradient(transparent 60%, rgba(218,255,0,.75) 60%, rgba(218,255,0,.75) 92%, transparent 92%); box-decoration-break:clone; -webkit-box-decoration-break:clone;}
 .cn-section p b{font-weight:700;}
 /* Hinweis "kein zugelassener Finanzberater": eigene Farbe, damit er auffällt */
-.cn-notice{display:flex; gap:12px; align-items:flex-start; padding:16px 18px; border-radius:12px; background:#EEF1FC; border:1px solid #AEC0F2; color:var(--cn-text); font-size:15.5px; font-weight:500;}
-.cn-notice svg{color:#3D4FA8; margin-top:.25em;}
+/* Hinweis "keine Anlageberatung": ruhig, als Teil des Textes, mit Lime-Linie */
+.cn-notice{padding-inline-start:16px; border-inline-start:3px solid var(--cn-accent); color:var(--cn-text);}
+.cn-notice strong{display:block; font-weight:700;}
 
 /* Dunkler Abschnitt (System) */
 .cn-dark{background:var(--cn-text); color:var(--cn-bg);}
@@ -415,7 +435,7 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 /* Banner + Hero dunkel, mit Raster und Lime-Glow */
 .top-banner{position:relative; z-index:2; background:transparent; padding-bottom:0;}
 body.gcl-page{background:var(--cn-ink);}
-body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
+body.gcl-page main{background:var(--cn-bg);}
 .top-banner-inner{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); box-shadow:none;}
 .top-banner .brand-name{color:var(--cn-bg);}
 .cn-hero-dark{position:relative; overflow:hidden; isolation:isolate; background:var(--cn-ink); color:var(--cn-bg); margin-top:-64px; padding-top:calc(64px + clamp(56px,9vw,110px)); padding-bottom:clamp(64px,9vw,112px);}
@@ -719,9 +739,12 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 .cn-infl-out{text-align:center; font-weight:600;}
 .cn-infl-out b{font-size:1.35em; color:#B3261E; direction:ltr; display:inline-block; font-variant-numeric:tabular-nums;}
 .cn-infl-loss{display:block; font-size:14.5px; color:var(--cn-muted); font-weight:500;}
-.cn-infl-range{margin-top:14px; background:linear-gradient(to left, var(--cn-text) var(--p,31%), var(--cn-border) var(--p,31%));}
-.cn-infl-range::-webkit-slider-thumb{background:var(--cn-accent); border-color:var(--cn-text); box-shadow:0 0 0 2px var(--cn-text);}
-.cn-infl-range::-moz-range-thumb{background:var(--cn-accent); border-color:var(--cn-text);}
+/* Inflations-Regler: helle, moderne Form (weißer Knopf mit Lime-Ring statt schwarzem Rand) */
+.cn-infl-range{margin-top:14px; height:8px; border-radius:8px; background:linear-gradient(to left, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%)); box-shadow:inset 0 0 0 1px rgba(14,21,20,.08);}
+.cn-infl-range::-webkit-slider-thumb{width:26px; height:26px; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22), 0 0 0 1px rgba(14,21,20,.08); transition:transform var(--cn-fast), box-shadow var(--cn-fast);}
+.cn-infl-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(218,255,0,.55), 0 2px 8px rgba(14,21,20,.22), 0 0 0 1px rgba(14,21,20,.08);}
+.cn-infl-range:active::-webkit-slider-thumb{transform:scale(1.08);}
+.cn-infl-range::-moz-range-thumb{width:22px; height:22px; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22);}
 .cn-infl-range:focus-visible{outline-color:var(--cn-text);}
 .cn-infl-scale{display:flex; justify-content:space-between; font-size:13px; color:var(--cn-muted);}
 .cn-section .cn-infl p + p{margin-top:8px;}
@@ -870,12 +893,57 @@ body.gcl-page main, body.gcl-page .cn-footer{background:var(--cn-bg);}
 
 /* Rente: Balken fällt von 100 % auf 45 %, darunter das Beispiel in Euro */
 .js .cn-pension.is-in .cn-bar-low .cn-bar-fill{transition-delay:0ms;}
-.cn-bar-low .cn-bar-fill{transition:transform 1100ms var(--cn-ease), background-color 4000ms ease;}
+.cn-bar-low .cn-bar-fill{transition:transform 1100ms var(--cn-ease), background-color 1400ms ease;}
 .cn-bar-low.is-full .cn-bar-fill{background:var(--cn-text);}
 .cn-bar-low.is-full .cn-bar-val{color:var(--cn-text);}
-.cn-bar-low .cn-bar-val{transition:color 4000ms ease;}
+.cn-bar-low .cn-bar-val{transition:color 1400ms ease;}
 .cn-section .cn-pension .cn-pension-ex{margin-top:18px; font-size:clamp(16px,1.8vw,18px); line-height:1.8;}
 .cn-pen-eur{color:#B3261E; font-variant-numeric:tabular-nums; white-space:nowrap;}
 .cn-pension-ask{display:block; margin-top:6px; font-weight:800; font-size:clamp(19px,2.3vw,23px); color:var(--cn-text);}
 .js .cn-pension.is-wait .cn-pension-ask{opacity:0; translate:0 6px;}
 .cn-pension-ask{transition:opacity 500ms ease, translate 500ms var(--cn-ease);}
+
+/* =====================================================================
+   Status-Seiten nach der Anmeldung (/coaching/thank-you/, /coaching/confirmed/)
+   Gleicher Look wie der dunkle Hero oben: Pill-Banner, Raster + Lime-Glow,
+   Lime nur als Akzent. Texte kommen aus js/i18n.js (DE/EN bleiben möglich).
+   ===================================================================== */
+.cn-status{display:flex; align-items:center;}
+@media (min-width:768px){ .cn-status{min-height:calc(100svh - 120px);} }
+@media (max-width:767.98px){ .cn-hero-dark.cn-status{padding-top:calc(64px + 40px);} }
+.cn-status .cn-wrap{width:100%;}
+.cn-status-inner{max-width:640px;}
+.cn-status-icon{width:64px; height:64px; border-radius:20px; display:grid; place-items:center; background:rgba(218,255,0,.1); border:1px solid rgba(218,255,0,.35); color:var(--cn-accent); box-shadow:0 0 40px -6px rgba(218,255,0,.45); margin-bottom:28px;}
+.cn-status-icon svg{width:30px; height:30px;}
+.cn-status .cn-h1{font-size:clamp(30px,6vw,52px); max-width:18ch;}
+.cn-status .cn-h1 em{font-style:normal; color:var(--cn-accent); text-shadow:0 0 28px rgba(218,255,0,.35);}
+.cn-status-sub{margin-top:18px; font-size:clamp(18px,2.2vw,22px); line-height:1.7; color:rgba(251,251,250,.86); max-width:var(--cn-measure);}
+.cn-status-hint{margin-top:22px; display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); font-size:15px; color:rgba(251,251,250,.78);}
+.cn-status-hint svg{width:18px; height:18px; color:var(--cn-accent);}
+.cn-status .cn-btn{margin-top:clamp(30px,4.5vw,44px);}
+
+/* Fortschritt: 3 Schritte */
+.cn-stepper{display:flex; align-items:flex-start; gap:0; margin-bottom:clamp(28px,4vw,40px); max-width:460px;}
+.cn-stepper li{flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:10px; position:relative; text-align:center; font-size:14px; font-weight:600; color:rgba(251,251,250,.55);}
+.cn-stepper li + li::before{content:""; position:absolute; top:17px; inset-inline-end:calc(50% + 24px); width:calc(100% - 48px); height:2px; border-radius:2px; background:rgba(255,255,255,.14);}
+.cn-stepper li.done + li::before{background:var(--cn-accent);}
+.cn-step-dot{width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:700; border:1.5px solid rgba(255,255,255,.22); color:rgba(251,251,250,.6); background:var(--cn-ink); position:relative; z-index:1;}
+.cn-step-dot svg{width:18px; height:18px;}
+.cn-stepper .done{color:var(--cn-bg);}
+.cn-stepper .done .cn-step-dot{background:var(--cn-accent); border-color:var(--cn-accent); color:var(--cn-on-accent);}
+.cn-stepper .current{color:var(--cn-accent);}
+.cn-stepper .current .cn-step-dot{border-color:var(--cn-accent); color:var(--cn-accent); box-shadow:0 0 0 6px rgba(218,255,0,.12); animation:cn-step-pulse 2.4s ease-in-out infinite;}
+@keyframes cn-step-pulse{0%,100%{box-shadow:0 0 0 6px rgba(218,255,0,.12);} 50%{box-shadow:0 0 0 11px rgba(218,255,0,.03);}}
+@media (prefers-reduced-motion:reduce){ .cn-stepper .current .cn-step-dot{animation:none;} }
+
+
+/* "Wie wurde gerechnet?" unter dem Rechner: ausklappbar, Zahlen folgen dem Rechner */
+.cn-how{margin-top:16px; max-width:var(--cn-measure);}
+.cn-how summary{display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--cn-border); background:var(--cn-surface); font-weight:600; font-size:15px; cursor:pointer; list-style:none; transition:box-shadow var(--cn-fast) ease-out;}
+.cn-how summary::-webkit-details-marker{display:none;}
+.cn-how summary::after{content:""; width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform 200ms var(--cn-ease);}
+.cn-how[open] summary::after{transform:translateY(2px) rotate(-135deg);}
+.cn-how summary:hover{box-shadow:var(--cn-shadow-sm);}
+.cn-how-body{margin-top:12px; padding:16px 18px; border-radius:var(--cn-radius-md); background:var(--cn-surface); border:1px solid var(--cn-border); font-size:15.5px; line-height:1.85;}
+.cn-how-body p + p{margin-top:8px;}
+.cn-how-eq{font-weight:600;}

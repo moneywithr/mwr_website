@@ -176,21 +176,22 @@
     var io = new IntersectionObserver(function(entries){
       if(!entries[0].isIntersecting) return;
       io.disconnect();
-      // startet erst, wenn die Balken mitten im Bild sind; dann fällt der untere langsam
+      // startet, sobald die Balken gut sichtbar sind, und fällt sofort deutlich (ease-out),
+      // damit man es auch beim schnellen Scrollen mitbekommt
       setTimeout(function(){
         row.classList.remove('is-full');
-        var t0 = null, D = 4500;
+        var t0 = null, D = 2600;
         function step(t){
           if(t0 === null) t0 = t;
           var p = Math.min(1, (t - t0) / D);
-          var e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+          var e = 1 - Math.pow(1 - p, 3);
           set(100 - 55 * e);
           if(p < 1){ requestAnimationFrame(step); }
           else { val.innerHTML = '&lt;45%'; box.classList.remove('is-wait'); }
         }
         requestAnimationFrame(step);
-      }, 700);
-    }, { threshold: 1, rootMargin: '-25% 0px -30% 0px' });
+      }, 120);
+    }, { threshold: 0.6, rootMargin: '0px 0px -12% 0px' });
     io.observe(box.querySelector('.cn-bars'));
   })();
 
@@ -241,10 +242,22 @@
       })(performance.now());
     }
 
+    var how = { amt:document.getElementById('cn-how-amt'), now:document.getElementById('cn-how-now'), late:document.getElementById('cn-how-late'), diff:document.getElementById('cn-how-diff'), day:document.getElementById('cn-how-day') };
+    function k(x){ return Math.round(x / 1000) * 1000; }
+
     function render(){
-      var diff = fv(amount, YEARS) - fv(amount, YEARS - DELAY);
-      diffEl.textContent = fmt.format(Math.round(diff / 1000) * 1000) + ' €';
-      animateDay(Math.max(1, Math.round(diff / (DELAY * 365))));
+      var now = fv(amount, YEARS), late = fv(amount, YEARS - DELAY), diff = now - late;
+      // gerundete Werte so, dass "heute − später = Differenz" auch in der Erklärung aufgeht
+      var diffK = k(now) - k(late), day = Math.max(1, Math.round(diff / (DELAY * 365)));
+      diffEl.textContent = fmt.format(diffK) + ' €';
+      if(how.amt){
+        how.amt.textContent = fmt.format(amount);
+        how.now.textContent = fmt.format(k(now)) + ' €';
+        how.late.textContent = fmt.format(k(late)) + ' €';
+        how.diff.textContent = fmt.format(diffK) + ' €';
+        how.day.textContent = fmt.format(day) + ' €';
+      }
+      animateDay(day);
       amountBtns.forEach(function(b){ b.classList.toggle('is-on', +b.getAttribute('data-amount') === amount); });
       setRangeFill();
     }

@@ -81,7 +81,7 @@ async function verifyStripeSignature(rawBody, signatureHeader, secret) {
 function confirmationEmailHtml(env) {
   return `
     <div dir="rtl" style="font-family:sans-serif; font-size:15px; line-height:1.7; color:#222;">
-      <p>أهلاً 🌱</p>
+      <p>أهلًا 🌱</p>
       <p>تم تأكيد حجزك بنجاح بالكوتشينغ الجماعي! هيك منفاصل تفاصيل الجلسات:</p>
       <p>
         <strong>رابط الجلسات (Google Meet):</strong><br>
@@ -91,7 +91,7 @@ function confirmationEmailHtml(env) {
         <strong>المواعيد:</strong><br>
         الأحد ٦، ١٣ و٢٠ ديسمبر، الساعة ١١:٠٠ حتى ١٢:٣٠ (بتوقيت ألمانيا)
       </p>
-      <p>كل جلسة بتتسجل، فإذا ما قدرت تحضر مباشرة فيك تتفرج عليها لاحقاً.</p>
+      <p>كل جلسة بتتسجل، فإذا ما قدرت تحضر مباشرة فيك تتفرج عليها لاحقًا.</p>
       <p style="color:#666; font-size:13px;">المحتوى المقدم لا يشكل أي نصيحة مالية أو استثمارية أو قانونية. جميع المعلومات مخصصة للأغراض التعليمية والإيضاحية العامة فقط، وتعبر فقط عن رأيي الشخصي.</p>
       <p>بانتظارك 👋<br>Rami</p>
     </div>
