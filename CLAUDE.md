@@ -6,5 +6,6 @@
 
 # Arabische Schreibweise
 
-- Tanwin al-Fath (ً) immer auf das Alif setzen, nicht auf den Buchstaben davor: `رسمياً`, `شكراً`, `مجاناً`, `غالباً`, `قريباً` – NICHT `رسميًا`, `شكرًا`, `مجانًا`.
-- Gilt für alle Texte (HTML, `js/i18n.js`, sonstige JS-Dateien). Vor dem Commit prüfen: `git grep -I $'ًا'` darf nichts finden.
+- Tanwin al-Fath (ً) immer auf den letzten Buchstaben VOR dem Alif setzen (nahwi-korrekte Regel, wie im Mushaf und bei den Sprachakademien): `رسميًا`, `شكرًا`, `مجانًا`, `غالبًا`, `قريبًا` – NICHT `رسمياً`, `شكراً`, `مجاناً`.
+- Grund: das Tanwin ist die Endung des letzten Buchstabens; das Alif danach ist nur Schreib-/Pausenzeichen und trägt keinen Vokal.
+- Gilt für alle Texte (HTML, `js/i18n.js`, sonstige JS-Dateien). Vor dem Commit prüfen: `git grep -I $'\u0627\u064B'` darf nichts finden.
