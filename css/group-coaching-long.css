@@ -950,7 +950,7 @@ body.gcl-page main{background:var(--cn-bg);}
 
 /* "رفاهية؟"-Fazit: falsche Frage wird beim Lesen durchgestrichen, "ما" groß und unterstrichen */
 .cn-strike{text-decoration:none; background-image:linear-gradient(#FF6B5E,#FF6B5E); background-repeat:no-repeat; background-position:right 55%; background-size:100% 2.5px; -webkit-box-decoration-break:clone; box-decoration-break:clone; opacity:.6;}
-.js .cn-lux-end .cn-strike{background-size:0 2.5px; opacity:1; transition:background-size 900ms var(--cn-ease) 700ms, opacity 600ms ease 1300ms;}
+.js .cn-lux-end .cn-strike{background-size:0 2.5px; opacity:1; transition:background-size 900ms var(--cn-ease) 1000ms, opacity 600ms ease 1600ms;}
 .js .cn-lux-end.is-in .cn-strike{background-size:100% 2.5px; opacity:.6;}
 .cn-ma{font-size:1.45em; font-weight:800; color:var(--cn-accent); text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.32em; text-decoration-skip-ink:none; line-height:1;}
 @media (prefers-reduced-motion:reduce){ .js .cn-lux-end .cn-strike{transition:none; background-size:100% 2.5px; opacity:.6;} }
