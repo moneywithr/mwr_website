@@ -407,8 +407,9 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-hl{background:linear-gradient(transparent 60%, rgba(218,255,0,.75) 60%, rgba(218,255,0,.75) 92%, transparent 92%); box-decoration-break:clone; -webkit-box-decoration-break:clone;}
 .cn-section p b{font-weight:700;}
 /* Hinweis "kein zugelassener Finanzberater": eigene Farbe, damit er auffällt */
-.cn-notice{display:flex; gap:12px; align-items:flex-start; padding:16px 18px; border-radius:12px; background:#EEF1FC; border:1px solid #AEC0F2; color:var(--cn-text); font-size:15.5px; font-weight:500;}
-.cn-notice svg{color:#3D4FA8; margin-top:.25em;}
+/* Hinweis "keine Anlageberatung": ruhig, als Teil des Textes, mit Lime-Linie */
+.cn-notice{padding-inline-start:16px; border-inline-start:3px solid var(--cn-accent); color:var(--cn-text);}
+.cn-notice strong{display:block; font-weight:700;}
 
 /* Dunkler Abschnitt (System) */
 .cn-dark{background:var(--cn-text); color:var(--cn-bg);}
