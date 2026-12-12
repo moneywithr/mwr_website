@@ -537,8 +537,8 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-calc .cn-calc-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--cn-accent), 0 0 24px 6px rgba(218,255,0,.55);}
 .cn-calc .cn-calc-range::-moz-range-thumb{box-shadow:0 0 0 4px var(--cn-accent), 0 0 18px 4px rgba(218,255,0,.45);}
 .cn-calc-range:focus-visible{outline:2px solid var(--cn-accent); outline-offset:6px;}
-.cn-calc-presets{display:flex; flex-wrap:wrap; gap:8px;}
-.cn-calc-presets button{min-height:40px; padding:0 16px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:transparent; color:var(--cn-bg); font:inherit; font-size:14.5px; font-weight:600; cursor:pointer; transition:background-color var(--cn-fast), color var(--cn-fast), border-color var(--cn-fast), transform var(--cn-fast);}
+.cn-calc-presets{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
+.cn-calc-presets button{min-height:44px; padding:0 6px; white-space:nowrap; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:transparent; color:var(--cn-bg); font:inherit; font-size:14.5px; font-weight:600; cursor:pointer; transition:background-color var(--cn-fast), color var(--cn-fast), border-color var(--cn-fast), transform var(--cn-fast);}
 .cn-calc-presets button:hover{border-color:var(--cn-accent); transform:translateY(-1px);}
 .cn-calc-presets button.is-on{background:var(--cn-accent); color:var(--cn-on-accent); border-color:var(--cn-accent);}
 .cn-calc-presets button:focus-visible{outline:2px solid var(--cn-accent); outline-offset:2px;}
@@ -955,3 +955,21 @@ body.gcl-page main{background:var(--cn-bg);}
 .js .cn-lux-end.is-in .cn-strike{background-size:100% 2.5px; opacity:.6;}
 .cn-ma{font-size:1.45em; font-weight:800; color:var(--cn-accent); text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:.32em; text-decoration-skip-ink:none; line-height:1;}
 @media (prefers-reduced-motion:reduce){ .js .cn-lux-end .cn-strike{transition:none; background-size:100% 2.5px; opacity:.6;} }
+
+/* ---------- Mobil-Feinschliff (Tippflächen, volle Breite) ---------- */
+/* Regler: 32 px hohe Tippfläche, die sichtbare Spur bleibt 8 px (Spur über ::-webkit-slider-runnable-track) */
+.cn-calc-range{height:32px; margin:2px 0; background:transparent; box-shadow:none;}
+.cn-calc-range::-webkit-slider-runnable-track{height:8px; border-radius:8px; background:linear-gradient(to left, var(--cn-accent) var(--p,9%), rgba(255,255,255,.15) var(--p,9%));}
+.cn-calc-range::-webkit-slider-thumb{margin-top:-9px;}
+.cn-calc-range::-moz-range-track{height:8px; border-radius:8px; background:linear-gradient(to left, var(--cn-accent) var(--p,9%), rgba(255,255,255,.15) var(--p,9%));}
+.cn-infl-range{height:32px; margin-top:8px; background:transparent; box-shadow:none;}
+.cn-infl-range::-webkit-slider-runnable-track{background:linear-gradient(to left, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%)); box-shadow:inset 0 0 0 1px rgba(14,21,20,.08);}
+.cn-infl-range::-moz-range-track{background:linear-gradient(to left, var(--cn-accent) var(--p,31%), var(--cn-subtle) var(--p,31%)); box-shadow:inset 0 0 0 1px rgba(14,21,20,.08);}
+/* Logo im Banner: größere Tippfläche, ohne das Layout zu ändern */
+.top-banner .brand-name{padding-block:13px; margin-block:-13px;}
+/* Einwilligungs-Checkbox etwas größer */
+.cn-consent input{width:22px; height:22px; margin-top:1px;}
+@media (max-width:767.98px){
+  .cn-final .cn-btn{width:100%; padding-inline:16px;}
+  .cn-email-row .cn-btn-quiet{flex:1 1 100%;}
+}
