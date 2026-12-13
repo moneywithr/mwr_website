@@ -73,8 +73,11 @@
     var dialog = document.getElementById('cn-dialog');
     if(!row || !track || !reviews.length) return;
     var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
+    // feste Reihenfolge (stärkste zuerst); Namen, die hier fehlen, kommen ans Ende
+    var ORDER = ['Hiba','Inas','Fulla','Dr. Ahmad','Mari','Reham','Murad','Tala','Wafaa','Laila','Maysa','Haidar','Mustafa','Mahmud'];
+    function rank(r){ var i = ORDER.indexOf(r.name); return i < 0 ? ORDER.length : i; }
+    reviews.sort(function(a, b){ return rank(a) - rank(b); });
     var N = reviews.length;
-    for(var i = N - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)); var t = reviews[i]; reviews[i] = reviews[k]; reviews[k] = t; }
 
     function fmtDate(iso){ var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
 
