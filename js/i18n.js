@@ -830,7 +830,7 @@ window.I18N = {
     groupCoachingDiscTitle: "Important to know",
     groupCoachingDiscText: "The content provided does not constitute financial, investment, or legal advice. All information is for general educational purposes only and reflects solely my personal opinion.",
     groupCoachingFinalTitle: "The best time was yesterday, the second best is now",
-    groupCoachingFinalSub: "Only 5 seats available — I'm looking forward to having you",
+    groupCoachingFinalSub: "Only 5 seats available. I'm looking forward to having you",
     eyebrow: 'Cost calculator',
     title: 'ETF vs. fund: what the costs really mean?',
     intro: 'With actively managed funds instead of just investing in an ETF yourself, you lose money without noticing. Same investment amount, same time horizon, same expected return: the only difference is the cost structure. ETFs typically charge order fees and a low ongoing management fee, while actively managed funds usually charge a front-load fee and higher management fees.',
