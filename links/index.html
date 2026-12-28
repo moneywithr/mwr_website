@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="بعلّمك تنظّم مصاريك وتستثمر، خطوة بخطوة: قالب الميزانية، أدوات ببلاش، أدلة مجانية ومنصات بستخدمها.">
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/links.css?v=7f5650c7">
+<link rel="stylesheet" href="/css/links.css?v=e316c872">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -52,6 +52,11 @@
   <section aria-labelledby="t-start">
     <h2 id="t-start" class="vh">ابدأ من هون</h2>
     <article class="card feature" data-in>
+      <!-- Karte sieht aus wie eine Tabelle: Formelzeile, Spalten, Zeilennummern, Blattregister -->
+      <div class="fx" aria-hidden="true"><i>fx</i><span>=المدخول-المصروف</span></div>
+      <div class="cols" aria-hidden="true"><i></i><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i></div>
+      <div class="cells">
+      <div class="rows" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i></div>
       <div class="sheets" aria-hidden="true">
         <img class="sheet back" src="/img/links/budget-year.webp" alt="" width="720" height="416">
         <!-- Nachbau des echten Monatsblatts mit den Beispielzahlen aus der Vorlage -->
@@ -65,10 +70,16 @@
       <p>اعرف <mark>وين عم يروح راتبك</mark> كل شهر. نفس القالب الي بستخدمه بفيديوهاتي.</p>
       <a class="btn" href="https://store.moneywithrami.com/p/qalebmizanye" target="_blank" rel="noopener"><span>خود القالب</span><span class="amt">8 €</span></a>
       <ul class="facts"><li>على Google Sheets</li><li>معه فيديو شرح</li><li>عربي، إنكليزي، ألماني</li></ul>
+      </div>
+      <div class="tabs" aria-hidden="true"><i>الإعدادات</i><i>السنة</i><i class="on">شهر 4</i><i>شهر 5</i></div>
     </article>
 
     <a class="card second" href="https://store.moneywithrami.com/p/sch-tracker" target="_blank" rel="noopener" data-in>
-      <span class="debt" aria-hidden="true"><i style="--h:100%"></i><i style="--h:74%"></i><i style="--h:50%"></i><i style="--h:27%"></i><i class="zero"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></span>
+      <svg class="chain" viewBox="0 0 80 60" aria-hidden="true">
+        <path class="burst" d="m40 7 4.5 11 10-6.5-3 11.5 12 1-10 7 8 9-12-2-1.5 12-8-9-8 9-1.5-12-12 2 8-9-10-7 12-1-3-11.5 10 6.5Z"/>
+        <g class="cl"><circle cx="14" cy="32" r="10.5"/><path d="M36 25h-8a7 7 0 0 0 0 14h5"/></g>
+        <g class="cr"><circle cx="66" cy="32" r="10.5"/><path d="M47 25h5a7 7 0 0 1 0 14h-8"/></g>
+      </svg>
       <span class="txt"><b>سدّ ديونك بخطة واضحة</b><small>الأداة بتقلّك بأي تاريخ بتخلص منهم</small></span>
       <span class="amt">8 €</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </a>
@@ -98,11 +109,7 @@
       </a></li>
       <li><a class="card tool" href="/links/fund_etf_fees/">
         <svg class="art" viewBox="0 0 96 64" aria-hidden="true"><path d="M6 58C40 54 66 36 88 8L88 30C64 46 36 56 6 58Z" fill="#DAFF00"/><path d="M6 58C40 54 66 36 88 8" fill="none" stroke="#0E1514" stroke-width="3.5" stroke-linecap="round"/><path d="M6 58c32-2 58-12 82-28" fill="none" stroke="#8A9793" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
-        <b>ETF أو صندوق البنك؟</b><small>شوف مين أوفر وقديش بتخسر رسوم</small>
-      </a></li>
-      <li><a class="card tool" href="/links/etf_overlap/">
-        <svg class="art" viewBox="0 0 96 64" aria-hidden="true"><circle cx="36" cy="32" r="25" fill="#0E1514"/><circle cx="60" cy="32" r="25" fill="#D5DAD6"/><path d="M48 10a25 25 0 0 1 0 44 25 25 0 0 1 0-44Z" fill="#DAFF00"/></svg>
-        <b>صناديقك بتشبه بعض؟</b><small>قارن اتنين ETF وشوف التداخل</small>
+        <b>تستثمر لحالك ولا عن طريق البنك؟</b><small>شوف قديش الفرق بالرسوم بعد سنين</small>
       </a></li>
     </ul>
   </section>
@@ -122,16 +129,18 @@
     </ul>
   </section>
 
-  <!-- 4. Empfehlungen: je Thema eine eigene Karte -->
+  <!-- 4. Empfehlungen: je Thema eine eigene Karte zum Aufklappen -->
   <section aria-labelledby="t-use">
     <h2 id="t-use">شو بستخدم أنا</h2>
     <p class="note"><b>إعلان</b> <span lang="de" dir="ltr">(Werbung)</span>: ممكن آخد عمولة إذا سجّلت من هالروابط، بس <mark>إنت ما رح يتغير بالنسبة إلك أي شي على الإطلاق.</mark></p>
-    <article class="card use">
-      <header><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 52h56" stroke="#0E1514" stroke-width="3" stroke-linecap="round"/><g stroke="#0E1514" stroke-width="2.5" stroke-linecap="round"><path d="M13 22v26M32 12v28M51 2v28"/></g><rect x="7" y="28" width="12" height="15" rx="2.5" fill="#0E1514"/><rect x="26" y="18" width="12" height="16" rx="2.5" fill="#DAFF00" stroke="#0E1514" stroke-width="2.5"/><rect x="45" y="8" width="12" height="16" rx="2.5" fill="#DAFF00" stroke="#0E1514" stroke-width="2.5"/></svg><div><h3>منصات أنا بستخدمها</h3><p>لتشتري أسهم وصناديق ETF</p></div></header>
-      <a class="brand black" href="https://t.adcell.com/p/click?promoId=371155&amp;slotId=148744" target="_blank" rel="sponsored noopener">
-        <span class="logo"><img src="/img/broker-logos/smartbroker-plus-v2.png" alt="Smartbroker+" width="125" height="60" loading="lazy"></span>
-        <span class="say"><b class="fav">المفضل عندي</b><b class="gratis">مجاني</b></span><em>إعلان</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-      </a>
+    <details class="card use">
+      <summary><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 52h56" stroke="#0E1514" stroke-width="3" stroke-linecap="round"/><g stroke="#0E1514" stroke-width="2.5" stroke-linecap="round"><path d="M13 22v26M32 12v28M51 2v28"/></g><rect x="7" y="28" width="12" height="15" rx="2.5" fill="#0E1514"/><rect x="26" y="18" width="12" height="16" rx="2.5" fill="#DAFF00" stroke="#0E1514" stroke-width="2.5"/><rect x="45" y="8" width="12" height="16" rx="2.5" fill="#DAFF00" stroke="#0E1514" stroke-width="2.5"/></svg><span class="txt"><b>منصات أنا بستخدمها</b><small>لتشتري أسهم وصناديق ETF</small></span><i class="chev" aria-hidden="true"></i></summary>
+      <div class="use-in">
+      <div class="smart">
+        <div class="smart-top"><img src="/img/broker-logos/smartbroker-plus-v2.png" alt="Smartbroker+" width="150" height="72" loading="lazy"><em>إعلان</em></div>
+        <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.800 3.1 1.1-6.5L2.6 9.5l6.5-.9Z"/></svg>المفضل عندي، ومجاني</p>
+        <a class="btn" href="https://t.adcell.com/p/click?promoId=371155&amp;slotId=148744" target="_blank" rel="sponsored noopener"><span>روح على <bdi lang="de">Smartbroker+</bdi></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      </div>
       <a class="brand" href="https://link-pso.xtb.com/pso/qw27V" target="_blank" rel="sponsored noopener">
         <span class="logo"><img src="/img/broker-logos/xtb-v2.png" alt="XTB" width="105" height="40" loading="lazy"></span>
         <span class="say">إذا كنت بـ<b>الإمارات</b></span><em>إعلان</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -139,26 +148,37 @@
       <ul class="lines">
         <li><a class="line" href="/stuff_i_use/brokerage_finder/"><span class="txt"><b>لاقي منصة حسب بلدك</b></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></li>
       </ul>
-    </article>
-    <article class="card use">
-      <header><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 3 5 18v5h54v-5Z" fill="#0E1514"/><circle cx="32" cy="14.5" r="3.6" fill="#DAFF00"/><g fill="#DAFF00" stroke="#0E1514" stroke-width="2.5"><path d="M11 26h8v17h-8zM28 26h8v17h-8zM45 26h8v17h-8z"/></g><path d="M5 46h54v7H5z" fill="#0E1514"/></svg><div><h3>حسابات بنكية أنا بستخدمها</h3><p>لراتبك ومصاريفك اليومية</p></div></header>
+      </div>
+    </details>
+    <details class="card use">
+      <summary><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 3 5 18v5h54v-5Z" fill="#0E1514"/><circle cx="32" cy="14.5" r="3.6" fill="#DAFF00"/><g fill="#DAFF00" stroke="#0E1514" stroke-width="2.5"><path d="M11 26h8v17h-8zM28 26h8v17h-8zM45 26h8v17h-8z"/></g><path d="M5 46h54v7H5z" fill="#0E1514"/></svg><span class="txt"><b>حسابات بنكية أنا بستخدمها</b><small>لراتبك ومصاريفك اليومية</small></span><i class="chev" aria-hidden="true"></i></summary>
+      <div class="use-in">
       <a class="brand" href="https://a.check24.net/misc/click.php?pid=614668&amp;aid=18&amp;deep=c24bank&amp;cat=14&amp;cs_code=C24TARIF75" target="_blank" rel="sponsored noopener">
         <span class="logo"><img src="/img/broker-logos/c24-bank.svg" alt="C24 Bank" width="69" height="50" loading="lazy"></span>
         <span class="say">حساب بنكي</span><em>إعلان</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </a>
       <a class="btn dark" href="https://www.tarifcheck.com/DL8TsOk" target="_blank" rel="sponsored noopener"><span>قارن الحسابات البنكية</span><em>إعلان</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    </article>
-    <article class="card use">
-      <header><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><rect x="12" y="4" width="48" height="32" rx="6" fill="#DAFF00" stroke="#0E1514" stroke-width="2.5" transform="rotate(8 36 20)"/><rect x="4" y="16" width="50" height="34" rx="6" fill="#0E1514"/><rect x="4" y="23" width="50" height="6" fill="#8A9793"/><rect x="10" y="37" width="10" height="7" rx="2" fill="#DAFF00"/><path d="M36 41h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><div><h3>بطاقات أنا بستخدمها</h3><p>بطاقات ائتمان</p></div></header>
-      <a class="btn dark" href="https://www.tarifcheck.com/luCwZjZ" target="_blank" rel="sponsored noopener"><span>قارن بطاقات الائتمان</span><em>إعلان</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    </article>
-    <article class="card use">
-      <header><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4C16 4 5 15 4 30h56C59 15 48 4 32 4Z" fill="#0E1514"/><path d="M32 4c-8 5-11 14-11 26h22C43 18 40 9 32 4Z" fill="#DAFF00"/><path d="M32 30v16a5.5 5.5 0 0 0 11 0" fill="none" stroke="#0E1514" stroke-width="3.5" stroke-linecap="round"/></svg><div><h3>وفّر على فواتيرك</h3><p>الكهربا والغاز والتأمينات</p></div></header>
+      </div>
+    </details>
+    <details class="card use">
+      <summary><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><rect x="12" y="4" width="48" height="32" rx="6" fill="#DAFF00" stroke="#0E1514" stroke-width="2.5" transform="rotate(8 36 20)"/><rect x="4" y="16" width="50" height="34" rx="6" fill="#0E1514"/><rect x="4" y="23" width="50" height="6" fill="#8A9793"/><rect x="10" y="37" width="10" height="7" rx="2" fill="#DAFF00"/><path d="M36 41h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="txt"><b>بطاقات أنا بستخدمها</b><small>بطاقات ائتمان</small></span><i class="chev" aria-hidden="true"></i></summary>
+      <div class="use-in">
+      <a class="btn dark" href="/stuff_i_use/credit_cards/"><span>شوف بطاقات الائتمان</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      </div>
+    </details>
+    <details class="card use">
+      <summary><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4C16 4 5 15 4 30h56C59 15 48 4 32 4Z" fill="#0E1514"/><path d="M32 4c-8 5-11 14-11 26h22C43 18 40 9 32 4Z" fill="#DAFF00"/><path d="M32 30v16a5.5 5.5 0 0 0 11 0" fill="none" stroke="#0E1514" stroke-width="3.5" stroke-linecap="round"/></svg><span class="txt"><b>تأمينات</b><small>أي تأمين بيلزمك فعلًا؟</small></span><i class="chev" aria-hidden="true"></i></summary>
+      <div class="use-in">
+      <p class="care"><b>تأكد أول إذا بيلزمك.</b> مو كل تأمين ضروري لكل شخص. هدفي أساعدك، مو أبيعك شي.</p>
       <ul class="lines">
-        <li><a class="line" href="/stuff_i_use/energy/"><span class="txt"><b>وفّر على الكهربا والغاز</b><small>افحص عقدك وغيّره بكم دقيقة</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></li>
-        <li><a class="line" href="/stuff_i_use/insurance/"><span class="txt"><b>قارن التأمينات</b><small>ولاقي العرض المناسب إلك</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></li>
+        <li><a class="line" href="https://www.tarifcheck.com/e6ySJuf" target="_blank" rel="sponsored noopener"><span class="txt"><b>تأمين ضد الغير</b><small lang="de" dir="ltr">Privathaftpflicht</small><small>بيحميك إذا بغلط سببت ضرر لشخص تاني</small></span><em>إعلان</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></li>
+        <li><a class="line" href="https://www.tarifcheck.com/PDkR35H" target="_blank" rel="sponsored noopener"><span class="txt"><b>تأمين السيارة</b><small lang="de" dir="ltr">Kfz-Versicherung</small><small>إذا عندك سيارة، قارن الأسعار والتغطية</small></span><em>إعلان</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></li>
+        <li><a class="line" href="https://www.tarifcheck.com/mSYWUaS" target="_blank" rel="sponsored noopener"><span class="txt"><b>تأمين المحامي</b><small lang="de" dir="ltr">Rechtsschutz</small><small>بيغطي مصاري المحامي والمحكمة</small></span><em>إعلان</em><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a></li>
       </ul>
-    </article>
+      <p class="fine">اقرأ شروط العقد والتغطية منيح قبل ما توقّع.</p>
+      </div>
+    </details>
+    <a class="card use flat" href="/stuff_i_use/energy/"><svg class="art2" viewBox="0 0 64 56" aria-hidden="true"><path d="M37 3 13 32h15l-5 21 28-32H35Z" fill="#DAFF00" stroke="#0E1514" stroke-width="3" stroke-linejoin="round"/></svg><span class="txt"><b>وفّر على الكهربا والغاز</b><small>افحص عقدك وغيّره بكم دقيقة</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
   </section>
 
   <!-- 5. Daruma: ein Auge malen, wenn man sich ein Ziel setzt. Führt zum Freiheits-Rechner. -->

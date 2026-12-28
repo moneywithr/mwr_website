@@ -59,6 +59,7 @@ Darunter liegen die fünf Rechner in neuer Optik (`/links/investment/` usw.). Si
 dieselbe Rechenlogik wie `/calculator/…`; nur Aussehen und Bedienung kommen aus
 `css/links-tools.css` und `js/links-tools.js`. Ändert sich ein Eingabefeld in
 `/calculator/…`, muss es hier von Hand nachgezogen werden.
+`/links/etf_overlap/` ist fertig, aber vorerst nirgends verlinkt.
 
 ## Coaching-Seiten und Warteliste
 

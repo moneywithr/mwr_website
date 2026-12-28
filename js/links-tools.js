@@ -3,9 +3,9 @@
 // Muss NACH common.js und VOR dem jeweiligen *-calculator.js laden.
 (function(){
   const TXT = {
-    ar: { back:'كل الأدوات', about:'كيف بتشتغل؟', others:'أدوات تانية', costs:'غيّر الرسوم', overlap:'نسبة التداخل', years:'لحتى توصل للحرية المالية', go:'شوف التفاصيل', plus:'زيد', minus:'نقّص', hint:'شرح' },
-    de: { back:'Alle Tools', about:'So funktioniert es', others:'Weitere Tools', costs:'Gebühren anpassen', overlap:'Überschneidung', years:'Bis zur finanziellen Freiheit', go:'Details ansehen', plus:'Erhöhen', minus:'Verringern', hint:'Erklärung' },
-    en: { back:'All tools', about:'How it works', others:'More tools', costs:'Adjust fees', overlap:'Overlap', years:'Until financial freedom', go:'See details', plus:'Increase', minus:'Decrease', hint:'Explanation' }
+    ar: { back:'كل الأدوات', about:'كيف بتشتغل؟', others:'أدوات تانية', bank:'تستثمر لحالك ولا عن طريق البنك؟', costs:'غيّر الرسوم', overlap:'نسبة التداخل', years:'لحتى توصل للحرية المالية', go:'شوف التفاصيل', plus:'زيد', minus:'نقّص', hint:'شرح' },
+    de: { back:'Alle Tools', about:'So funktioniert es', others:'Weitere Tools', bank:'Selbst investieren oder über die Bank?', costs:'Gebühren anpassen', overlap:'Überschneidung', years:'Bis zur finanziellen Freiheit', go:'Details ansehen', plus:'Erhöhen', minus:'Verringern', hint:'Erklärung' },
+    en: { back:'All tools', about:'How it works', others:'More tools', bank:'Invest yourself or through your bank?', costs:'Adjust fees', overlap:'Overlap', years:'Until financial freedom', go:'See details', plus:'Increase', minus:'Decrease', hint:'Explanation' }
   };
   const $ = id => document.getElementById(id);
   const tx = k => (TXT[window.Site.state.lang] || TXT.ar)[k];
