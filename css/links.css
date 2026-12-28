@@ -100,8 +100,8 @@ a.card:active,.btn:active,.brand:active{transform:scale(.975); transition-durati
 .sheet.back{top:4px;}
 .sheet.front{inset:auto 0 6px 4px; height:66px; padding:7px 8px; grid-template-columns:1fr 46px; gap:7px;}
 .sheet .nums{display:none;} .bars{height:48px; gap:1px;} .bars .b{margin-inline-end:2px;} .donut{width:46px; height:46px;}
-.cells .btn{grid-column:1/-1; min-height:44px; padding-block:4px; font-size:17px;}
-.cells .facts{grid-column:1/-1; margin:0; gap:0 12px; font-size:13px; line-height:1.5; justify-content:space-between;}
+.cells .btn{grid-column:1/-1; justify-self:start; min-height:44px; padding:4px 20px; font-size:16px;}
+.cells .facts{grid-column:1/-1; margin:0; gap:0 16px; font-size:14px; line-height:1.5;}
 .cells .facts li::before{width:6px; height:6px; margin-inline-end:5px;}
 
 /* Zweites Produkt */
@@ -149,7 +149,7 @@ li:nth-child(2) > .row .cover{transform:rotate(4deg);}
 
 /* Empfehlungen */
 mark{color:inherit; font-weight:700; background:linear-gradient(to top,transparent .1em,var(--lime) .1em,var(--lime) .52em,transparent .52em); -webkit-box-decoration-break:clone; box-decoration-break:clone;}
-.note{margin:-4px 0 16px; font-size:15px; line-height:1.75; color:#3C4644;}
+.note{margin:16px 4px 0; font-size:15px; line-height:1.75; color:#3C4644;}
 .note mark{color:var(--ink);}
 .use + .use{margin-top:12px;}
 .use summary,.flat{display:flex; align-items:center; gap:14px; min-height:88px; padding:14px 16px; cursor:pointer; list-style:none; border-radius:var(--r);}
