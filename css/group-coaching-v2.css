@@ -206,12 +206,12 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 
 /* ---------- 6. Sessions ---------- */
 .cn-sessions{display:grid; gap:14px;}
-.cn-sessions li{position:relative; padding:26px 24px 26px;}
+.cn-sessions > li{position:relative; padding:26px 24px 26px;}
 .cn-session-n{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:12px; background:var(--cn-accent); color:var(--cn-on-accent); font-weight:700; font-size:var(--cn-fs-lg); margin-bottom:16px; box-shadow:0 0 0 1px rgba(14,21,20,.1) inset;}
 .cn-sessions h3{font-size:var(--cn-fs-lg); line-height:1.5; margin-bottom:10px;}
 .cn-meta{font-weight:400; font-size:var(--cn-fs-sm); color:var(--cn-muted);}
 .cn-sessions p{color:var(--cn-text); line-height:1.8;}
-@media (min-width:860px){ .cn-sessions{grid-template-columns:repeat(3,1fr); gap:18px;} .cn-sessions li{padding:30px 28px;} .cn-meta{display:block;} }
+@media (min-width:860px){ .cn-sessions{grid-template-columns:repeat(3,1fr); gap:18px;} .cn-sessions > li{padding:30px 28px;} .cn-meta{display:block;} }
 
 /* ---------- 7. Bewertungen: Reihe zum Wischen (bewegt sich nicht von selbst) ----------
    Karten in einer Reihe, per Finger/Trackpad oder Pfeil-Buttons; die nächste
@@ -495,7 +495,7 @@ body.gcl-page main{background:var(--cn-bg);}
 
 /* Sitzungen: Nummer dreht leicht beim Hover */
 .cn-session-n{transition:transform 300ms cubic-bezier(.34,1.56,.64,1);}
-@media (hover:hover){ .cn-sessions li:hover .cn-session-n{transform:rotate(-8deg) scale(1.08);} }
+@media (hover:hover){ .cn-sessions > li:hover .cn-session-n{transform:rotate(-8deg) scale(1.08);} }
 
 /* Preis-Karte: Lime-Rahmen */
 .cn-price-card{border:2px solid var(--cn-accent); box-shadow:0 0 0 6px rgba(218,255,0,.18), var(--cn-shadow-md);}
@@ -652,17 +652,6 @@ body.gcl-page main{background:var(--cn-bg);}
 
 
 /* Vergleich: جربت / هون */
-.cn-vs{display:grid; gap:14px; margin-top:8px;}
-.cn-vs-row{display:grid; grid-template-columns:minmax(0,1fr); border-radius:var(--cn-radius-md); overflow:hidden; border:1px solid var(--cn-border); background:var(--cn-bg);}
-.cn-vs-before, .cn-vs-after{padding:16px 18px; line-height:1.7;}
-.cn-vs-before b{display:block; font-size:var(--cn-fs); margin-bottom:2px;}
-.cn-vs-before p{color:var(--cn-muted); font-size:var(--cn-fs);}
-.cn-vs-after{background:var(--cn-ink); color:var(--cn-bg); font-weight:600;}
-.cn-vs-tag{display:inline-flex; align-items:center; gap:6px; font-size:var(--cn-fs-sm); font-weight:700; margin-bottom:6px;}
-.cn-vs-tag svg{width:16px; height:16px; padding:2px; border-radius:5px;}
-.cn-vs-before .cn-vs-tag{color:#B3261E;} .cn-vs-before .cn-vs-tag svg{background:#FBE9E7;}
-.cn-vs-after .cn-vs-tag{color:var(--cn-accent);} .cn-vs-after .cn-vs-tag svg{background:rgba(218,255,0,.16);}
-@media (min-width:760px){ .cn-vs-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .cn-vs-before,.cn-vs-after{padding:22px 24px;} }
 .cn-vs-foot{margin-top:clamp(32px,4.5vw,48px);}
 .cn-how-title{margin:0 0 14px; font-size:var(--cn-fs-lg); font-weight:700; line-height:1.4;}
 .cn-how{list-style:none; margin:0; padding:0; display:grid; gap:10px;}
@@ -671,7 +660,6 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-section .cn-how p{margin:0; line-height:1.75;}
 .cn-section .cn-how-end{margin-top:22px; font-size:var(--cn-fs); line-height:1.8;}
 .cn-how-end b{display:block;}
-.cn-section .cn-vs p + p{margin-top:0;}
 
 /* Passt / passt nicht: gleiche neutrale Box, nur Icons grün/rot */
 .cn-fit-yes, .cn-fit-no{background:var(--cn-bg); border-color:var(--cn-border);}
@@ -739,7 +727,7 @@ body.gcl-page main{background:var(--cn-bg);}
 
 /* v16: feine Schatten hinter Boxen, wirkt hochwertiger */
 :root{--cn-shadow-soft:0 1px 2px rgba(14,21,20,.04),0 10px 28px -16px rgba(14,21,20,.18);}
-.cn-pains, .cn-infl, .cn-pension, .cn-vs-row, .cn-fit-col, .cn-faq details, .cn-email, .cn-details{box-shadow:var(--cn-shadow-soft);}
+.cn-pains, .cn-infl, .cn-pension, .cn-fit-col, .cn-faq details, .cn-email, .cn-details{box-shadow:var(--cn-shadow-soft);}
 .cn-pension-note b{color:var(--cn-text); font-weight:800;}
 .cn-pension-note b.cn-warn{color:#B3261E;}
 /* v17: Feuer realistischer: verkohlte Kante, Funken, Ascheflocken, Aschehaufen */
@@ -885,7 +873,6 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
 }
 
 /* Vergleich: Überschrift auch in der "هون"-Hälfte */
-.cn-vs-after b{display:block; font-size:var(--cn-fs); margin-bottom:2px; color:var(--cn-accent);}
 
 /* Bewertungen: ein hervorgehobener Satz über dem gekürzten Text */
 .cn-review{height:auto; min-height:300px; justify-content:flex-start; gap:12px;}
@@ -938,7 +925,7 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
   :root{--cn-section-y:44px;}
   .cn-review{min-height:0;}
   .cn-section .cn-price-sub{margin-top:0;}
-  .cn-sessions li{padding:20px;}
+  .cn-sessions > li{padding:20px;}
   .cn-session-n{margin-bottom:10px;}
   .cn-about-visual{margin-bottom:28px;}
   .cn-about{gap:28px;}
@@ -961,7 +948,7 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
 /* Alle hellen Abschnitte gleich grau, damit weiße Karten sich ohne Rahmen abheben */
 .cn-section.cn-tinted{background:var(--cn-bg);}
 .cn-section:not(.cn-dark){border-color:transparent;}
-.cn-pains, .cn-fit-col, .cn-infl, .cn-pension, .cn-vs-row, ul.cn-how li, .cn-how-body,
+.cn-pains, .cn-fit-col, .cn-infl, .cn-pension, ul.cn-how li, .cn-how-body,
 .cn-card, .cn-tinted .cn-card, .cn-price-card, .cn-details, .cn-email, .cn-about-stats,
 .cn-faq details, .cn-tinted .cn-faq details, .cn-faq details[open]{
   background:var(--cn-surface); border:0; border-radius:var(--cn-radius-md); box-shadow:var(--cn-card-shadow);
@@ -975,12 +962,11 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
 .cn-input{border-radius:14px;}
 .cn-disclaimer{border:0; background:none; padding-block:0;}
 details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
-.cn-row-nav .cn-dialog-btn{border:0; background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
 /* Keine Box in der Box: der graue Behälter fällt weg, die Karten bekommen die volle Breite */
 .cn-lux{padding:0; border:0; background:none; border-radius:0;}
 @media (hover:hover) and (pointer:fine){
-  .cn-card, .cn-faq details, .cn-fit-col, .cn-vs-row, details.cn-how summary, .cn-row-nav .cn-dialog-btn{transition:box-shadow 300ms ease-out, transform 300ms ease-out;}
-  .cn-card:hover, .cn-tinted .cn-card:hover, .cn-faq details:hover, .cn-fit-col:hover, .cn-vs-row:hover, details.cn-how summary:hover, .cn-row-nav .cn-dialog-btn:hover{box-shadow:var(--cn-card-shadow-hover);}
+  .cn-card, .cn-faq details, .cn-fit-col, details.cn-how summary{transition:box-shadow 300ms ease-out, transform 300ms ease-out;}
+  .cn-card:hover, .cn-tinted .cn-card:hover, .cn-faq details:hover, .cn-fit-col:hover, details.cn-how summary:hover{box-shadow:var(--cn-card-shadow-hover);}
   .cn-card:hover{transform:none;}
 }
 
@@ -988,3 +974,107 @@ details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
 .cn-infl-stage{isolation:isolate; padding:26px 0 14px;}
 .cn-bn-canvas{position:absolute; top:0; left:-20px; width:calc(100% + 40px); height:100%; pointer-events:none;}
 .cn-bn-t{font-family:'IBM Plex Sans',system-ui,sans-serif; font-weight:700;}
+
+/* =====================================================================
+   Schlüsselsätze: groß, kurz, mit Marker, der beim Lesen aufleuchtet
+   ===================================================================== */
+.cn-section .cn-big{display:block; font-size:clamp(25px,6.6vw,34px); line-height:1.45; font-weight:700;}
+.cn-mark{font-weight:700; background:linear-gradient(rgba(218,255,0,.85),rgba(218,255,0,.85)) no-repeat right 88%/100% .42em; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+.js .rv .cn-mark{background-size:0 .42em; transition:background-size 800ms var(--cn-ease) 450ms;}
+.js .rv.is-in .cn-mark{background-size:100% .42em;}
+.cn-notice strong{font-size:var(--cn-fs-lg); line-height:1.6; margin-bottom:4px;}
+
+/* Rente: zwei Zahlen nebeneinander, Warnung, dann die Frage */
+.cn-pen-pair{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px;}
+.cn-section .cn-pen-pair p{margin:0; padding:14px; border-radius:14px; background:var(--cn-bg); font-size:var(--cn-fs-sm); line-height:1.55; display:flex; flex-direction:column; justify-content:space-between; gap:6px;}
+.cn-pen-pair b{font-size:clamp(23px,6.4vw,30px); line-height:1.2; white-space:nowrap; font-variant-numeric:tabular-nums;}
+.cn-section .cn-pen-pair .is-low{background:#FDECEA;}
+.cn-alert{margin-top:12px; padding:16px; border-radius:14px; background:#FDECEA;}
+.cn-section .cn-alert p{margin:0; line-height:1.75;}
+.cn-section .cn-alert .cn-alert-t{display:flex; align-items:center; gap:8px; font-size:var(--cn-fs-lg); font-weight:700; color:#B3261E; margin-bottom:4px;}
+.cn-section .cn-alert .cn-alert-key{margin-top:8px; font-weight:700;}
+.cn-alert .cn-mark{background-image:linear-gradient(rgba(217,83,74,.32),rgba(217,83,74,.32));}
+.cn-section .cn-pension .cn-pension-ask{margin:22px 0 4px; font-size:clamp(27px,7.4vw,36px); line-height:1.35; font-weight:700; text-align:center; color:#B3261E;}
+
+/* Umgedrehte Frage */
+.cn-section .cn-lux-end p{margin:0;}
+.cn-section .cn-lux-end .cn-big{margin-block:10px 14px;}
+.cn-lux-end .cn-ma{font-size:1.2em;}
+.js .cn-lux-end .cn-strike{transition:background-size 700ms var(--cn-ease) 600ms, opacity 500ms ease 1100ms;}
+
+/* Brücke zum nächsten Abschnitt */
+.cn-next{display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:56px; margin-top:28px; padding:12px 20px; border-radius:var(--cn-radius-md); background:var(--cn-surface); box-shadow:var(--cn-card-shadow); font-weight:700; line-height:1.5; text-decoration:none;}
+.cn-next svg{flex:0 0 auto; width:32px; height:32px; padding:6px; border-radius:50%; background:var(--cn-accent); color:var(--cn-on-accent); animation:cn-nudge 1.8s ease-in-out infinite;}
+.cn-cost .cn-next{max-width:var(--cn-measure);}
+@keyframes cn-nudge{0%,100%{transform:none;} 50%{transform:translateY(4px);}}
+#luxury, #cost, #system, #sessions{scroll-margin-top:0;}
+
+/* Schmerzpunkte antippen */
+.cn-section .cn-pains-hint{margin-top:4px; font-size:var(--cn-fs-sm); color:var(--cn-muted);}
+.cn-pains li:has(.cn-pain){padding:0;}
+.cn-pain{display:flex; align-items:flex-start; gap:10px; width:100%; min-height:48px; padding:12px 16px; border:0; background:none; color:inherit; font:inherit; text-align:start; cursor:pointer; transition:background-color var(--cn-fast);}
+.cn-pain b{color:var(--cn-lime-ink);}
+.cn-pain > span{flex:1;}
+.cn-pain::after{content:""; flex:0 0 24px; height:24px; margin-top:2px; border-radius:50%; box-shadow:inset 0 0 0 2px #B9BFBC; background:no-repeat center/14px 14px;}
+.cn-pain[aria-pressed="true"]{background:var(--cn-tint);}
+.cn-pain[aria-pressed="true"]::after{box-shadow:none; background-color:var(--cn-text); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23DAFF00' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
+.cn-pain:focus-visible{outline-offset:-3px;}
+.cn-section .cn-pains-sum{margin-top:14px; font-weight:700;}
+.cn-pains-sum:empty{display:none;}
+.cn-section .cn-lead-xl + p + .cn-big{margin-top:.3em;}
+
+
+
+.cn-faq [hidden]{display:none;}
+.cn-faq-more{width:100%; margin-top:14px;}
+.cn-faq-more[hidden]{display:none;}
+@media (prefers-reduced-motion:reduce){ .js .rv .cn-mark{background-size:100% .42em;} }
+
+/* Detailtabelle: auf dem Handy eingeklappt, da Preis, Dauer und Gruppe schon oben stehen */
+.cn-more .cn-details{background:none; box-shadow:none; border-radius:0;}
+.cn-more summary{list-style:none; display:none;}
+.cn-more summary::-webkit-details-marker{display:none;}
+@media (max-width:859.98px){
+  .cn-more summary{display:flex; align-items:center; justify-content:space-between; min-height:56px; padding:12px 24px; font-weight:700; cursor:pointer; border-radius:var(--cn-radius-md);}
+  .cn-more summary::after{content:""; width:10px; height:10px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); transition:transform 200ms var(--cn-ease);}
+  .cn-more[open] summary::after{transform:translateY(3px) rotate(-135deg);}
+}
+
+/* Vergleich: eine Tabelle, alles auf einen Blick, Zeilen immer gleich hoch */
+.cn-duel{width:100%; max-width:860px; margin-top:20px; table-layout:fixed; border-collapse:separate; border-spacing:0; border-radius:var(--cn-radius-md); overflow:hidden; background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
+.cn-duel th, .cn-duel td{width:50%; padding:14px; text-align:start; vertical-align:top;}
+.cn-duel th{padding-block:14px 10px; font-size:var(--cn-fs); font-weight:700; color:#B3261E;}
+.cn-duel th svg{width:20px; height:20px; padding:3px; margin-inline-end:8px; border-radius:6px; vertical-align:-.25em; background:#FBE9E7;}
+.cn-duel th + th svg{background:rgba(218,255,0,.16);}
+.cn-duel td{border-top:1px solid var(--cn-border); line-height:1.6;}
+.cn-duel b{display:block; font-weight:700; line-height:1.5;}
+.cn-duel span{display:block; margin-top:4px; font-size:var(--cn-fs-sm); color:var(--cn-muted);}
+.cn-duel th + th, .cn-duel td + td{background:var(--cn-text); color:var(--cn-accent);}
+.cn-duel td + td{border-top-color:rgba(251,251,250,.16);}
+.cn-duel td + td span{color:rgba(251,251,250,.84);}
+@media (min-width:760px){ .cn-duel th, .cn-duel td{padding-inline:26px;} .cn-duel td{padding-block:20px;} }
+
+/* Sitzungen: kurze Punkte; auf dem Handy zum Auf- und Zuklappen, am Desktop offen */
+.cn-session-head{display:flex; align-items:center; gap:14px;}
+.cn-session-head .cn-session-n{flex:0 0 40px; margin:0;}
+.cn-session-head h3{margin:0;}
+.cn-session-head .cn-meta{display:block;}
+.cn-sessions ul{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:8px;}
+.cn-sessions ul li{display:flex; gap:10px; line-height:1.65;}
+.cn-sessions ul svg{flex:0 0 18px; width:18px; height:18px; margin-top:.3em; color:var(--cn-lime-ink);}
+
+.cn-row-nav .cn-dialog-btn{border:0; background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
+
+/* Abschluss: nur Garantie und Button */
+.cn-final{padding:clamp(22px,4vw,36px) clamp(20px,4vw,40px);}
+.cn-section .cn-final .cn-final-guarantee{margin-top:0;}
+
+.cn-sessions summary{list-style:none;}
+.cn-sessions summary::-webkit-details-marker{display:none;}
+@media (max-width:859.98px){
+  .cn-sessions > li{padding:0;}
+  .cn-sessions summary{padding:16px 18px; cursor:pointer; border-radius:var(--cn-radius-md);}
+  .cn-sessions summary::after{content:""; flex:0 0 auto; width:10px; height:10px; margin-inline-start:auto; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); transition:transform 200ms var(--cn-ease);}
+  .cn-sessions details[open] summary::after{transform:translateY(3px) rotate(-135deg);}
+  .cn-sessions ul{margin:0; padding:2px 18px 20px;}
+}

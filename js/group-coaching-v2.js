@@ -72,7 +72,7 @@
     if(!row || !track || !reviews.length) return;
     var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
     // feste Reihenfolge (stärkste zuerst); Namen, die hier fehlen, kommen ans Ende
-    var ORDER = ['Hiba','Inas','Fulla','Dr. Ahmad','Mari','Reham','Murad','Tala','Wafaa','Laila','Maysa','Haidar','Mustafa','Mahmud'];
+    var ORDER = ['Inas','Fulla','Hiba','Dr. Ahmad','Mari','Reham','Murad','Tala','Wafaa','Laila','Maysa','Haidar','Mustafa','Mahmud'];
     function rank(r){ var i = ORDER.indexOf(r.name); return i < 0 ? ORDER.length : i; }
     reviews.sort(function(a, b){ return rank(a) - rank(b); });
     var N = reviews.length;
@@ -222,7 +222,7 @@
     function set(pct){
       fill.style.setProperty('--w', pct + '%');
       val.textContent = Math.round(pct) + '%';
-      eur.textContent = String(Math.round(pct * 10));
+      eur.textContent = String(Math.round(pct * 20));
     }
     row.classList.add('is-full'); box.classList.add('is-wait'); set(100);
     var io = new IntersectionObserver(function(entries){
@@ -546,6 +546,43 @@
     }
     r.addEventListener('input', render);
     render();
+  })();
+
+  // ---------- 10) Schmerzpunkte zum Antippen (nichts wird gespeichert) ----------
+  (function(){
+    var list = document.getElementById('cn-pains'), sum = document.getElementById('cn-pains-sum'), hint = document.getElementById('cn-pains-hint');
+    if(!list || !sum || !hint) return;
+    var items = list.querySelectorAll('li');
+    items.forEach(function(li){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'cn-pain'; b.setAttribute('aria-pressed', 'false');
+      while(li.firstChild) b.appendChild(li.firstChild);
+      li.appendChild(b);
+      b.addEventListener('click', function(){
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        var n = list.querySelectorAll('[aria-pressed="true"]').length;
+        sum.textContent = !n ? '' : n === 1 ? 'وحدة بتكفي لتكون الجلسات إلك.' : n + ' من ' + items.length + ' بيحكوا عنك. كمّل، الجاي بيهمك.';
+      });
+    });
+    hint.hidden = false;
+  })();
+
+  // ---------- 11) Kürzer auf dem Handy: Sitzungen 2 und 3 sowie die Detailtabelle zu, FAQ erst 6 Fragen ----------
+  (function(){
+    var small = window.matchMedia('(max-width:859.98px)');
+    var facts = document.querySelector('.cn-more');
+    var ses = document.querySelectorAll('.cn-sessions details');
+    function fit(){ ses.forEach(function(d, i){ d.open = !small.matches || i === 0; }); if(facts) facts.open = !small.matches; }
+    fit(); if(small.addEventListener) small.addEventListener('change', fit);
+    [].concat(Array.from(ses), facts || []).forEach(function(d){ d.querySelector('summary').addEventListener('click', function(e){ if(!small.matches) e.preventDefault(); }); });
+
+    var more = document.getElementById('cn-faq-more'), qs = document.querySelectorAll('#cn-faq details'), SHOW = 6;
+    if(!more || qs.length <= SHOW) return;
+    qs.forEach(function(q, i){ q.hidden = i >= SHOW; });
+    more.hidden = false;
+    more.addEventListener('click', function(){
+      qs.forEach(function(q){ q.hidden = false; q.classList.add('is-in', 'is-done'); });
+      more.hidden = true; qs[SHOW].querySelector('summary').focus({ preventScroll:true });
+    });
   })();
 
   // ---------- 7) Lesefortschritt (Lime-Linie oben) ----------

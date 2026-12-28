@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-v2.css?v=52c4c6b5">
+<link rel="stylesheet" href="/css/group-coaching-v2.css?v=4233d06a">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -92,7 +92,8 @@
   <div class="cn-wrap cn-narrow">
     <h2 class="cn-h2 rv" id="s2-title">مشكلتك مو بالمعلومات. مشكلتك إنو ما في حدا يقلّك <span class="cn-accent-ink">من وين وكيف تبلّش</span>.</h2>
     <p class="cn-intro rv">الجلسات مناسبة إلك في حال:</p>
-    <ul class="cn-pains rv">
+    <p class="cn-pains-hint rv" id="cn-pains-hint" hidden>اضغط ع يلي بيشبه وضعك:</p>
+    <ul class="cn-pains rv" id="cn-pains">
       <li><b>لو</b> <span>عم تتفرج على فيديوهات عن الاستثمار، بس لحد الآن ما بلّشت.</span></li>
       <li><b>لو</b> <span>مدخراتك بحسابك البنكي من زمان، وكل شهر بتقول: "الشهر الجاي راح آخد قرار وأستثمر".</span></li>
       <li><b>لو</b> <span>مصاريك بالبيت كاش أو دهب، ومفكر إنها بأمان هيك وإنك عملت كلشي صح.</span></li>
@@ -100,45 +101,18 @@
       <li><b>لو</b> <span>حاسس إنو كل حدا بدو يساعدك بدو ياخد منك نسبة.</span></li>
       <li><b>لو</b> <span>مفكر إن الاستثمار بس للأغنياء، وإن راتبك التقاعدي راح يكفيك.</span></li>
     </ul>
+    <p class="cn-pains-sum" id="cn-pains-sum" aria-live="polite"></p>
     <div class="cn-frank rv">
       <p class="cn-frank-label">وبصراحة؟</p>
       <p>المشكلة مو إنك مو فاهم. المشكلة إنك جمّعت 50 معلومة من 50 مصدر، مو مرتبة، ومتناقضة، وما حدا حكالك: اعمل هيك، وبعدو هيك، وبس. يعني ما حدا عطاك خطة مناسبة إلك.</p>
       <p class="cn-frank-punch">يعني الغلط مو منك. <span>الناقص هو الخطة.</span></p>
     </div>
-  </div>
-</section>
-
-<!-- 2ب. لمين مناسبة (in v2 hierher verschoben) -->
-<section class="cn-section cn-tinted" aria-labelledby="s9-title">
-  <div class="cn-wrap">
-    <h2 class="cn-h2 cn-narrow rv" id="s9-title">يمكن الجلسات مالها مناسبة إلك، وهاد الشي مقصود</h2>
-    <div class="cn-fit">
-      <div class="cn-fit-col cn-fit-yes rv">
-        <h3>مناسبة إلك إذا:</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>لسا ما عندك ولا استثمار، أو عندك شي بلّشتو ومو متأكد إنو صح.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>عايش بألمانيا أو بأوروبا.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>عندك دخل شهري، وبدك تبلّش تستثمر وتأمّن شوي لمستقبلك.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>عندك أطفال، وحابب تأمّنلهم شوي ثروة لمستقبلهم.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>بتحب تفهم شو عم تعمل، مو بس تقلّد الناس.</span></li>
-        </ul>
-      </div>
-      <div class="cn-fit-col cn-fit-no rv">
-        <h3>مو مناسبة إلك إذا:</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>بدك توصيات شراء أو حدا يقلك "شو أشتري بكرا". أنا ما بعطي هيك شي.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>بتدوّر ع ربح سريع أو على كريبتو وتداول يومي.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>بدك بعد سنة تصير مليونير.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>عندك محفظة من سنين وبدك تحسّنها. جلسة فردية بتناسبك أكتر.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>عندك ديون غالية لسا ما رتّبتها. هاي بتجي قبل الاستثمار.</span></li>
-        </ul>
-      </div>
-    </div>
+    <a class="cn-next rv" href="#luxury"><span>وشو عم يصير بمصاريك وإنت ناطر؟</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
 <!-- 3. الاستثمار رفاهية؟ -->
-<section class="cn-section cn-tinted" aria-labelledby="s3-title">
+<section class="cn-section cn-tinted" id="luxury" aria-labelledby="s3-title">
   <div class="cn-wrap cn-narrow">
     <h2 class="cn-h2 rv" id="s3-title">مفكر الاستثمار <span class="cn-accent-ink">رفاهية؟</span> خلينا نحكي.</h2>
     <p class="rv">في شغلتين لازم تعرفهم قبل ما تقرر إذا الاستثمار رفاهية أو لأ.</p>
@@ -242,21 +216,35 @@
         <div class="cn-bar"><span class="cn-bar-label">راتبك اليوم</span><span class="cn-bar-track"><span class="cn-bar-fill" style="--w:100%"></span></span><span class="cn-bar-val">100%</span></div>
         <div class="cn-bar cn-bar-low"><span class="cn-bar-label">راتبك التقاعدي</span><span class="cn-bar-track"><span class="cn-bar-fill" id="cn-pen-fill" style="--w:45%"></span></span><span class="cn-bar-val" id="cn-pen-val">&lt;45%</span></div>
       </div>
-      <p class="cn-pension-ex">يعني إذا دخلك اليوم <b>1000 يورو</b>، وقت تتقاعد راح يكون أقل من <b class="cn-pen-eur"><span id="cn-pen-eur">450</span> يورو</b>.<span class="cn-pension-ask" id="cn-pen-ask">كيف راح تعيش فيها؟</span></p>
-      <p class="cn-pension-note"><b class="cn-warn">انتبه:</b> هاد الرقم لشخص اشتغل <b>40 سنة كاملة</b> بألمانيا براتب متوسط، وقبل الضريبة. إذا إنت مهاجر وبلّشت شغل هون متأخر، الرقم إلك أقل من هيك بكتير.</p>
+      <div class="cn-pen-pair">
+        <p>إذا دخلك اليوم <b>2000 يورو</b></p>
+        <p class="is-low">وقت تتقاعد راح يكون أقل من <b class="cn-pen-eur"><span id="cn-pen-eur">900</span> يورو</b></p>
+      </div>
+      <div class="cn-alert">
+        <p class="cn-alert-t"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.3v.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>انتبه</p>
+        <p>هاد الرقم لشخص اشتغل <b>40 سنة كاملة</b> بألمانيا براتب متوسط، وقبل الضريبة.</p>
+        <p class="cn-alert-key">إذا إنت مهاجر وبلّشت شغل هون متأخر، الرقم إلك <span class="cn-mark">أقل من هيك بكتير.</span></p>
+      </div>
+      <p class="cn-pension-ask" id="cn-pen-ask">كيف راح تعيش فيها؟</p>
     </div>
     </div>
-    <p class="cn-lux-end rv">فالسؤال مو <s class="cn-strike">"هل عندي رفاهية إني استثمر؟"</s> السؤال: "هل عندي رفاهية إني <span class="cn-ma">ما</span> أستثمر؟" إذا بدك على الأقل بس تحافظ ع مستوى معيشتك الحالي فالجواب لا. <b>ما عندك هالرفاهية.</b></p>
+    <div class="cn-lux-end rv">
+      <p>فالسؤال مو <s class="cn-strike">"هل عندي رفاهية إني استثمر؟"</s> السؤال:</p>
+      <p class="cn-big">"هل عندي رفاهية إني <span class="cn-ma">ما</span> أستثمر؟"</p>
+      <p>إذا بدك على الأقل بس تحافظ ع مستوى معيشتك الحالي فالجواب لا. <b>ما عندك هالرفاهية.</b></p>
     </div>
+    </div>
+    <a class="cn-next rv" href="#cost"><span>وكل يوم تأجيل إله تمن. شوف قديش</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
 <!-- 3ب. كلفة التأجيل + حاسبة -->
-<section class="cn-section cn-cost" aria-labelledby="s3b-title">
+<section class="cn-section cn-cost" id="cost" aria-labelledby="s3b-title">
   <div class="cn-wrap cn-narrow">
     <h2 class="cn-h2 rv" id="s3b-title">طيب، إنت بتعرف التأجيل <span class="cn-accent-ink">كم عم يكلفك؟</span></h2>
     <p class="cn-lead-xl rv">خليني أصدمك.</p>
-    <p class="rv">إذا بدك تستثمر 200 يورو بالشهر وأجّلت <b>5 سنين</b>، كل يوم من هالتأجيل بيكلفك قرابة <b>45 يورو</b>. <b class="cn-every-day">كل يوم.</b></p>
+    <p class="rv">إذا بدك تستثمر 200 يورو بالشهر وأجّلت <b>5 سنين</b>، كل يوم من هالتأجيل بيكلفك قرابة <b>45 يورو</b>.</p>
+    <p class="cn-big rv"><span class="cn-mark">كل يوم.</span></p>
   </div>
   <div class="cn-wrap">
     <div class="cn-calc rv" id="cn-calc">
@@ -294,9 +282,7 @@
         <p class="cn-fine">بافتراض عائد سنوي 7%. حسبة تقريبية، مو وعد بعائد.</p>
       </div>
     </details>
-    <div class="cn-cta-block rv">
-      <a class="cn-btn" href="#details" data-cta>احجز مقعدك</a>
-    </div>
+    <a class="cn-next rv" href="#system"><span>طيب، شو الحل؟</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
@@ -315,9 +301,12 @@
       <li class="cn-step"><span class="cn-step-n" aria-hidden="true">2</span><div class="cn-step-body"><h3 class="cn-step-t"><span class="cn-sr">الخطوة 2: </span>ديونك</h3><p class="cn-step-d">شو لازم تسدّه قبل ما تستثمر</p></div></li>
       <li class="cn-step"><span class="cn-step-n" aria-hidden="true">3</span><div class="cn-step-body"><h3 class="cn-step-t"><span class="cn-sr">الخطوة 3: </span>صندوق الطوارئ</h3><p class="cn-step-d">شبكة الأمان قبل أول يورو</p></div></li>
       <li class="cn-step"><span class="cn-step-n" aria-hidden="true">4</span><div class="cn-step-body"><h3 class="cn-step-t"><span class="cn-sr">الخطوة 4: </span>استثمارك</h3><p class="cn-step-d">شو تختار، وقديش تحط</p></div></li>
-      <li class="cn-step"><span class="cn-step-n" aria-hidden="true">5</span><div class="cn-step-body"><h3 class="cn-step-t"><span class="cn-sr">الخطوة 5: </span>الأتمتة</h3><p class="cn-step-d">تضبطها مرة وتنساها، والمصاري بتستثمر حالها وإنت بتتفرج عليها عم تكبر</p></div></li>
+      <li class="cn-step"><span class="cn-step-n" aria-hidden="true">5</span><div class="cn-step-body"><h3 class="cn-step-t"><span class="cn-sr">الخطوة 5: </span>الأتمتة</h3><p class="cn-step-d">تضبطها مرة، والمصاري بتستثمر حالها</p></div></li>
     </ol>
     <p class="cn-steps-note rv">الخطوات هاي. الـ«كيف» منشتغل عليه سوا بالجلسات، وكل واحد بيطلع بخطته هو.</p>
+    <div class="cn-cta-block rv">
+      <a class="cn-btn" href="#details" data-cta>احجز مقعدك</a>
+    </div>
   </div>
 </section>
 
@@ -326,21 +315,18 @@
   <div class="cn-wrap">
     <h2 class="cn-h2 cn-narrow rv" id="s5b-title">«بس أنا جربت أستثمر قبل وخسرت.» <span class="cn-accent-ink">شو الفرق هلق؟</span></h2>
     <p class="cn-lead-xl cn-narrow rv">خليني إسألك سؤالين: إنت استثمرت عنجد ولا تداولت؟ وبأصول منتجة، ولا بعملات رقمية وأسهم نصحك فيها جوز خالتك؟</p>
-    <p class="cn-narrow rv">أغلب الناس يلي بيقولولي «جربت وخسرت» ما كانوا عم يستثمروا، كانوا عم يراهنوا. وهاد الفرق:</p>
-    <ol class="cn-vs">
-      <li class="cn-vs-row rv">
-        <div class="cn-vs-before"><span class="cn-vs-tag"><svg aria-hidden="true"><use href="#i-x"/></svg>يلي صار</span><b>تداولت، أو شريت شي ما بتعرفه</b><p>شريت وبعت بسرعة ع أمل ربح سريع وعينك كل يوم ع الشاشة. أو حطيت مصاريك بعملة رقمية أو سهم نصحك فيه حدا، بدون ما تعرف شو هو.</p></div>
-        <div class="cn-vs-after"><span class="cn-vs-tag"><svg aria-hidden="true"><use href="#i-check"/></svg>هون</span><b>استثمار طويل المدى بأصول منتجة</b><p>شركات حقيقية بتعمل أرباح، مو مراهنة. منبني نظام بيشتغل لحالو لسنين، وما بدو تراقبه كل يوم. ومنتعلم كيف توزّع مصاريك بدل ما تحطها بمكان واحد.</p></div>
-      </li>
-      <li class="cn-vs-row rv">
-        <div class="cn-vs-before"><span class="cn-vs-tag"><svg aria-hidden="true"><use href="#i-x"/></svg>يلي صار</span><b>بعت لما نزل السوق</b><p>خفت، وبعت بخسارة، وقررت إنو الاستثمار مو إلك.</p></div>
-        <div class="cn-vs-after"><span class="cn-vs-tag"><svg aria-hidden="true"><use href="#i-check"/></svg>هون</span><p>منفهم ليش السوق بينزل وشو بتعمل وقتها، فبتعرف من قبل كيف رح تتصرف وما بتبيع من الخوف.</p></div>
-      </li>
-      <li class="cn-vs-row rv">
-        <div class="cn-vs-before"><span class="cn-vs-tag"><svg aria-hidden="true"><use href="#i-x"/></svg>يلي صار</span><b>سألت "مستشار مالي"</b><p>ومصلحتو إنو يبيعك منتج، مو إنو يعلمك.</p></div>
-        <div class="cn-vs-after"><span class="cn-vs-tag"><svg aria-hidden="true"><use href="#i-check"/></svg>هون</span><p>أنا محايد وما بشتغل لصالح أي جهة. بعلمك كيف تقرر بنفسك.</p></div>
-      </li>
-    </ol>
+    <p class="cn-narrow rv">أغلب الناس يلي بيقولولي «جربت وخسرت» ما كانوا عم يستثمروا، <b class="cn-mark">كانوا عم يراهنوا.</b> وهاد الفرق:</p>
+    <table class="cn-duel rv">
+      <thead><tr>
+        <th scope="col"><svg aria-hidden="true"><use href="#i-x"/></svg>يلي صار</th>
+        <th scope="col"><svg aria-hidden="true"><use href="#i-check"/></svg>هون</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>تداولت، أو شريت شي ما بتعرفه</b><span>شريت وبعت بسرعة ع أمل ربح سريع.</span></td><td><b>استثمار طويل المدى بأصول منتجة</b><span>شركات حقيقية بتعمل أرباح، مو مراهنة.</span></td></tr>
+        <tr><td><b>بعت لما نزل السوق</b><span>خفت، وبعت بخسارة.</span></td><td><b>ما بتبيع من الخوف</b><span>بتعرف من قبل كيف رح تتصرف.</span></td></tr>
+        <tr><td><b>سألت "مستشار مالي"</b><span>مصلحتو يبيعك منتج، مو يعلمك.</span></td><td><b>أنا محايد</b><span>بعلمك كيف تقرر بنفسك.</span></td></tr>
+      </tbody>
+    </table>
     <div class="cn-narrow cn-vs-foot">
       <h3 class="cn-how-title rv">وكيف رح نشتغل سوا؟</h3>
       <ul class="cn-how rv">
@@ -348,30 +334,50 @@
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>منطبّق سوا.</b> مو بس بتتفرج علي وأنا عم أشرح، كل خطوة منعملها مع بعض.</p></li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>تلات جلسات، مو وحدة.</b> بين جلسة وجلسة بتجرّب لحالك، وبترجع بالأسئلة يلي طلعتلك.</p></li>
       </ul>
-      <p class="cn-how-end rv">يعني أنا مو عم ببيعك معلومات. <b>عم أعطيك خطة، وبكون معك بكل خطوة لحتى يروح خوفك.</b></p>
+      <p class="cn-how-end rv">يعني أنا مو عم ببيعك معلومات. <b class="cn-big">عم أعطيك خطة، وبكون معك بكل خطوة <span class="cn-mark">لحتى يروح خوفك.</span></b></p>
+      <a class="cn-next rv" href="#sessions"><span>وشو منعمل بكل جلسة؟</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </section>
 
 <!-- 6. الجلسات الثلاث -->
-<section class="cn-section" aria-labelledby="s6-title">
+<section class="cn-section" id="sessions" aria-labelledby="s6-title">
   <div class="cn-wrap">
     <h2 class="cn-h2 cn-narrow rv" id="s6-title">تلات جلسات، وكل جلسة بتطلع منها بشي معمول مو بشي مسموع</h2>
     <ol class="cn-sessions">
       <li class="cn-card rv">
-        <span class="cn-session-n" aria-hidden="true">1</span>
-        <h3>الجلسة الأولى <span class="cn-meta"><span class="cn-sep">·</span> 120 دقيقة <span class="cn-sep">·</span> النظرية</span></h3>
-        <p>كل الأساسيات يلي لازم تعرفها قبل ما تحط أول يورو: شو هو الاستثمار، شو أنسب خيار استثماري إلك وشو الفروقات بيناتهم، وكمان منحكي عن الضرايب وشو لازم تعرف عنها. وكلو بشكل علمي ومدعوم بالأرقام، مو آراء. بتطلع منها وأنت فاهم شو عم تعمل وليش.</p>
+        <details open>
+          <summary class="cn-session-head"><span class="cn-session-n" aria-hidden="true">1</span><h3>الجلسة الأولى <span class="cn-meta">120 دقيقة <span class="cn-sep">·</span> النظرية</span></h3></summary>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>ليش لازم تستثمر</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>كم لازم تستثمر، وشو أنسب رقم إلك</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>شو هو الاستثمار، وشو أنسب خيار إلك</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>الضرايب، وشو لازم تعرف عنها</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>كلو بشكل علمي وبالأرقام، مو آراء</span></li>
+          </ul>
+        </details>
       </li>
       <li class="cn-card rv">
-        <span class="cn-session-n" aria-hidden="true">2</span>
-        <h3>الجلسة التانية <span class="cn-meta"><span class="cn-sep">·</span> 120 دقيقة <span class="cn-sep">·</span> العملي</span></h3>
-        <p>هون منطبّق: منتعلم كيف نختار المنصة المناسبة إلنا، كيف تستخدمها وع شو تنتبه، وبتتعلم شو أهم الأمور يلي لازم تنتبه عليها عند اختيار استثماراتك. وبهالجلسة بعطيك كل المصادر يلي بتلزمك.</p>
+        <details open>
+          <summary class="cn-session-head"><span class="cn-session-n" aria-hidden="true">2</span><h3>الجلسة التانية <span class="cn-meta">120 دقيقة <span class="cn-sep">·</span> العملي</span></h3></summary>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>كيف نختار المنصة المناسبة</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>كيف تشتغل ع المنصة خطوة بخطوة، وتفعّل أهم الخيارات</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>كيف تختار الاستثمار أو الصندوق الاستثماري، وشو أهم الشغلات يلي لازم تنتبه عليها</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>اختيار استثمارات بتناسب معتقداتك، مثلًا حلال</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>كل المصادر يلي بتلزمك</span></li>
+          </ul>
+        </details>
       </li>
       <li class="cn-card rv">
-        <span class="cn-session-n" aria-hidden="true">3</span>
-        <h3>الجلسة التالتة <span class="cn-meta"><span class="cn-sep">·</span> 120 دقيقة <span class="cn-sep">·</span> أسئلتك إنت</span></h3>
-        <p>جلسة الأسئلة: منجاوب على كل أسئلتك لتوصل لآخر مرحلة، إنك تعمل أول استثمار إلك بإشرافي وبقرارك.</p>
+        <details open>
+          <summary class="cn-session-head"><span class="cn-session-n" aria-hidden="true">3</span><h3>الجلسة التالتة <span class="cn-meta">120 دقيقة <span class="cn-sep">·</span> أسئلتك إنت</span></h3></summary>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>منجاوب على كل أسئلتك</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>بتعمل أول استثمار إلك، وبقرارك إنت</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>بتكون عملت أهم خطوة بحياتك</span></li>
+          </ul>
+        </details>
       </li>
     </ol>
   </div>
@@ -413,7 +419,36 @@
       <h2 class="cn-h2 rv" id="s8-title">عن رامي الحسن</h2>
       <p class="rv"><b>عالم حاسوب، بس بحب المصاري أكتر.</b> قبل 6 سنين كنت عايش على منحة دراسية وبلشت من صفر يورو. خلال 6 سنين بنيت محفظة استثمارية فيها أكتر من 65 ألف يورو. أنا بشاركك كل هاد لأني بعرف بالضبط بايش عم تمر ماديًا، كشخص بنى كل شي من الصفر ومن دون أي دعم من حدا.</p>
       <p class="rv">أنا ما بشتغل لصالح أي شركة ولا أي جهة. أنا محايد تمامًا وبشتغل بس لمصلحتك. وأي معلومة بعطيك ياها بكون مطبّقها أنا ع حالي قبل ما احكيلك عنها، إذا كانت مناسبة لوضعك.</p>
-      <p class="cn-notice rv"><strong>بعلّمك تقرر، ما بقرر عنك.</strong>الجلسات تعليمية: ما بعطي توصيات شراء ولا بدير مصاري حدا. بتطلع وإنت فاهم شو عم تعمل وليش، والقرار بيضل إلك.</p>
+      <p class="cn-notice rv"><strong><span class="cn-mark">بعلّمك تقرر، ما بقرر عنك.</span></strong>الجلسات تعليمية: ما بعطي توصيات شراء ولا بدير مصاري حدا. بتطلع وإنت فاهم شو عم تعمل وليش، والقرار بيضل إلك.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2ب. لمين مناسبة (steht direkt vor dem Preis, damit der Spannungsbogen davor nicht unterbrochen wird) -->
+<section class="cn-section cn-tinted" aria-labelledby="s9-title">
+  <div class="cn-wrap">
+    <h2 class="cn-h2 cn-narrow rv" id="s9-title">يمكن الجلسات مالها مناسبة إلك، وهاد الشي مقصود</h2>
+    <div class="cn-fit rv">
+      <div class="cn-fit-col cn-fit-yes">
+        <h3>مناسبة إلك إذا:</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>لسا ما عندك ولا استثمار، أو عندك شي بلّشتو ومو متأكد إنو صح.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>عايش بألمانيا أو بأوروبا.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>عندك دخل شهري، وبدك تبلّش تستثمر وتأمّن شوي لمستقبلك.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>عندك أطفال، وحابب تأمّنلهم شوي ثروة لمستقبلهم.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>بتحب تفهم شو عم تعمل، مو بس تقلّد الناس.</span></li>
+        </ul>
+      </div>
+      <div class="cn-fit-col cn-fit-no">
+        <h3>مو مناسبة إلك إذا:</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>بدك توصيات شراء أو حدا يقلك "شو أشتري بكرا". أنا ما بعطي هيك شي.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>بتدوّر ع ربح سريع أو على كريبتو وتداول يومي.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>بدك بعد سنة تصير مليونير.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>عندك محفظة من سنين وبدك تحسّنها. جلسة فردية بتناسبك أكتر.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span>عندك ديون غالية لسا ما رتّبتها. هاي بتجي قبل الاستثمار.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -460,7 +495,8 @@
         </div>
       </div>
       <div class="cn-offer-side">
-        <dl class="cn-details cn-card rv">
+        <details class="cn-more cn-card rv" open><summary>كل التفاصيل بمكان واحد</summary>
+        <dl class="cn-details">
           <div><dt>التاريخ</dt><dd>رح يُعلن قريبًا</dd></div>
           <div><dt>مدة الجلسة</dt><dd>120 دقيقة</dd></div>
           <div><dt>عدد الجلسات</dt><dd>3 جلسات</dd></div>
@@ -469,6 +505,7 @@
           <div><dt>اللغة</dt><dd>عربي</dd></div>
           <div><dt>شو بتحتاج</dt><dd>لابتوب أو تلفون وإنترنت. ولا خبرة سابقة مطلوبة</dd></div>
         </dl>
+        </details>
       </div>
     </div>
   </div>
@@ -478,7 +515,7 @@
 <section class="cn-section cn-tinted" id="faq" aria-labelledby="s12-title">
   <div class="cn-wrap cn-narrow">
     <h2 class="cn-h2 rv" id="s12-title">أسئلة وأجوبة</h2>
-    <div class="cn-faq">
+    <div class="cn-faq" id="cn-faq">
       <details class="rv"><summary><span>أنا ما عندي ولا معلومة عن الاستثمار، بقدر أحضر؟</span></summary><p>هي مصممة للصفر. وحتى لو عندك خبرة، أكيد رح تستفيد.</p></details>
       <details class="rv"><summary><span>ليش أدفع وإنت عندك فيديوهات مجانية؟</span></summary><p>الفيديوهات بتعطيك معلومات. الجلسات بتعطيك خطتك إنت، وبتطلع منها وعندك استثمار شغّال. الفرق بين إنك تقرأ عن السباحة وبين إنك تنزل عالمي وحدا واقف جنبك.</p></details>
       <details class="rv"><summary><span>ما معي جنسية، ممكن بلّش؟</span></summary><p>أكيد ممكن، في حال كان معك إقامة قانونية بالبلد بيكفي.</p></details>
@@ -491,18 +528,16 @@
       <details class="rv"><summary><span>عندي ديون، بلّش استثمار ولا أسدد؟</span></summary><p>بالجلسات في ترتيب أولويات، والديون الغالية بتجي قبل الاستثمار.</p></details>
       <details class="rv"><summary><span>ليش بس من 5 لـ 10 أشخاص؟</span></summary><p>عشان بدي أعطي كل شخص وقت كافي لكل أسئلته، ليكون جاهز يعمل أول استثمار.</p></details>
     </div>
+    <button type="button" class="cn-btn-quiet cn-faq-more" id="cn-faq-more" aria-controls="cn-faq" hidden>شوف باقي الأسئلة</button>
     <p class="cn-compare cn-faq-ask rv">عندك سؤال تاني؟ اكتبلي ع الإيميل: <a href="mailto:moneywithrami@gmail.com" dir="ltr">moneywithrami@gmail.com</a></p>
   </div>
 </section>
 
-<!-- 13. الخلاصة -->
-<section class="cn-section cn-section-tight" aria-labelledby="s13-title">
+<!-- 13. الحجز -->
+<section class="cn-section cn-section-tight" aria-label="احجز مقعدك">
   <div class="cn-wrap">
     <div class="cn-final rv">
-      <h2 class="cn-h2" id="s13-title">جاهز لخطوتك الأولى؟</h2>
-      <p>الخلاصة: تلات جلسات مباشرة، مجموعة صغيرة، 240 يورو، والتاريخ بينعلن قريبًا. بتطلع منها وعندك أول استثمار شغّال، مو بس معلومات جديدة.</p>
-      <p>والقرار هلق واحد من تنين: يا تحجز مقعدك، يا تضل بنفس المكان يلي أنت فيه من سنتين، وتدفع كلفة التأجيل بهدوء.</p>
-      <p class="cn-final-guarantee"><svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg><span>ومع ضمان الجلسة الأولى: ما عجبتك، بترجّعلك مصاريك.</span></p>
+      <p class="cn-final-guarantee"><svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg><span>ضمان الجلسة الأولى: ما عجبتك، بترجّعلك مصاريك.</span></p>
       <a class="cn-btn" href="#STRIPE_LINK" data-cta>احجز مقعدك <span class="cn-sep">·</span> 240 يورو</a>
     </div>
     <div class="cn-final-notify" id="notify">
@@ -580,6 +615,6 @@
 </dialog>
 
 <script src="/js/coaching-reviews.js?v=3aa90ad0" defer></script>
-<script src="/js/group-coaching-v2.js?v=dc596c64" defer></script>
+<script src="/js/group-coaching-v2.js?v=0726c19f" defer></script>
 </body>
 </html>
