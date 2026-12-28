@@ -37,8 +37,8 @@
       spendD: 'Teile dein Gehalt in 4 Bereiche',
       fire: 'Finanzielle Freiheit',
       fireD: 'Wie viel du investieren musst, um sie zu erreichen',
-      bank: 'Selbst investieren oder über die Bank?',
-      bankD: 'Sieh, was die Gebühren über Jahre ausmachen',
+      bank: 'Du <i class="vs">VS</i> die Bank',
+      bankD: 'Selbst investieren oder über die Bank?',
       learn: 'Kostenlos lernen',
       g1: 'Invest-Guide',
       g1D: 'Grundlagen und Begriffe, auf Arabisch',
@@ -111,8 +111,8 @@
       spendD: 'Split your salary into 4 parts',
       fire: 'Financial freedom',
       fireD: 'How much you need to invest to reach it',
-      bank: 'Invest yourself or through your bank?',
-      bankD: 'See what the fees add up to over the years',
+      bank: 'You <i class="vs">VS</i> the bank',
+      bankD: 'Invest yourself or through your bank?',
       learn: 'Learn for free',
       g1: 'Investing guide',
       g1D: 'Key principles and terms, in Arabic',
@@ -178,7 +178,7 @@
       b.setAttribute('aria-pressed', b.dataset.lang === l);
       if(b.dataset.lang === l) langBox.querySelector('.lang-now').innerHTML = b.innerHTML;
     });
-    m.dispatchEvent(new Event('input'));   // Beträge in der Schreibweise der Sprache
+    calc();   // Beträge in der Schreibweise der Sprache
   };
   langBox.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -234,19 +234,39 @@
 
   // Gleiche Formel wie js/investment-calculator.js: Monatszins 1,07^(1/12) - 1, Rate am Monatsanfang
   const YEARS = 20, i = Math.pow(1.07, 1 / 12) - 1, n = YEARS * 12;
-  const factor = (Math.pow(1 + i, n) - 1) / i * (1 + i);
+  const grow = months => (Math.pow(1 + i, months) - 1) / i * (1 + i);
   const eur = v => Math.round(v).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US') + ' €';
+  // part: wie viel der Laufzeit schon gezeigt wird (0 bis 1). Zählt einmal hoch, wenn man hinscrollt
+  let part = 1, counting = 0;
   const calc = () => {
-    const rate = +m.value, total = rate * factor, paid = rate * n;
+    const rate = +m.value, months = n * part, total = rate * grow(months), paid = rate * months;
     m.style.setProperty('--p', (rate - m.min) / (m.max - m.min) * 100 + '%');
     m.setAttribute('aria-valuetext', rate + ' ' + TXT[lang].rate);
     $('m-out').textContent = eur(rate);
     $('m-res').textContent = eur(Math.round(total / 100) * 100);
     $('m-paid').textContent = eur(paid);
     $('m-gain').textContent = eur(Math.round(total / 100) * 100 - paid);
-    $('m-bar').style.transform = `scaleX(${paid / total})`;
+    $('m-bar').style.transform = `scaleX(${total ? paid / total : 1})`;
   };
-  m.addEventListener('input', calc);
+  m.addEventListener('input', () => { cancelAnimationFrame(counting); part = 1; calc(); });
+  const res = document.querySelector('.res');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && res.getBoundingClientRect().top > innerHeight) {
+    part = 0;
+    new IntersectionObserver((list, io) => {
+      if(!list.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      if(part) return;
+      let start;
+      const step = now => {
+        start ??= now;
+        const t = Math.min((now - start) / 1500, 1);
+        part = 1 - (1 - t) ** 3;
+        calc();
+        if(t < 1) counting = requestAnimationFrame(step);
+      };
+      counting = requestAnimationFrame(step);
+    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(res);
+  }
   calc();
 
   // Zurück aus einem Rechner: dort kann die Sprache gewechselt worden sein

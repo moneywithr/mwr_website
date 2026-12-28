@@ -167,6 +167,8 @@ a.card:active,.btn:active{transform:scale(.975); transition-duration:.08s;}
 /* Letzte Karte bei ungerader Anzahl: volle Breite, Grafik neben dem Text */
 .grid li:last-child:nth-child(odd){grid-column:1/-1;}
 .grid li:last-child:nth-child(odd) .tool{display:grid; grid-template-columns:96px 1fr; column-gap:18px; align-items:center;}
+.grid li:last-child:nth-child(odd) .duel{display:flex; justify-content:space-between; gap:14px;}
+.vs{display:inline-grid; vertical-align:middle; place-items:center; width:30px; height:30px; margin:0 5px; border-radius:50%; background:var(--lime); color:#121601; font-size:12px; font-style:normal; font-weight:700; line-height:1;}
 .grid li:last-child:nth-child(odd) .art{grid-row:1/3; margin:0;} .grid li:last-child:nth-child(odd) b{align-self:end;} .grid li:last-child:nth-child(odd) small{align-self:start;}
 .art{width:96px; height:64px; margin-bottom:12px; overflow:visible;}
 .wave{transform-origin:62px 8px; animation:wave 2.6s ease-in-out 2;}
@@ -202,8 +204,8 @@ mark{color:inherit; font-weight:700; background:linear-gradient(to top,transpare
 .smart{padding:20px 16px 16px; border-radius:var(--r-in); background:#000; color:#fff;}
 .smart-top{gap:12px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between;}
 .smart img{margin:0;}
-.smart p{display:flex; align-items:center; gap:8px; margin:0 0 14px; font-weight:600;}
-.smart p svg{width:20px; height:20px; fill:var(--lime);}
+.smart p{display:flex; align-items:center; gap:7px; margin:0 0 14px; font-size:14px; font-weight:600;}
+.smart p svg{flex:none; width:16px; height:16px; fill:var(--lime);}
 .smart .btn .go{opacity:1;}
 .tabs3 .smart .btn{position:relative; width:max-content; min-height:44px; padding:4px 18px; gap:10px; font-size:16px;} .smart .btn .go{flex-basis:15px; width:15px; height:15px;}
 .smart.c24{padding-top:16px;} .smart.c24 .smart-top{margin-bottom:12px;} .smart.c24 img{width:auto; height:44px; margin:0; filter:brightness(0) invert(1);}
