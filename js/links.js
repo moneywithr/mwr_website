@@ -9,6 +9,18 @@
   }), { threshold: .3 });
   document.querySelectorAll('[data-in]').forEach(el => seen.observe(el));
 
+  // Followerzahl zählt einmal kurz hoch; Breite vorher festhalten, damit nichts springt
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, start = performance.now();
+    el.style.minWidth = el.offsetWidth + 'px';
+    const step = now => {
+      const t = Math.min((now - start) / 900, 1);
+      el.textContent = (end * (1 - Math.pow(1 - t, 3))).toFixed(1) + 'K';
+      if(t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+
   // Gleiche Formel wie js/investment-calculator.js: Monatszins 1,07^(1/12) - 1, Rate am Monatsanfang
   const YEARS = 20, i = Math.pow(1.07, 1 / 12) - 1, n = YEARS * 12;
   const factor = (Math.pow(1 + i, n) - 1) / i * (1 + i);
