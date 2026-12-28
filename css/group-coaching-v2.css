@@ -734,14 +734,6 @@ body.gcl-page main{background:var(--cn-bg);}
 /* v15/16: Geldschein, der von rechts abbrennt (Glut, Brandfleck, Flammen, Rauch) */
 .cn-infl label #cn-infl-when b{min-width:0; display:inline; color:var(--cn-lime-ink);}
 .cn-bn{direction:ltr; display:block; width:min(340px,100%); height:auto; margin:0 auto; overflow:visible;}
-.cn-bn-frame{fill:none; stroke:#CBEBD6; stroke-width:1.4; opacity:.8;}
-.cn-bn-frame2{fill:none; stroke:#CBEBD6; stroke-width:.8; stroke-dasharray:1.5 2.5; opacity:.6;}
-.cn-bn-seal{fill:#2F6648; stroke:#CBEBD6; stroke-width:1.4;}
-.cn-bn-seal-in{fill:none; stroke:#CBEBD6; stroke-width:.8; opacity:.5;}
-.cn-bn-sign{font:700 58px 'IBM Plex Sans',system-ui,sans-serif; fill:#EEF8F1;}
-.cn-bn-corner{font:700 20px 'IBM Plex Sans',system-ui,sans-serif; fill:#EEF8F1;}
-.cn-bn-serial{font:600 10px 'IBM Plex Sans',system-ui,sans-serif; fill:#CBEBD6; letter-spacing:.08em; opacity:.85;}
-.cn-bn-lines{stroke:#CBEBD6; stroke-width:2; stroke-linecap:round; opacity:.45;}
 .cn-bn-ember{fill:none; stroke:#FF8A1F; stroke-width:6; stroke-linejoin:round; filter:url(#cn-bn-glow); opacity:.9;}
 .cn-bn-ember2{fill:none; stroke:#FFD27A; stroke-width:1.6; stroke-linejoin:round;}
 
@@ -993,5 +985,6 @@ details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
 }
 
 /* Brennender Schein: Canvas mit Feuer liegt über dem SVG und ragt seitlich in den Kartenrand */
-.cn-infl-stage{isolation:isolate; padding:26px 0 0;}
+.cn-infl-stage{isolation:isolate; padding:26px 0 14px;}
 .cn-bn-canvas{position:absolute; top:0; left:-20px; width:calc(100% + 40px); height:100%; pointer-events:none;}
+.cn-bn-t{font-family:'IBM Plex Sans',system-ui,sans-serif; font-weight:700;}

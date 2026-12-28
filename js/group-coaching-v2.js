@@ -443,6 +443,25 @@
       '  vec2 s=vec2(edgeX(y0)+4.+(r2-.35)*44.*ph+6.*sin(ph*9.+r1*20.),y0-(70.+90.*r2)*ph);',
       '  float g=length((p-s)*vec2(1.,.75)),b=(1.-ph)*smoothstep(0.,.06,ph)*(.6+.4*sin(uT*20.+fk*3.));',
       '  float a=clamp(smoothstep(1.5,.2,g)+.25*exp(-g*g/9.),0.,1.)*b;c=over(c,vec4(vec3(.98,.42,.04)*a,a));}',
+      // 5) Ascheflocken: lösen sich von der Brandkante, taumeln und fallen
+      ' for(int k=0;k<16;k++){float fk=float(k),sd=hash(vec2(fk,3.9));float sT=uT*(.17+.13*sd)+sd*7.;float ph=fract(sT),id=floor(sT);',
+      '  float r1=hash(vec2(fk+id,2.3)),r2=hash(vec2(fk*1.7+id,6.1));float y0=62.+140.*r1;',
+      '  vec2 s=vec2(edgeX(y0)+3.+(2.+20.*r2)*ph+(3.+5.*r2)*sin(ph*(7.+6.*r1)+r2*6.),mix(y0,237.,pow(ph,1.35)));',
+      '  vec2 e=p-s;if(dot(e,e)<36.){float an=ph*(8.+9.*r2)+r1*6.,ca=cos(an),sa=sin(an);e=mat2(ca,-sa,sa,ca)*e;',
+      '   e.y/=.35+.6*abs(sin(ph*(11.+8.*r1)));', // Taumeln: mal flach, mal breit
+      '   float rad=1.3+2.1*r2,g=length(e)+(noise(e*1.1+fk*5.)-.5)*1.9;',
+      '   float a=smoothstep(rad+.5,rad-.4,g)*smoothstep(0.,.05,ph)*smoothstep(1.,.9,ph);',
+      '   vec3 col=mix(vec3(.09,.085,.08),vec3(.50,.49,.48),r1*.7+.3*noise(e*1.6+fk));',
+      '   col=mix(col,vec3(1.,.42,.06),smoothstep(.22,0.,ph)*smoothstep(rad*.3,rad,g));', // Rand glüht anfangs
+      '   c=over(c,vec4(col*a,a));}}',
+      // 6) Aschehäufchen am Boden, wächst mit dem verbrannten Teil
+      ' float x0=edgeX(210.)-4.,x1=338.,u=(p.x-x0)/max(x1-x0,1.);',
+      ' float ht=(2.5+8.*clamp((330.-uX)/170.,0.,1.))*pow(max(4.*u*(1.-u),0.),.6)*(.55+.9*fbm(vec2(p.x*.11,2.)))+1.6*(noise(vec2(p.x*.7,1.))-.4);',
+      ' float pa=step(0.,u)*step(u,1.)*smoothstep(0.,1.2,ht-(239.-p.y))*smoothstep(240.5,239.,p.y);',
+      ' float gr=noise(p*vec2(.9,1.3)),deep=clamp((239.-p.y)/max(ht,1.),0.,1.);',
+      ' vec3 pc=mix(vec3(.13,.125,.12),vec3(.62,.61,.60),gr*.65+.3*deep);',
+      ' pc=mix(pc,vec3(1.,.40,.05),smoothstep(.80,.95,noise(p*.55+vec2(0.,uT*.25)))*.5);',
+      ' c=over(c,vec4(pc*pa,pa));',
       ' gl_FragColor=c;}'
     ].join('\n');
 
