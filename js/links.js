@@ -1,4 +1,4 @@
-// /links/: Sprache, Mini-Rechner, Einblendungen und Daruma. Ohne JavaScript bleiben alle Links nutzbar.
+// /links/: Sprache, Mini-Rechner und Einblendungen. Ohne JavaScript bleiben alle Links nutzbar.
 {
   const $ = id => document.getElementById(id);
   document.documentElement.classList.add('js');
@@ -6,9 +6,7 @@
   // Sprache: Arabisch steht im HTML, Deutsch und Englisch hier. Die Wahl teilt sich die Seite mit den Rechnern (mwr_lang)
   const TXT = {
     ar: {
-      done: 'صار عندك هدف! هلق احسب قديش لازم تستثمر كل شهر لتلوّن العين التانية.',
       rate: 'يورو بالشهر',
-      eye: 'لوّن عين الداروما',
       legal: 'معلومات قانونية',
       photo: 'رامي الحسن قدّام حيط من دمى الداروما الحمرا'
     },
@@ -76,13 +74,8 @@
       i3D: 'Übernimmt Anwalts- und Gerichtskosten',
       terms: 'Lies Bedingungen und Leistungen genau, bevor du unterschreibst.',
       note: '<b>Werbung:</b> Wenn du dich über diese Links anmeldest, bekomme ich eventuell eine Provision. <mark>Für dich ändert sich dadurch überhaupt nichts.</mark>',
-      goal: 'Was ist dein finanzielles Ziel?',
-      goalD: 'Das ist ein Daruma aus Japan. Setzt du dir ein Ziel, malst du ein Auge aus. Erreichst du es, das zweite. Tipp ihn an.',
-      goalGo: 'Weg berechnen',
       rights: 'Alle Rechte vorbehalten.',
-      done: 'Dein Ziel steht! Rechne jetzt aus, wie viel du monatlich investieren musst, um das zweite Auge auszumalen.',
       rate: 'Euro pro Monat',
-      eye: 'Auge des Daruma ausmalen',
       legal: 'Rechtliches',
       photo: 'Rami Alhasan vor einer Wand aus roten Daruma-Figuren'
     },
@@ -150,20 +143,15 @@
       i3D: 'Covers lawyer and court costs',
       terms: 'Read the terms and cover carefully before you sign.',
       note: '<b>Ad:</b> I may earn a commission if you sign up through these links. <mark>Nothing at all changes for you.</mark>',
-      goal: 'What is your money goal?',
-      goalD: 'This is a daruma from Japan. You paint one eye when you set a goal, and the other when you reach it. Tap it.',
-      goalGo: 'Plan your path',
       rights: 'All rights reserved.',
-      done: 'You have a goal! Now work out how much to invest each month to paint the second eye.',
       rate: 'euros per month',
-      eye: 'Paint the eye of the daruma',
       legal: 'Legal',
       photo: 'Rami Alhasan in front of a wall of red daruma dolls'
     }
   };
   const nodes = [...document.querySelectorAll('[data-t]')];
   nodes.forEach(el => { TXT.ar[el.dataset.t] = el.innerHTML; });
-  const daruma = $('daruma'), m = $('m');
+  const m = $('m');
   let lang = 'ar';
   const langBox = document.querySelector('.lang');
   const saved = () => { try{ return localStorage.getItem('mwr_lang'); } catch(e){ return null; } };
@@ -174,8 +162,6 @@
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     nodes.forEach(el => { el.innerHTML = t[el.dataset.t]; });
-    if(daruma.getAttribute('aria-pressed') === 'true') $('goal-text').textContent = t.done;
-    daruma.setAttribute('aria-label', t.eye);
     document.querySelector('footer nav').setAttribute('aria-label', t.legal);
     document.querySelector('.photo').alt = t.photo;
     langBox.querySelectorAll('button').forEach(b => {
@@ -223,11 +209,4 @@
   setLang(saved());
 
   $('year').textContent = new Date().getFullYear();
-
-  daruma.addEventListener('click', e => {
-    const b = e.currentTarget;
-    if(b.getAttribute('aria-pressed') === 'true') return;
-    b.setAttribute('aria-pressed', 'true');
-    $('goal-text').textContent = TXT[lang].done;
-  });
 }
