@@ -1,0 +1,182 @@
+// Handy-Bedienung für die Rechner unter /links/... Rechnet selbst nichts:
+// baut nur die Eingaben um und spiegelt das Ergebnis in die Leiste unten.
+// Muss NACH common.js und VOR dem jeweiligen *-calculator.js laden.
+(function(){
+  const TXT = {
+    ar: { back:'كل الأدوات', about:'كيف بتشتغل؟', others:'أدوات تانية', costs:'غيّر الرسوم', overlap:'نسبة التداخل', years:'لحتى توصل للحرية المالية', go:'شوف التفاصيل', plus:'زيد', minus:'نقّص', hint:'شرح' },
+    de: { back:'Alle Tools', about:'So funktioniert es', others:'Weitere Tools', costs:'Gebühren anpassen', overlap:'Überschneidung', years:'Bis zur finanziellen Freiheit', go:'Details ansehen', plus:'Erhöhen', minus:'Verringern', hint:'Erklärung' },
+    en: { back:'All tools', about:'How it works', others:'More tools', costs:'Adjust fees', overlap:'Overlap', years:'Until financial freedom', go:'See details', plus:'Increase', minus:'Decrease', hint:'Explanation' }
+  };
+  const $ = id => document.getElementById(id);
+  const tx = k => (TXT[window.Site.state.lang] || TXT.ar)[k];
+
+  // Diagramm in Handy-Breite zeichnen, damit die Beschriftung lesbar bleibt
+  window.MWR_CHART_W = Math.max(270, Math.min(document.documentElement.clientWidth, 560) - 90);
+  window.MWR_CHART_H = 280;
+
+  function texts(){
+    document.querySelectorAll('[data-lt]').forEach(el=>{ el.textContent = tx(el.dataset.lt); });
+    document.querySelectorAll('[data-lt-aria]').forEach(el=> el.setAttribute('aria-label', tx(el.dataset.ltAria)));
+  }
+
+  function pressable(el, fn){
+    el.addEventListener('keydown', e=>{
+      if(e.target !== el || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault(); fn();
+    });
+  }
+
+  function steppers(){
+    document.querySelectorAll('.lt input[data-num]:not(.inline-num-input)').forEach(input=>{
+      const box = document.createElement('div');
+      box.className = 'lt-step';
+      input.parentNode.insertBefore(box, input);
+      const step = parseFloat(input.getAttribute('step')) || 1;
+      const min = parseFloat(input.getAttribute('min')), max = parseFloat(input.getAttribute('max'));
+      const btn = dir=>{
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = dir > 0 ? '+' : '−';
+        b.dataset.ltAria = dir > 0 ? 'plus' : 'minus';
+        b.addEventListener('click', ()=>{
+          let v = (parseFloat(input.value) || 0) + dir * step;
+          if(!isNaN(min)) v = Math.max(min, v);
+          if(!isNaN(max)) v = Math.min(max, v);
+          input.value = Math.round(v * 1000) / 1000;
+          input.dispatchEvent(new Event('input', { bubbles:true }));
+        });
+        return b;
+      };
+      box.append(btn(-1), input, btn(1));
+    });
+  }
+
+  function switches(){
+    document.querySelectorAll('.lt .switch-row').forEach(row=>{
+      const sw = row.querySelector('.switch');
+      if(!sw) return;
+      const label = row.querySelector('.label');
+      label.id = label.id || sw.id + '-label';
+      sw.setAttribute('role', 'switch');
+      sw.setAttribute('aria-labelledby', label.id);
+      sw.tabIndex = 0;
+      const sync = ()=> sw.setAttribute('aria-checked', sw.classList.contains('on'));
+      sync();
+      new MutationObserver(sync).observe(sw, { attributes:true, attributeFilter:['class'] });
+      row.addEventListener('click', e=>{ if(!sw.contains(e.target) && !e.target.closest('.info-tip')) sw.click(); });
+      pressable(sw, ()=> sw.click());
+    });
+  }
+
+  function segments(){
+    ['spar-target-select', 'fire-target-select'].forEach(id=>{
+      const el = $(id);
+      if(!el) return;
+      el.classList.add('lt-seg');
+      el.querySelectorAll('li').forEach(li=>{ li.tabIndex = 0; pressable(li, ()=> li.click()); });
+    });
+  }
+
+  function hints(){
+    document.querySelectorAll('.lt .info-tip').forEach(tip=>{
+      tip.setAttribute('role', 'button');
+      tip.setAttribute('aria-expanded', 'false');
+      tip.dataset.ltAria = 'hint';
+      const toggle = ()=>{
+        const row = tip.closest('.field-label, .switch-row');
+        const next = row.nextElementSibling;
+        if(next && next.classList.contains('lt-hint')){ next.remove(); tip.setAttribute('aria-expanded', 'false'); return; }
+        const p = document.createElement('p');
+        p.className = 'lt-hint';
+        p.textContent = tip.getAttribute('data-tip');
+        row.after(p);
+        tip.setAttribute('aria-expanded', 'true');
+      };
+      tip.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); toggle(); });
+      pressable(tip, toggle);
+    });
+  }
+
+  // Ausgabenplan: jede Gruppe ist eine Zeile mit ihrer Summe, nur die erste ist offen
+  function groups(){
+    const map = [['cat-fixed','spend-stat-fixed','#0E1514'], ['cat-variable','spend-stat-variable','#E4633C'],
+                 ['cat-save','spend-stat-shortterm','#DAFF00'], ['cat-invest','spend-stat-future','#55710A']];
+    map.forEach(([cls, statId, color], i)=>{
+      const title = document.querySelector('.lt .section-title.' + cls);
+      if(!title) return;
+      const block = title.parentNode, stat = $(statId);
+      block.classList.add('lt-acc');
+      const dot = document.createElement('i'), sum = document.createElement('span'), chev = document.createElement('i');
+      dot.className = 'lt-dot'; dot.style.background = color;
+      sum.className = 'lt-sum'; chev.className = 'lt-chev';
+      title.prepend(dot); title.append(sum, chev);
+      title.setAttribute('role', 'button'); title.tabIndex = 0;
+      const set = open=>{ block.classList.toggle('is-open', open); title.setAttribute('aria-expanded', open); };
+      set(i === 0);
+      const toggle = ()=> set(!block.classList.contains('is-open'));
+      title.addEventListener('click', toggle);
+      pressable(title, toggle);
+      const sync = ()=>{ sum.textContent = stat.textContent; };
+      new MutationObserver(sync).observe(stat, { childList:true, characterData:true, subtree:true });
+      sync();
+    });
+  }
+
+  // Kostenvergleich: die Gebühren haben sinnvolle Startwerte, also eingeklappt
+  function costs(){
+    const cards = document.querySelector('.lt .product-cards');
+    if(!cards) return;
+    const panel = cards.parentNode;
+    const d = document.createElement('details');
+    d.className = 'lt-more';
+    d.innerHTML = '<summary><span data-lt="costs"></span><i class="lt-chev"></i></summary>';
+    while(panel.firstChild) d.appendChild(panel.firstChild);
+    panel.appendChild(d);
+  }
+
+  function live(){
+    const results = document.querySelector('.lt .results');
+    const pick = ()=>{
+      if($('stat-result')) return [$('tag-result'), $('stat-result')];
+      if($('spend-stat-unallocated')) return [$('spend-stat-unallocated').previousElementSibling, $('spend-stat-unallocated')];
+      if($('r-diff')) return [$('k-diff'), $('r-diff')];
+      if($('overlap-gauge-pct')) return [null, $('overlap-gauge-pct')];
+      const years = $('fire-main-years');
+      if(!years) return null;
+      return years.style.display === 'none'
+        ? [$('fire-stat-payments-label'), $('fire-stat-payments')]
+        : [null, $('fire-stat-years-to')];
+    };
+    if(!results || !pick()) return;
+    const bar = document.createElement('button');
+    bar.type = 'button'; bar.className = 'lt-live';
+    bar.innerHTML = '<span class="lt-live-k"></span><span class="lt-live-v"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+    document.body.appendChild(bar);
+    const k = bar.children[0], v = bar.children[1];
+    const sync = ()=>{
+      const [label, value] = pick();
+      k.textContent = label ? label.textContent : tx($('fire-main-years') ? 'years' : 'overlap');
+      v.textContent = value.textContent;
+      v.classList.toggle('negative', value.classList.contains('negative'));
+    };
+    new MutationObserver(sync).observe(results, { childList:true, characterData:true, subtree:true, attributes:true, attributeFilter:['style', 'class'] });
+    document.addEventListener('mwr:langchange', sync);
+    sync();
+    const box = ()=> pick()[1].closest('.panel, .stat-card');
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    bar.addEventListener('click', ()=> box().scrollIntoView({ block:'center', behavior: calm ? 'auto' : 'smooth' }));
+    // Nur zeigen, solange das echte Ergebnis noch weiter unten liegt
+    const place = ()=> bar.classList.toggle('is-off', box().getBoundingClientRect().top < innerHeight - 90);
+    addEventListener('scroll', place, { passive:true });
+    addEventListener('resize', place);
+    new ResizeObserver(place).observe(document.body);
+    place();
+  }
+
+  groups(); costs(); steppers(); switches(); segments(); hints();
+  document.addEventListener('DOMContentLoaded', ()=>{ texts(); live(); });
+  document.addEventListener('mwr:langchange', ()=>{
+    texts();
+    document.querySelectorAll('.lt-hint').forEach(p=> p.remove());
+    document.querySelectorAll('.lt .info-tip').forEach(tip=> tip.setAttribute('aria-expanded', 'false'));
+  });
+})();

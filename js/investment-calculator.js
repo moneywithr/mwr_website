@@ -164,7 +164,7 @@
 
   function drawChart(res){
     lastSeries = res;
-    const H = 360, padL = 56, padT = 20, padR = 20, padB = 34;
+    const H = window.MWR_CHART_H || 360, padL = 56, padT = 20, padR = 20, padB = 34;
     const n = res.snapshots.length; // enthält auch Jahr 0 (Startpunkt)
     const m = n - 1; // Anzahl gezeichneter Balken (Jahr 1..n-1, Jahr 0 wird nicht als eigener Balken gezeigt)
     const maxV = Math.max(...res.snapshots) * 1.08 || 1; // Fallback verhindert Division durch 0, wenn nie eingezahlt wird
@@ -174,7 +174,7 @@
     const monoFont = window.Site.state.lang === 'ar' ? "'IBM Plex Mono','IBM Plex Sans Arabic',sans-serif" : "'IBM Plex Mono',monospace";
     const sansFont = window.Site.state.lang === 'ar' ? "'IBM Plex Sans','IBM Plex Sans Arabic',sans-serif" : "'IBM Plex Sans',sans-serif";
 
-    const W = 860;
+    const W = window.MWR_CHART_W || 860; // schmaler auf den Handy-Seiten unter /links/
     const { y, innerW, innerH } = window.ChartHelpers.scales({ padL, padT, padR, padB, W, H, n, maxV });
     const steps = 4;
     const grid = window.ChartHelpers.gridLines({ padL, padT, W, padR, maxV, steps, monoFont, y, fmtCompact });
