@@ -652,17 +652,6 @@ body.gcl-page main{background:var(--cn-bg);}
 
 
 /* Vergleich: جربت / هون */
-.cn-vs{display:grid; gap:14px; margin-top:8px;}
-.cn-vs-row{display:grid; grid-template-columns:minmax(0,1fr); border-radius:var(--cn-radius-md); overflow:hidden; border:1px solid var(--cn-border); background:var(--cn-bg);}
-.cn-vs-before, .cn-vs-after{padding:16px 18px; line-height:1.7;}
-.cn-vs-before b{display:block; font-size:var(--cn-fs); margin-bottom:2px;}
-.cn-vs-before p{color:var(--cn-muted); font-size:var(--cn-fs);}
-.cn-vs-after{background:var(--cn-ink); color:var(--cn-bg); font-weight:600;}
-.cn-vs-tag{display:inline-flex; align-items:center; gap:6px; font-size:var(--cn-fs-sm); font-weight:700; margin-bottom:6px;}
-.cn-vs-tag svg{width:16px; height:16px; padding:2px; border-radius:5px;}
-.cn-vs-before .cn-vs-tag{color:#B3261E;} .cn-vs-before .cn-vs-tag svg{background:#FBE9E7;}
-.cn-vs-after .cn-vs-tag{color:var(--cn-accent);} .cn-vs-after .cn-vs-tag svg{background:rgba(218,255,0,.16);}
-@media (min-width:760px){ .cn-vs-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .cn-vs-before,.cn-vs-after{padding:22px 24px;} }
 .cn-vs-foot{margin-top:clamp(32px,4.5vw,48px);}
 .cn-how-title{margin:0 0 14px; font-size:var(--cn-fs-lg); font-weight:700; line-height:1.4;}
 .cn-how{list-style:none; margin:0; padding:0; display:grid; gap:10px;}
@@ -671,7 +660,6 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-section .cn-how p{margin:0; line-height:1.75;}
 .cn-section .cn-how-end{margin-top:22px; font-size:var(--cn-fs); line-height:1.8;}
 .cn-how-end b{display:block;}
-.cn-section .cn-vs p + p{margin-top:0;}
 
 /* Passt / passt nicht: gleiche neutrale Box, nur Icons grün/rot */
 .cn-fit-yes, .cn-fit-no{background:var(--cn-bg); border-color:var(--cn-border);}
@@ -739,7 +727,7 @@ body.gcl-page main{background:var(--cn-bg);}
 
 /* v16: feine Schatten hinter Boxen, wirkt hochwertiger */
 :root{--cn-shadow-soft:0 1px 2px rgba(14,21,20,.04),0 10px 28px -16px rgba(14,21,20,.18);}
-.cn-pains, .cn-infl, .cn-pension, .cn-vs-row, .cn-fit-col, .cn-faq details, .cn-email, .cn-details{box-shadow:var(--cn-shadow-soft);}
+.cn-pains, .cn-infl, .cn-pension, .cn-fit-col, .cn-faq details, .cn-email, .cn-details{box-shadow:var(--cn-shadow-soft);}
 .cn-pension-note b{color:var(--cn-text); font-weight:800;}
 .cn-pension-note b.cn-warn{color:#B3261E;}
 /* v17: Feuer realistischer: verkohlte Kante, Funken, Ascheflocken, Aschehaufen */
@@ -885,7 +873,6 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
 }
 
 /* Vergleich: Überschrift auch in der "هون"-Hälfte */
-.cn-vs-after b{display:block; font-size:var(--cn-fs); margin-bottom:2px; color:var(--cn-accent);}
 
 /* Bewertungen: ein hervorgehobener Satz über dem gekürzten Text */
 .cn-review{height:auto; min-height:300px; justify-content:flex-start; gap:12px;}
@@ -961,7 +948,7 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
 /* Alle hellen Abschnitte gleich grau, damit weiße Karten sich ohne Rahmen abheben */
 .cn-section.cn-tinted{background:var(--cn-bg);}
 .cn-section:not(.cn-dark){border-color:transparent;}
-.cn-pains, .cn-fit-col, .cn-infl, .cn-pension, .cn-vs-row, ul.cn-how li, .cn-how-body,
+.cn-pains, .cn-fit-col, .cn-infl, .cn-pension, ul.cn-how li, .cn-how-body,
 .cn-card, .cn-tinted .cn-card, .cn-price-card, .cn-details, .cn-email, .cn-about-stats,
 .cn-faq details, .cn-tinted .cn-faq details, .cn-faq details[open]{
   background:var(--cn-surface); border:0; border-radius:var(--cn-radius-md); box-shadow:var(--cn-card-shadow);
@@ -979,8 +966,8 @@ details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
 /* Keine Box in der Box: der graue Behälter fällt weg, die Karten bekommen die volle Breite */
 .cn-lux{padding:0; border:0; background:none; border-radius:0;}
 @media (hover:hover) and (pointer:fine){
-  .cn-card, .cn-faq details, .cn-fit-col, .cn-vs-row, details.cn-how summary, .cn-row-nav .cn-dialog-btn{transition:box-shadow 300ms ease-out, transform 300ms ease-out;}
-  .cn-card:hover, .cn-tinted .cn-card:hover, .cn-faq details:hover, .cn-fit-col:hover, .cn-vs-row:hover, details.cn-how summary:hover, .cn-row-nav .cn-dialog-btn:hover{box-shadow:var(--cn-card-shadow-hover);}
+  .cn-card, .cn-faq details, .cn-fit-col, details.cn-how summary, .cn-row-nav .cn-dialog-btn{transition:box-shadow 300ms ease-out, transform 300ms ease-out;}
+  .cn-card:hover, .cn-tinted .cn-card:hover, .cn-faq details:hover, .cn-fit-col:hover, details.cn-how summary:hover, .cn-row-nav .cn-dialog-btn:hover{box-shadow:var(--cn-card-shadow-hover);}
   .cn-card:hover{transform:none;}
 }
 
@@ -1052,13 +1039,6 @@ details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
 }
 .cn-sessions .cn-meta .cn-sep:first-child{display:none;}
 
-/* Vergleich: auf dem Handy seitlich wischen statt drei hohe Karten untereinander */
-@media (max-width:759.98px){
-  .cn-vs{display:flex; gap:12px; margin-inline:calc(var(--cn-gutter) * -1); padding:4px var(--cn-gutter) 20px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--cn-gutter); scrollbar-width:none;}
-  .cn-vs::-webkit-scrollbar{display:none;}
-  .cn-vs-row{flex:0 0 86%; grid-template-rows:auto 1fr; scroll-snap-align:start;}
-  .cn-vs-foot{margin-top:20px;}
-}
 
 /* Abschluss: zwei Wege */
 .cn-choice{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px; max-width:var(--cn-measure);}
@@ -1084,9 +1064,17 @@ details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
   .cn-more summary::after{content:""; width:10px; height:10px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); transition:transform 200ms var(--cn-ease);}
   .cn-more[open] summary::after{transform:translateY(3px) rotate(-135deg);}
 }
-/* Passt / passt nicht: auf dem Handy wischen, die zweite Karte schaut hervor */
-@media (max-width:759.98px){
-  .cn-fit{display:flex; gap:12px; margin-inline:calc(var(--cn-gutter) * -1); padding:4px var(--cn-gutter) 20px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--cn-gutter); scrollbar-width:none;}
-  .cn-fit::-webkit-scrollbar{display:none;}
-  .cn-fit-col{flex:0 0 84%; padding:20px; scroll-snap-align:start;}
-}
+
+/* Vergleich: eine Tabelle, alles auf einen Blick, Zeilen immer gleich hoch */
+.cn-duel{width:100%; max-width:860px; margin-top:20px; table-layout:fixed; border-collapse:separate; border-spacing:0; border-radius:var(--cn-radius-md); overflow:hidden; background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
+.cn-duel th, .cn-duel td{width:50%; padding:14px; text-align:start; vertical-align:top;}
+.cn-duel th{padding-block:14px 10px; font-size:var(--cn-fs); font-weight:700; color:#B3261E;}
+.cn-duel th svg{width:20px; height:20px; padding:3px; margin-inline-end:8px; border-radius:6px; vertical-align:-.25em; background:#FBE9E7;}
+.cn-duel th + th svg{background:rgba(218,255,0,.16);}
+.cn-duel td{border-top:1px solid var(--cn-border); line-height:1.6;}
+.cn-duel b{display:block; font-weight:700; line-height:1.5;}
+.cn-duel span{display:block; margin-top:4px; font-size:var(--cn-fs-sm); color:var(--cn-muted);}
+.cn-duel th + th, .cn-duel td + td{background:var(--cn-text); color:var(--cn-accent);}
+.cn-duel td + td{border-top-color:rgba(251,251,250,.16);}
+.cn-duel td + td span{color:rgba(251,251,250,.84);}
+@media (min-width:760px){ .cn-duel th, .cn-duel td{padding-inline:26px;} .cn-duel td{padding-block:20px;} }
