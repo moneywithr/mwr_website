@@ -234,7 +234,7 @@
   const ask = () => { wait ||= requestAnimationFrame(progress); };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
-  new ResizeObserver(ask).observe(document.body);
+  new ResizeObserver(ask).observe(document.body, { box: 'border-box' });   // samt Innenabstand: den setzt die Zustimmungskarte
 
   // Grafiken in den Produktkarten starten erst, wenn man sie sieht
   const seen = new IntersectionObserver(list => list.forEach(e => {
