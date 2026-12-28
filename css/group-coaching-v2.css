@@ -942,3 +942,29 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
 /* Logo-Links: Tippfläche mind. 44 px hoch, ohne das Layout zu verschieben */
 .top-banner .brand-name{padding-block:0; margin-block:-13px; min-height:44px; align-items:center;}
 .cn-footer .brand-name{min-height:44px; margin-block:-11px; align-items:center;}
+
+/* =====================================================================
+   Handy-Feinschliff
+   ===================================================================== */
+/* E-Mail-Formular ist vorerst Ziel der Kauf-Buttons */
+#notify{scroll-margin-top:24px;}
+/* Formularfehler: roter Rahmen am betroffenen Feld */
+.cn-input[aria-invalid="true"]{border-color:#B3261E; box-shadow:0 0 0 1px #B3261E;}
+.cn-input[aria-invalid="true"]:focus-visible{outline-color:#B3261E;}
+.cn-consent input[aria-invalid="true"]::before{border-color:#B3261E;}
+.cn-consent input[aria-invalid="true"]:focus-visible::before{outline-color:#B3261E;}
+/* Textlinks: Tippfläche 44 px hoch, Layout bleibt gleich */
+.cn-faq-ask a{display:inline-block; padding-block:10px; margin-block:-10px;}
+.cn-consent a{padding-block:4px 18px;}
+/* Weniger Leerraum, damit die Seite kürzer wird */
+@media (max-width:767.98px){
+  :root{--cn-section-y:44px;}
+  .cn-review{min-height:0;}
+  .cn-section .cn-price-sub{margin-top:0;}
+  .cn-sessions li{padding:20px;}
+  .cn-session-n{margin-bottom:10px;}
+  .cn-about-visual{margin-bottom:28px;}
+  .cn-about{gap:28px;}
+  .cn-faq summary{padding-block:14px;}
+  .cn-final{padding-block:30px;}
+}
