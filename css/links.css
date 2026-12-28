@@ -172,6 +172,9 @@ mark{color:inherit; font-weight:700; background:linear-gradient(to top,transpare
 .lines{margin-top:6px;}
 .line{display:flex; align-items:center; gap:12px; min-height:54px; padding:8px 6px; border-radius:var(--r-in);}
 .line b{font-weight:600;}
+.art3{flex:0 0 40px; width:40px; height:40px; overflow:visible;}
+.tip{margin:12px 4px 0; font-size:15px; line-height:1.7; color:#3C4644;}
+.tip b{display:inline-block; color:var(--ink);}
 .line:focus-visible{outline-offset:-4px;}
 
 /* Daruma */
