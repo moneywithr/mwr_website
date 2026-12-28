@@ -349,71 +349,167 @@
 
   // ---------- 9) Inflation: 100-€-Schein brennt ab (2,5 % p. a. angenommen) ----------
   // Verbrannter Anteil = verlorene Kaufkraft. Die Brandkante läuft von rechts nach links.
+  // Feuer, Glut, Rauch und Funken zeichnet ein WebGL-Shader auf ein Canvas über dem Schein.
+  // Läuft nur, solange der Schein im Bild ist; bei reduzierter Bewegung ein Standbild;
+  // ohne WebGL bleiben Brandkante und Glut aus dem SVG.
   (function(){
     var r = document.getElementById('cn-infl-range');
     if(!r) return;
     var whenEl = document.getElementById('cn-infl-when'), vEl = document.getElementById('cn-infl-val');
     var lEl = document.getElementById('cn-infl-loss');
+    var svg = document.getElementById('cn-infl-bn'), stage = svg.parentNode;
     var cut = document.getElementById('cn-bn-cut'), scorch = document.getElementById('cn-bn-scorch');
     var grad = document.getElementById('cn-bn-scorch-g');
     var ember = document.getElementById('cn-bn-ember'), ember2 = document.getElementById('cn-bn-ember2');
-    var fx = document.getElementById('cn-bn-fx'), bits = document.getElementById('cn-bn-bits');
-    var ash = document.getElementById('cn-bn-ash'), charEl = document.getElementById('cn-bn-char');
-    var NS = 'http://www.w3.org/2000/svg';
-    // feste, unregelmäßige Brandkante (gleich bei jedem Aufruf, damit sie nicht springt)
-    var JAG = [0,-8,5,-12,2,-6,9,-4,6,-10,3,-7,8,-3,0];
-    // Flammen (steigen nach oben) und Rauch, einmal gebaut, dann nur verschoben
-    var FL = [];
-    for(var f = 0; f < 4; f++){
-      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'cn-bn-fl');
-      var w = document.createElementNS(NS, 'g'); w.setAttribute('class', 'cn-bn-fl-in'); w.style.animationDelay = (-f * 0.23) + 's'; w.style.animationDuration = (0.55 + f * 0.09) + 's';
-      var o = document.createElementNS(NS, 'path'); o.setAttribute('d', 'M0 0C-12 -5 -12 -20 -4 -34C-3 -24 3 -22 2 -40C10 -28 14 -14 10 -4C8 -1 4 1 0 0Z'); o.setAttribute('fill', 'url(#cn-bn-fire)');
-      var c = document.createElementNS(NS, 'path'); c.setAttribute('d', 'M0 0C-5 -3 -5 -10 -1 -17C0 -11 4 -9 3 -4C3 -2 2 0 0 0Z'); c.setAttribute('fill', '#FFF4C4'); c.setAttribute('opacity', '.9');
-      w.append(o, c); g.append(w); fx.appendChild(g);
-      FL.push(g);
+
+    // Brandkante in SVG-Koordinaten. Muss mit edgeX() im Shader übereinstimmen.
+    function edgeX(y, x){
+      return x + (y - 130) * 0.16 + 5 * Math.sin(y * 0.047 + x * 0.05) + 2.8 * Math.sin(y * 0.13 + 2 - x * 0.08)
+        + 1.6 * Math.sin(y * 0.33 + x * 0.11) + 0.9 * Math.sin(y * 0.81 + 1);
     }
-    // Rauch, Funken und Ascheflocken: hängen an der Brandkante, Animation per CSS
-    var BITS = [];
-    function bit(tag, cls, attrs, delay, k){
-      var el = document.createElementNS(NS, tag); el.setAttribute('class', cls);
-      for(var a in attrs) el.setAttribute(a, attrs[a]);
-      el.style.animationDelay = delay + 's';
-      var holder = document.createElementNS(NS, 'g'); holder.appendChild(el); bits.appendChild(holder);
-      BITS.push({ g: holder, k: k });
+    function drawEdge(x){
+      var d = '';
+      for(var y = 50; y <= 210; y += 2) d += (d ? 'L' : 'M') + edgeX(y, x).toFixed(1) + ' ' + y;
+      cut.setAttribute('d', 'M0 0H' + edgeX(50, x).toFixed(1) + 'V50' + d.replace('M', 'L') + 'V230H0Z');
+      if(!gl){
+        scorch.setAttribute('x', (x - 50).toFixed(1)); scorch.setAttribute('width', '80');
+        grad.setAttribute('x1', (x - 50).toFixed(1)); grad.setAttribute('x2', (x + 12).toFixed(1));
+        ember.setAttribute('d', d); ember2.setAttribute('d', d);
+      }
     }
-    for(var q = 0; q < 3; q++) bit('circle', 'cn-bn-smoke', { r: 7 }, q * 0.8, 2 + q * 4);
-    for(q = 0; q < 6; q++) bit('circle', 'cn-bn-spark', { r: 1.3 }, q * 0.37, 1 + q * 2);
-    for(q = 0; q < 6; q++) bit('path', 'cn-bn-flake', { d: 'M0 0l3-1 2 2-1 3-3 0-2-2z' }, q * 0.55, 2 + q * 2);
-    function edge(x){
-      var pts = [], n = JAG.length - 1;
-      for(var i = 0; i <= n; i++) pts.push([x + JAG[i], 50 + 160 * i / n]);
-      return pts;
-    }
-    function line(e){ return e.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''); }
-    // brennt von rechts nach links (RTL: vom Anfang der Zeile her)
-    function draw(lost){
-      var on = lost > 0.005;
-      var x = 330 - 320 * lost;
-      var e = edge(x);
-      cut.setAttribute('d', on ? 'M0 0H' + e[0][0].toFixed(1) + 'V50' + line(e).replace(/^M/, 'L') + 'V230H0Z' : 'M0 0H340V230H0Z');
-      scorch.setAttribute('x', (x - 50).toFixed(1)); scorch.setAttribute('width', on ? '70' : '0');
-      grad.setAttribute('x1', (x - 50).toFixed(1)); grad.setAttribute('x2', (x + 12).toFixed(1));
-      ember.setAttribute('d', on ? line(e) : ''); ember2.setAttribute('d', on ? line(e) : '');
-      charEl.setAttribute('d', on ? line(e.map(function(p, i){ return [p[0] + 3 + (i % 3), p[1]]; })) : '');
-      // Aschehaufen unter dem verbrannten Teil, wächst mit
-      var h = 3 + 16 * lost, xa = Math.min(x + 6, 330);
-      ash.setAttribute('d', on ? 'M' + xa.toFixed(1) + ' 216C' + (xa + 10).toFixed(1) + ' ' + (216 - h).toFixed(1) + ' ' + (xa + 40).toFixed(1) + ' ' + (213 - h).toFixed(1) + ' ' + ((xa + 336) / 2).toFixed(1) + ' ' + (214 - h * .8).toFixed(1) + 'S338 210 338 216Z' : '');
-      BITS.forEach(function(b){
-        var p = e[b.k];
-        b.g.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
-        b.g.style.opacity = on ? 1 : 0;
+
+    var VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var FRAG = [
+      'precision highp float;',
+      'uniform vec2 uOff;uniform float uScale,uH,uX,uT,uHeat;',
+      'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+      'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
+      ' return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}',
+      'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}',
+      'float edgeX(float y){return uX+(y-130.)*.16+5.*sin(y*.047+uX*.05)+2.8*sin(y*.13+2.-uX*.08)+1.6*sin(y*.33+uX*.11)+.9*sin(y*.81+1.);}',
+      // vormultipliziertes "darüberlegen"
+      'vec4 over(vec4 d,vec4 s){return s+d*(1.-s.a);}',
+      // Flammenfarbe nach Hitze: dunkelrot, orange, gelb, fast weiß
+      'vec3 heat(float t){return clamp(vec3(1.9*t,1.55*t*t-.02,1.5*t*t*t*t-.12),0.,1.);}',
+      'void main(){',
+      ' vec2 p=vec2(gl_FragCoord.x,uH-gl_FragCoord.y)*uScale+uOff;', // SVG-Koordinaten, y nach unten
+      ' float yc=clamp(p.y,50.,210.),ex=edgeX(yc),d=p.x-ex;',
+      ' vec4 c=vec4(0.);',
+      // 1) Papier: Licht der Flammen, angesengter Rand, Kohle, Glut
+      ' float on=step(10.,p.x)*step(50.,p.y)*step(p.y,210.)*step(d,0.);',
+      ' float n=fbm(p*.09),m=fbm(p*.33+7.);',
+      ' float flick=.82+.18*noise(vec2(uT*7.,3.));',
+      ' c=over(c,vec4(1.,.45,.1,1.)*on*.34*exp(d/55.)*flick);',
+      ' float br=smoothstep(-34.-26.*n,-3.,d);',
+      ' c=over(c,vec4(vec3(.20,.095,.03)*(.7+.6*m),1.)*on*br*.88);',
+      ' float bl=smoothstep(-15.*n-6.,-2.-5.*m,d);',
+      ' c=over(c,vec4(vec3(.028,.02,.017)*(.6+m),1.)*on*bl);',
+      ' float crawl=fbm(p*.16+vec2(uT*.22,-uT*.3));',
+      ' float vein=on*smoothstep(-15.,-1.,d)*smoothstep(.10,.0,abs(crawl-.47))*smoothstep(.35,.7,m+.12);',
+      ' float rim=smoothstep(2.6,0.,abs(d+.6))*step(50.,p.y)*step(p.y,210.)*(.45+.9*noise(vec2(p.y*.22,uT*1.6)));',
+      ' float gl=clamp(vein*.8+rim,0.,1.);',
+      ' c=over(c,vec4(mix(vec3(.85,.14,.02),vec3(1.,.72,.28),gl)*gl,gl));',
+      // 2) Rauch
+      ' float up=50.-p.y;',
+      ' vec2 sp=vec2(p.x*.022+.35*sin(uT*.4+p.y*.02),p.y*.017+uT*.42);',
+      ' float sx=p.x-edgeX(50.)-6.-14.*sin(p.y*.025+uT*.7);',
+      ' float sm=smoothstep(.42,.85,fbm(sp+fbm(sp*1.7)))*exp(-sx*sx/900.)*smoothstep(130.,20.,p.y);',
+      ' c=over(c,vec4(vec3(.36,.35,.35),1.)*sm*.42);',
+      // 3) Flammen: Rauschen steigt auf, wird verzerrt und zur Spitze hin ausgedünnt
+      ' float h=(210.-yc)/160.;',                       // 0 unten, 1 oben am Schein
+      ' float top=clamp(up/(62.*uHeat),0.,1.);',
+      ' vec2 q=vec2(p.x*.034,p.y*.017+uT*1.25);',
+      ' float w1=fbm(q+vec2(0.,uT*.35)),w2=fbm(q*2.1+vec2(4.7,uT*1.1));',
+      ' float sway=(w1-.47)*(20.+34.*h+30.*top)+(w2-.47)*(9.+10.*h)+5.*sin(uT*1.7+p.y*.03)*(h*.4+top);',
+      ' float fx=d+sway-(3.+4.*h);',
+      ' float wid=(8.+18.*h)*uHeat*(1.-.5*top);',
+      ' float body=1.-abs(fx)/(fx<0.?wid*.8:wid*1.45);',
+      ' float tong=fbm(vec2(p.x*.075+w1*1.4,p.y*.028+uT*2.1));',
+      ' float gap=noise(vec2(p.y*.026+uT*1.05,uT*.35+9.));', // Lücken wandern nach oben
+      ' float f=max(body,-1.)*.95+(tong-.5)*1.5-.06-(gap-.5)*.5-top*top*1.1;',
+      ' f*=smoothstep(218.,200.,p.y)*smoothstep(-62.,-30.,p.y+10.*top);',
+      ' f=clamp(f,0.,1.);',
+      ' float i=pow(f,.85)*(1.-.25*top);',
+      ' vec3 fc=heat(.16+i*.80);',
+      ' float fa=clamp(smoothstep(0.,.42,f)*.94*(1.-.55*top),0.,1.);',
+      // Schein der Flammen in der Luft
+      ' float halo=exp(-abs(d)/30.)*exp(-max(up,0.)/38.)*smoothstep(240.,195.,p.y)*flick*(1.-on);',
+      ' c=over(c,vec4(vec3(.95,.30,.05)*halo*.30,halo*.30));',
+      ' c=over(c,vec4(fc*fa,fa));',
+      // 4) Funken
+      ' for(int k=0;k<12;k++){float fk=float(k),sd=hash(vec2(fk,1.7));float sT=uT*(.34+.3*sd)+sd*9.;float ph=fract(sT),id=floor(sT);',
+      '  float r1=hash(vec2(fk+id,5.1)),r2=hash(vec2(fk+id*1.3,8.3));float y0=70.+130.*r1;',
+      '  vec2 s=vec2(edgeX(y0)+4.+(r2-.35)*44.*ph+6.*sin(ph*9.+r1*20.),y0-(70.+90.*r2)*ph);',
+      '  float g=length((p-s)*vec2(1.,.75)),b=(1.-ph)*smoothstep(0.,.06,ph)*(.6+.4*sin(uT*20.+fk*3.));',
+      '  float a=clamp(smoothstep(1.5,.2,g)+.25*exp(-g*g/9.),0.,1.)*b;c=over(c,vec4(vec3(1.,.66,.25)*a,a));}',
+      ' gl_FragColor=c;}'
+    ].join('\n');
+
+    var canvas = document.createElement('canvas'), gl = null, U = {};
+    canvas.className = 'cn-bn-canvas';
+    function initGL(){
+      gl = canvas.getContext('webgl', { alpha:true, premultipliedAlpha:true, antialias:false, preserveDrawingBuffer:false });
+      if(!gl) return;
+      var prog = gl.createProgram();
+      [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function(s){
+        var sh = gl.createShader(s[0]); gl.shaderSource(sh, s[1]); gl.compileShader(sh); gl.attachShader(prog, sh);
       });
-      FL.forEach(function(g, k){
-        var p = e[1 + k * 4];
-        g.setAttribute('transform', 'translate(' + (p[0] + 1).toFixed(1) + ' ' + (p[1] + 4).toFixed(1) + ') scale(' + (0.7 + Math.min(lost, .5)) + ')');
-        g.style.opacity = on ? 1 : 0;
+      gl.linkProgram(prog);
+      if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ gl = null; return; }
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      ['uOff', 'uScale', 'uH', 'uX', 'uT', 'uHeat'].forEach(function(n){ U[n] = gl.getUniformLocation(prog, n); });
+    }
+    initGL();
+    if(gl) stage.appendChild(canvas);
+
+    var target = 330, pos = null, heat = 1, clock = 4, last = 0, raf = 0, visible = !hasIO;
+    function size(){
+      if(!gl) return;
+      var c = canvas.getBoundingClientRect(), s = svg.getBoundingClientRect();
+      if(!c.width || !s.width) return;
+      var k = Math.min(window.devicePixelRatio || 1, 1.5); // Feuer ist weich, mehr Pixel kosten nur Akku
+      var w = Math.round(c.width * k), h = Math.round(c.height * k), unit = 340 / s.width;
+      if(canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+      gl.uniform2f(U.uOff, (c.left - s.left) * unit, (c.top - s.top) * unit);
+      gl.uniform1f(U.uScale, unit / k); gl.uniform1f(U.uH, h);
+    }
+    function paint(){
+      if(!gl) return;
+      gl.uniform1f(U.uX, pos); gl.uniform1f(U.uT, clock); gl.uniform1f(U.uHeat, heat);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function frame(now){
+      raf = 0;
+      if(!visible || document.hidden) return;
+      raf = requestAnimationFrame(frame);
+      if(now - last < 30) return; // rund 30 Bilder pro Sekunde reichen
+      var dt = Math.min((now - last) / 1000, 0.06); last = now;
+      clock = (clock + dt) % 600;
+      var gapX = target - pos;
+      if(Math.abs(gapX) > 0.1){ pos += gapX * (1 - Math.exp(-dt * 9)); drawEdge(pos); }
+      // beim Ziehen lodert das Feuer kurz auf
+      heat += (1 + Math.min(Math.abs(gapX) / 90, 0.45) - heat) * (1 - Math.exp(-dt * 6));
+      paint();
+    }
+    function wake(){ if(gl && !reduced && visible && !raf) raf = requestAnimationFrame(frame); }
+    function moveTo(lost){
+      target = 330 - 320 * lost;
+      if(pos === null || !gl || reduced){ pos = target; drawEdge(pos); size(); paint(); }
+      wake();
+    }
+    if(gl){
+      if(hasIO) new IntersectionObserver(function(en){ visible = en[en.length - 1].isIntersecting; if(visible){ size(); paint(); wake(); } }).observe(stage);
+      window.addEventListener('resize', function(){ size(); paint(); });
+      document.addEventListener('visibilitychange', wake);
+      canvas.addEventListener('webglcontextlost', function(){ // Rückfall auf die SVG-Glut
+        if(raf) cancelAnimationFrame(raf);
+        raf = 0; gl = null; canvas.remove(); pos = target; drawEdge(pos);
       });
     }
+
     function when(y){
       whenEl.textContent = '';
       if(y === 1){ whenEl.textContent = T.year1; return; }
@@ -424,13 +520,12 @@
     function render(){
       var y = +r.value, v = Math.round(100 / Math.pow(1.025, y));
       when(y); vEl.textContent = v + ' €'; lEl.textContent = (100 - v) + ' €';
-      draw(1 - 1 / Math.pow(1.025, y));
+      moveTo(1 - 1 / Math.pow(1.025, y));
       r.style.setProperty('--p', ((y - 1) / 29 * 100) + '%');
       r.setAttribute('aria-valuetext', T.valuetext(y, v));
     }
     r.addEventListener('input', render);
     render();
-
   })();
 
   // ---------- 7) Lesefortschritt (Lime-Linie oben) ----------
