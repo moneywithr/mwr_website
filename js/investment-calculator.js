@@ -165,7 +165,7 @@
   function drawChart(res){
     lastSeries = res;
     const { W, H } = window.ChartHelpers.size($('spar-chart-svg'));
-    const padL = 56, padT = 20, padR = 20, padB = 34;
+    const padT = 20, padR = 20, padB = 34;
     const n = res.snapshots.length; // enthält auch Jahr 0 (Startpunkt)
     const m = n - 1; // Anzahl gezeichneter Balken (Jahr 1..n-1, Jahr 0 wird nicht als eigener Balken gezeigt)
     const maxV = Math.max(...res.snapshots) * 1.08 || 1; // Fallback verhindert Division durch 0, wenn nie eingezahlt wird
@@ -173,6 +173,7 @@
     // die Arabic-Schrift greift nur als Fallback für tatsächliche arabische
     // Buchstaben, die in denselben <text>-Elementen vorkommen (z.B. "سنة 5").
     const monoFont = window.Site.state.lang === 'ar' ? "'IBM Plex Mono','IBM Plex Sans Arabic',sans-serif" : "'IBM Plex Mono',monospace";
+    const padL = window.ChartHelpers.axisPad(fmtCompact(maxV), monoFont);
     const sansFont = window.Site.state.lang === 'ar' ? "'IBM Plex Sans','IBM Plex Sans Arabic',sans-serif" : "'IBM Plex Sans',sans-serif";
 
     const { y, innerW, innerH } = window.ChartHelpers.scales({ padL, padT, padR, padB, W, H, n, maxV });

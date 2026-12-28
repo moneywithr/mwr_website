@@ -46,8 +46,18 @@ window.ChartHelpers = (function(){
     return { W, H: window.MWR_CHART_H || (W < 520 ? 280 : 360) };
   }
 
-  // Neu zeichnen, wenn sich die Breite ändert (Handy gedreht, Fenster verändert).
+  // Platz links für die Achsenbeträge: arabische ("116 € ألف") sind breiter
+  // als deutsche und würden bei festem Rand aus der Karte ragen.
+  function axisPad(label, monoFont){
+    if(window.MWR_CHART_W) return 56; // /links/: schmalere Schrift, passt dort hinein
+    return Math.max(56, Math.ceil(window.Site.textWidth(label, `11.5px ${monoFont}`)) + 12);
+  }
+
+  // Neu zeichnen, wenn sich die Breite ändert (Handy gedreht, Fenster verändert)
+  // und sobald die Schriften geladen sind: Textbreiten werden vorher mit der
+  // schmaleren Ersatzschrift gemessen.
   function onResize(el, draw){
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     if(window.MWR_CHART_W || !window.ResizeObserver) return;
     let last = el.clientWidth;
     new ResizeObserver(()=>{
@@ -57,5 +67,5 @@ window.ChartHelpers = (function(){
     }).observe(el);
   }
 
-  return { size, onResize, scales, pathFor, areaBetween, gridLines };
+  return { size, axisPad, onResize, scales, pathFor, areaBetween, gridLines };
 })();

@@ -15,7 +15,7 @@ project/
 │  ├─ credit_cards/                       Kreditkarten-Finder
 │  ├─ energy/                             Strom & Gas wechseln (remind.me-Banner)
 │  └─ insurance/                          Versicherungen (Übersicht + car, home, legal, liability)
-├─ one-on-one-coaching/                   Coaching 1:1 (öffentlich, in der Sitemap): Termin per Cal.com buchen
+├─ one-on-one-coaching/                   Coaching 1:1 (derzeit ausgeblendet, noindex): Termin per Cal.com buchen
 ├─ coaching/                              Trainingssessions in Kleingruppen (versteckt, noindex, nicht in der Sitemap)
 │  ├─ thank-you/                          Bestätigungsseite nach dem Absenden des Wartelisten-Formulars
 │  └─ confirmed/                          Seite nach Klick auf den Double-Opt-In-Link
@@ -72,7 +72,7 @@ Dunkle Farben: Block `[data-theme=dark]` am Ende von `css/links.css` und `css/li
 
 ## Coaching-Seiten und Warteliste
 
-- `/one-on-one-coaching/`: öffentlich, Buchung über Cal.com (`moneywithrami/15min`).
+- `/one-on-one-coaching/`: derzeit ausgeblendet und `noindex`, Buchung über Cal.com (`moneywithrami/15min`).
 - `/coaching/`: Kleingruppen-Training, absichtlich nicht verlinkt und auf `noindex`.
   Das Formular sendet direkt (normales POST) an Brevo, die Adresse steht im
   `action`-Attribut der Formulare. Brevo leitet danach auf `/coaching/thank-you/`
@@ -189,6 +189,18 @@ python3 -m http.server 8000
 ```
 
 Oder mit VS Code: Erweiterung "Live Server" installieren und "Go Live" klicken.
+
+## Bedienbarkeit (common.js)
+
+`js/common.js` übernimmt für alle Seiten: Auswahllisten und Schalter per
+Tastatur, Verbindung von `.field-label` mit den Feldern (Screenreader),
+Position der Hinweis-Blasen und den Zugriff auf `localStorage` (`Site.store`,
+wirft auch bei gesperrtem Speicher keinen Fehler). Neue Rechner brauchen dafür
+nur dasselbe Markup (`.field`, `.switch-row`, `.custom-select`).
+
+Gespeicherte Rechner-Ergebnisse (`js/saved-results.js`) liegen in
+`localStorage`, nicht mehr in Cookies. Alte Cookies werden beim ersten Besuch
+übernommen. `404.html` zeigt GitHub Pages bei unbekannten Adressen.
 
 ## Kostenlos hosten
 

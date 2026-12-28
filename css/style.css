@@ -3421,12 +3421,12 @@ body{overflow-wrap:break-word;}
 body:not(.lt) .info-tip{width:24px; height:24px; border:3px solid transparent; background-clip:padding-box; box-sizing:border-box;}
 body:not(.lt) .switch-row{cursor:pointer;}
 .switch::before{content:''; position:absolute; inset:-11px -4px;}
-.brand-name{padding:4px 0;}
-body:not(.lt) input[type=range]{height:32px; padding:12px 0; border-radius:16px; background-clip:content-box; cursor:pointer;}
+.brand-name{padding:4px 0; margin:-4px 0;}
+body:not(.lt) input[type=range]{height:32px; padding:12px 0; margin:-9px 0; border-radius:4px/16px; background-clip:content-box; cursor:pointer;}
 .lang-btn{min-height:32px;}
-.breadcrumb a{display:inline-block; padding:4px 0;}
-footer .copyright a,footer .copyright button{display:inline-block; padding:3px 0;}
-.newsletter-optin-checkbox{width:24px; height:24px; margin-top:0;}
+.breadcrumb a{display:inline-block; padding:4px 0; margin:-4px 0;}
+footer .copyright a,footer .copyright button{display:inline-block; padding:3px 0; margin:-2px 0;}
+.newsletter-optin-checkbox{width:20px; height:20px; margin-top:1px;}
 .saved-result-name{background:none; border:0; padding:4px 0; font-family:inherit; text-align:start; cursor:pointer; min-width:0;}
 .saved-result-name:focus-visible{outline-offset:-2px;}
 body:not(.lt) .saved-result-remove{min-width:32px; min-height:32px;}
@@ -3437,9 +3437,10 @@ body:not(.lt) .saved-result-remove{min-width:32px; min-height:32px;}
   body:not(.lt) .saved-result-remove{min-width:40px; min-height:40px;}
 }
 @media (max-width:359px){
+  .panel .service-cards{grid-template-columns:1fr;} /* lange deutsche Begriffe im Versicherungs-Überblick */
   .b-group{padding:12px 10px 4px;}
   .b-group .b-row{gap:8px; font-size:13px;}
-  .legal-page h1{font-size:26px;}
+  body.legal-page h1{font-size:22px;}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}

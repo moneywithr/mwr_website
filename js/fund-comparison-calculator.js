@@ -47,13 +47,14 @@
   function drawChart(noCost, etf, fonds){
     lastSeries = [noCost, etf, fonds];
     const { W, H } = window.ChartHelpers.size($('chart-svg'));
-    const padL = 56, padT = 20, padB = 34;
+    const padT = 20, padB = 34;
     const n = noCost.snapshots.length;
     const maxV = Math.max(...noCost.snapshots) * 1.06 || 1; // Fallback verhindert Division durch 0, wenn nie eingezahlt wird
     // Ziffern bleiben in Mono/Sans wie bei DE/EN (nicht IBM Plex Sans Arabic),
     // die Arabic-Schrift greift nur als Fallback für tatsächliche arabische
     // Buchstaben, die in denselben <text>-Elementen vorkommen (z.B. "سنة 5").
     const monoFont = window.Site.state.lang === 'ar' ? "'IBM Plex Mono','IBM Plex Sans Arabic',sans-serif" : "'IBM Plex Mono',monospace";
+    const padL = window.ChartHelpers.axisPad(fmtCompact(maxV), monoFont);
     const sansFont = window.Site.state.lang === 'ar' ? "'IBM Plex Sans','IBM Plex Sans Arabic',sans-serif" : "'IBM Plex Sans',sans-serif";
 
     const finalGap = etf.snapshots[n-1] - fonds.snapshots[n-1];
@@ -74,7 +75,9 @@
     const steps = 4;
     const grid = window.ChartHelpers.gridLines({ padL, padT, W, padR, maxV, steps, monoFont, y, fmtCompact });
 
-    const xLabels = [0, Math.round((n-1)/2), n-1].map(i=>{
+    // Auf schmalen Handys ist für die mittlere Jahreszahl kein Platz.
+    const roomy = x(n-1) - x(0) > 130;
+    const xLabels = (roomy ? [0, Math.round((n-1)/2), n-1] : [0, n-1]).map(i=>{
       return `<text x="${x(i).toFixed(1)}" y="${H-10}" text-anchor="middle" font-family="${monoFont}" font-size="11.5" fill="#7C7876">${t('yearLabel')} ${i}</text>`;
     }).join('');
 
