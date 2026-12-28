@@ -183,6 +183,7 @@ li > .row:active .cover{transform:rotate(0) scale(1.05);}
 /* Empfehlungen */
 mark{color:inherit; font-weight:700; background:linear-gradient(to top,transparent .1em,var(--lime) .1em,var(--lime) .52em,transparent .52em); -webkit-box-decoration-break:clone; box-decoration-break:clone;}
 .note{margin:16px 4px 0; font-size:15px; line-height:1.75; color:var(--text);}
+main > .note{margin-top:28px;}
 .note mark{color:var(--ink);}
 .use + .use{margin-top:12px;}
 .use summary,.flat{display:flex; align-items:center; gap:14px; min-height:88px; padding:14px 16px; cursor:pointer; list-style:none; border-radius:var(--r);}
