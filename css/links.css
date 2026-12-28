@@ -198,12 +198,12 @@ mark{color:inherit; font-weight:700; background:linear-gradient(to top,transpare
 .smart{padding:12px 16px 16px; border-radius:var(--r-in); background:#000; color:#fff;}
 .smart-top{display:flex; align-items:center; justify-content:space-between;}
 .smart img{margin:0 -14px 0 0;}
-.smart p{display:flex; align-items:center; gap:8px; margin:-6px 0 14px; font-weight:600;}
+.smart p{display:flex; align-items:center; gap:8px; margin:-6px 0 12px; font-weight:600;}
 .smart p svg{width:20px; height:20px; fill:var(--lime);}
 .smart .btn .go{opacity:1;}
-.smart .btn{position:relative;}
+.use .smart .btn{position:relative; width:max-content; min-height:44px; padding:4px 18px; gap:10px; font-size:16px;} .smart .btn .go{flex-basis:15px; width:15px; height:15px;}
 /* C24: gleiche Karte wie Smartbroker+, Logo weiß auf Schwarz */
-.smart.c24{padding-top:16px;} .smart.c24 .smart-top{margin-bottom:14px;} .smart.c24 img{width:auto; height:44px; margin:0; filter:brightness(0) invert(1);}
+.smart.c24{padding-top:16px;} .smart.c24 .smart-top{margin-bottom:12px;} .smart.c24 img{width:auto; height:44px; margin:0; filter:brightness(0) invert(1);}
 .mini{flex:0 0 52px; width:52px; height:auto;}
 .smart + .lines,.smart + .btn{margin-top:10px;}
 /* Versicherungen: jede auf eigener Fläche, "Werbung" oben in der Ecke, damit der Text Platz hat */
