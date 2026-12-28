@@ -64,7 +64,8 @@ html[dir=ltr] .lt-back svg{transform:scaleX(-1);}
 .lt input[data-num].inline-num-input, body.lt.lang-ar .inline-num-input{width:76px; height:44px; font-size:17px; font-family:'IBM Plex Sans',sans-serif; border-radius:12px; box-shadow:none;}
 .lt .inline-num-input:focus{border-color:var(--ink); box-shadow:0 0 0 2px var(--mint);}
 .lt .inline-num-unit{font-size:15px;}
-.lt input[type=range]{height:10px; margin:14px 0 10px; border-radius:6px; background:#DFE2DC;}
+.lt input[type=range]{height:10px; margin:14px 0 10px; border-radius:6px; background:linear-gradient(to left,var(--ink) var(--p,0%),#DFE2DC var(--p,0%));}
+html[dir=ltr] .lt input[type=range]{background:linear-gradient(to right,var(--ink) var(--p,0%),#DFE2DC var(--p,0%));}
 .lt input[type=range]::-webkit-slider-thumb{width:34px; height:34px;}
 .lt input[type=range]::-moz-range-thumb{width:32px; height:32px;}
 .lt .pct-choices{gap:8px;}

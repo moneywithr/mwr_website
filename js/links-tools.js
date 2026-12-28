@@ -172,8 +172,17 @@
     place();
   }
 
+  // Regler bis zum Griff füllen. Zahlenfeld und Regler gleichen sich gegenseitig an, deshalb alle nach jeder Eingabe
+  function fills(){
+    document.querySelectorAll('.lt input[type=range]').forEach(r=>{
+      r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+    });
+  }
+  document.addEventListener('input', ()=> requestAnimationFrame(fills));
+  document.addEventListener('change', ()=> requestAnimationFrame(fills));
+
   groups(); costs(); steppers(); switches(); segments(); hints();
-  document.addEventListener('DOMContentLoaded', ()=>{ texts(); live(); });
+  document.addEventListener('DOMContentLoaded', ()=>{ texts(); live(); fills(); });
   document.addEventListener('mwr:langchange', ()=>{
     texts();
     document.querySelectorAll('.lt-hint').forEach(p=> p.remove());
