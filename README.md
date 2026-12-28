@@ -54,7 +54,7 @@ Die Rechner-Seiten (`/calculator/…`) tragen `data-coach-box` im `<body>`, dann
 
 ## Handy-Linkseite /links/ (versteckte Vorschau)
 
-`/links/` ist die Linkseite fürs Handy (`css/links.css`), noindex und nirgends verlinkt.
+`/links/` ist die Linkseite fürs Handy (`css/links.css`, `js/links.js`), noindex und nirgends verlinkt.
 Darunter liegen die fünf Rechner in neuer Optik (`/links/investment/` usw.). Sie nutzen
 dieselbe Rechenlogik wie `/calculator/…`; nur Aussehen und Bedienung kommen aus
 `css/links-tools.css` und `js/links-tools.js`. Ändert sich ein Eingabefeld in
