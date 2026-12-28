@@ -3,9 +3,9 @@
 // Muss NACH common.js und VOR dem jeweiligen *-calculator.js laden.
 (function(){
   const TXT = {
-    ar: { back:'كل الأدوات', about:'كيف بتشتغل؟', others:'أدوات تانية', bank:'تستثمر لحالك ولا عن طريق البنك؟', costs:'غيّر الرسوم', overlap:'نسبة التداخل', years:'لحتى توصل للحرية المالية', go:'شوف التفاصيل', plus:'زيد', minus:'نقّص', hint:'شرح' },
-    de: { back:'Alle Tools', about:'So funktioniert es', others:'Weitere Tools', bank:'Selbst investieren oder über die Bank?', costs:'Gebühren anpassen', overlap:'Überschneidung', years:'Bis zur finanziellen Freiheit', go:'Details ansehen', plus:'Erhöhen', minus:'Verringern', hint:'Erklärung' },
-    en: { back:'All tools', about:'How it works', others:'More tools', bank:'Invest yourself or through your bank?', costs:'Adjust fees', overlap:'Overlap', years:'Until financial freedom', go:'See details', plus:'Increase', minus:'Decrease', hint:'Explanation' }
+    ar: { how:'كيف بختارهم؟', prev:'رجوع', back:'كل الأدوات', about:'كيف بتشتغل؟', others:'أدوات تانية', bank:'تستثمر لحالك ولا عن طريق البنك؟', costs:'غيّر الرسوم', overlap:'نسبة التداخل', years:'لحتى توصل للحرية المالية', go:'شوف التفاصيل', plus:'زيد', minus:'نقّص', hint:'شرح' },
+    de: { how:'So wähle ich aus', prev:'Zurück', back:'Alle Tools', about:'So funktioniert es', others:'Weitere Tools', bank:'Selbst investieren oder über die Bank?', costs:'Gebühren anpassen', overlap:'Überschneidung', years:'Bis zur finanziellen Freiheit', go:'Details ansehen', plus:'Erhöhen', minus:'Verringern', hint:'Erklärung' },
+    en: { how:'How I choose', prev:'Back', back:'All tools', about:'How it works', others:'More tools', bank:'Invest yourself or through your bank?', costs:'Adjust fees', overlap:'Overlap', years:'Until financial freedom', go:'See details', plus:'Increase', minus:'Decrease', hint:'Explanation' }
   };
   const $ = id => document.getElementById(id);
   const tx = k => (TXT[window.Site.state.lang] || TXT.ar)[k];
@@ -18,6 +18,18 @@
     document.querySelectorAll('[data-lt]').forEach(el=>{ el.textContent = tx(el.dataset.lt); });
     document.querySelectorAll('[data-lt-aria]').forEach(el=> el.setAttribute('aria-label', tx(el.dataset.ltAria)));
   }
+
+  // Sprachmenü: common.js schaltet um, hier nur Anzeige und Schließen
+  const box = document.querySelector('.lang');
+  function langMenu(){
+    box.querySelectorAll('.lang-btn').forEach(b=>{
+      const on = b.dataset.lang === window.Site.state.lang;
+      b.setAttribute('aria-pressed', on);
+      if(on) box.querySelector('.lang-now').innerHTML = b.innerHTML;
+    });
+  }
+  document.addEventListener('click', e=>{ if(!box.contains(e.target) || e.target.closest('.lang-btn')) box.open = false; });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && box.open){ box.open = false; box.firstElementChild.focus(); } });
 
   function pressable(el, fn){
     el.addEventListener('keydown', e=>{
@@ -182,9 +194,9 @@
   document.addEventListener('change', ()=> requestAnimationFrame(fills));
 
   groups(); costs(); steppers(); switches(); segments(); hints();
-  document.addEventListener('DOMContentLoaded', ()=>{ texts(); live(); fills(); });
+  document.addEventListener('DOMContentLoaded', ()=>{ texts(); langMenu(); live(); fills(); });
   document.addEventListener('mwr:langchange', ()=>{
-    texts();
+    texts(); langMenu();
     document.querySelectorAll('.lt-hint').forEach(p=> p.remove());
     document.querySelectorAll('.lt .info-tip').forEach(tip=> tip.setAttribute('aria-expanded', 'false'));
   });

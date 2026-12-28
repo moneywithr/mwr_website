@@ -60,6 +60,9 @@ dieselbe Rechenlogik wie `/calculator/…`; nur Aussehen und Bedienung kommen au
 `css/links-tools.css` und `js/links-tools.js`. Ändert sich ein Eingabefeld in
 `/calculator/…`, muss es hier von Hand nachgezogen werden.
 `/links/etf_overlap/` ist fertig, aber vorerst nirgends verlinkt.
+Kein Link führt von dort zurück auf die Hauptseite: `/links/brokers/` (Broker-Finder, ohne TradersPlace),
+`/links/impressum/` und `/links/datenschutz/` sind eigene Seiten. Ihre Texte kommen aus denselben
+Schlüsseln in `js/i18n.js`; nur Anschrift und Aufbau stehen doppelt und müssen in beiden Seiten geändert werden.
 
 ## Coaching-Seiten und Warteliste
 

@@ -29,7 +29,7 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css?v=5e0721ee">
-<link rel="stylesheet" href="/css/links-tools.css?v=1273f9ee">
+<link rel="stylesheet" href="/css/links-tools.css?v=f9268b6f">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon/icon-192.png">
@@ -86,11 +86,14 @@
   <div class="lt-top-in">
     <div class="lt-bar">
       <a class="lt-back" href="/links/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span data-lt="back">كل الأدوات</span></a>
-      <div class="lang-switch">
-      <button class="lang-btn" data-lang="de" aria-label="Deutsch"><img src="/img/flags/de.svg" alt="" width="21" height="14">DE</button>
-      <button class="lang-btn" data-lang="en" aria-label="English"><img src="/img/flags/uk.svg" alt="" width="21" height="14">EN</button>
-      <button class="lang-btn active" data-lang="ar"><i aria-hidden="true">ع</i>عربي</button>
-    </div>
+      <details class="lang">
+        <summary aria-label="اللغة / Sprache / Language"><b class="lang-now"><i aria-hidden="true">ع</i></b><svg class="lang-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5l4.5 4.5 4.5-4.5"/></svg></summary>
+        <div class="lang-menu">
+          <button type="button" class="lang-btn" data-lang="ar" lang="ar"><i aria-hidden="true">ع</i><span>العربية</span></button>
+          <button type="button" class="lang-btn" data-lang="de" lang="de"><img src="/img/flags/de.svg" alt="" width="21" height="14"><span>Deutsch</span></button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en"><img src="/img/flags/uk.svg" alt="" width="21" height="14"><span>English</span></button>
+        </div>
+      </details>
     </div>
     <h1 data-i18n="spendTitle">كيف أنظم دخلي؟</h1>
     <details class="lt-about"><summary data-lt="about">كيف بتشتغل؟</summary><p data-i18n="spendIntro">دخّل دخلك الشهري الصافي وقسمه على 4 أقسام: المصاريف الثابتة، المصاريف المتغيرة، مستقبلك (الاستثمار والادخار طويل المدى)، والادخار قصير المدى.</p></details>
@@ -337,8 +340,8 @@
   <footer class="lt-foot">
     <p data-i18n="spendFooter">هاد الحاسبة بتعتمد على نموذج "خطة الإنفاق الواعي" (Conscious Spending Plan) وبتعطي تقدير تقريبي بس، مش نصيحة مالية شخصية. راجع وضعك المالي الفعلي قبل ما تاخد أي قرار.</p>
     <nav>
-      <a href="/impressum/" data-i18n="footerImpressum"></a>
-      <a href="/datenschutz/" data-i18n="footerPrivacy"></a>
+      <a href="/links/impressum/" data-i18n="footerImpressum"></a>
+      <a href="/links/datenschutz/" data-i18n="footerPrivacy"></a>
     </nav>
     <p>© <span id="copy-year"></span> moneywithrami</p>
   </footer>
@@ -347,7 +350,7 @@
 
 <script src="/js/i18n.js?v=cb711db0"></script>
 <script src="/js/common.js?v=ebb8a081"></script>
-<script src="/js/links-tools.js?v=e5337210"></script>
+<script src="/js/links-tools.js?v=08ad317f"></script>
 <script src="/js/saved-results.js?v=e7578164"></script>
 <script src="/js/spending-plan-calculator.js?v=176da467"></script>
 </body>

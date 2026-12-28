@@ -163,6 +163,7 @@
   nodes.forEach(el => { TXT.ar[el.dataset.t] = el.innerHTML; });
   const daruma = $('daruma'), m = $('m');
   let lang = 'ar';
+  const langBox = document.querySelector('.lang');
   const saved = () => { try{ return localStorage.getItem('mwr_lang'); } catch(e){ return null; } };
   const setLang = l => {
     if(!TXT[l]) l = 'ar';
@@ -175,15 +176,22 @@
     daruma.setAttribute('aria-label', t.eye);
     document.querySelector('footer nav').setAttribute('aria-label', t.legal);
     document.querySelector('.photo').alt = t.photo;
-    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    langBox.querySelectorAll('button').forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.lang === l);
+      if(b.dataset.lang === l) langBox.querySelector('.lang-now').innerHTML = b.innerHTML;
+    });
     m.dispatchEvent(new Event('input'));   // Beträge in der Schreibweise der Sprache
   };
-  document.querySelector('.lang').addEventListener('click', e => {
+  langBox.addEventListener('click', e => {
     const b = e.target.closest('button');
     if(!b) return;
     setLang(b.dataset.lang);
+    langBox.open = false;
     try{ localStorage.setItem('mwr_lang', lang); } catch(err){}
   });
+
+  document.addEventListener('click', e => { if(!langBox.contains(e.target)) langBox.open = false; });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && langBox.open){ langBox.open = false; langBox.firstElementChild.focus(); } });
 
   // Grafiken in den Produktkarten starten erst, wenn man sie sieht
   const seen = new IntersectionObserver(list => list.forEach(e => {
@@ -210,7 +218,7 @@
 
   // Zurück aus einem Rechner: dort kann die Sprache gewechselt worden sein
   addEventListener('pageshow', e => { if(e.persisted) setLang(saved()); });
-  if(saved() && saved() !== 'ar') setLang(saved());
+  setLang(saved());
 
   daruma.addEventListener('click', e => {
     const b = e.currentTarget;

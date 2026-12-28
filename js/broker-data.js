@@ -160,7 +160,7 @@ window.BROKER_DATA = [
   {
     id: "us",
     continent: "namerica",
-    names: { de: "USA", en: "United States", ar: "الولايات المتحدة ألأمريكية" },
+    names: { de: "USA", en: "United States", ar: "الولايات المتحدة الأمريكية" },
     platforms: [
       { name: "Charles Schwab", url: "https://www.schwab.com/", domain: "schwab.com", logoUrl: "/img/broker-logos/charles-schwab-v2.png" },
       { name: "Fidelity", url: "https://www.fidelity.com/", domain: "fidelity.com", logoUrl: "/img/broker-logos/fidelity.png" }
