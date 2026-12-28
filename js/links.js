@@ -50,12 +50,11 @@
       invD: 'Um Aktien und ETFs zu kaufen',
       ad: 'Werbung',
       fav: 'Mein Favorit, und kostenlos',
-      smart: 'Zu Smartbroker+',
+      smart: 'Konto eröffnen',
       uae: 'Für die <b>VAE</b>',
       finder: 'Plattform für dein Land finden',
       acc: 'Bankkonten, die ich nutze',
       accD: 'Für Gehalt und tägliche Ausgaben',
-      acc1: 'Konto',
       acc2: 'Girokonten vergleichen',
       tip: 'Klicke auf der nächsten Seite auf <mark>Jetzt vergleichen</mark> und wähle, was zu dir passt.',
       card: 'Karten, die ich nutze',
@@ -119,12 +118,11 @@
       invD: 'For buying stocks and ETFs',
       ad: 'Ad',
       fav: 'My favorite, and free',
-      smart: 'Go to Smartbroker+',
+      smart: 'Open account',
       uae: 'If you live in the <b>UAE</b>',
       finder: 'Find a platform for your country',
       acc: 'Bank accounts I use',
       accD: 'For your salary and daily spending',
-      acc1: 'Bank account',
       acc2: 'Compare bank accounts',
       tip: 'On the next page, tap <mark lang="de">Jetzt vergleichen</mark> to pick what suits you best.',
       card: 'Cards I use',
@@ -180,6 +178,19 @@
 
   document.addEventListener('click', e => { if(!langBox.contains(e.target)) langBox.open = false; });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && langBox.open){ langBox.open = false; langBox.firstElementChild.focus(); } });
+
+  // Lesefortschritt oben. Aufklappen ändert die Seitenhöhe, deshalb auch auf die Größe hören
+  const bar = $('progress');
+  let wait = 0;
+  const progress = () => {
+    wait = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+  };
+  const ask = () => { wait ||= requestAnimationFrame(progress); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  new ResizeObserver(ask).observe(document.body);
 
   // Grafiken in den Produktkarten starten erst, wenn man sie sieht
   const seen = new IntersectionObserver(list => list.forEach(e => {
