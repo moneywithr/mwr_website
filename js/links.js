@@ -31,7 +31,7 @@
       m1: 'Wenn du monatlich investierst',
       m2: 'Nach 20 Jahren hast du möglicherweise',
       m3: 'Eingezahlt',
-      m4: 'Gewinn',
+      m4: 'Anlageerträge',
       m5: 'Mit deinen Zahlen rechnen',
       m6: 'Beispiel mit 7 % Rendite pro Jahr, ohne Steuern und Gebühren. Keine Garantie.',
       spend: 'Wie organisiere ich mein Einkommen?',
@@ -105,8 +105,8 @@
       toolsD: '<mark>No sign-up</mark>, works right on your phone.',
       m1: 'If you invest every month',
       m2: 'After 20 years you could have',
-      m3: 'Paid in',
-      m4: 'Gains',
+      m3: 'You paid in',
+      m4: 'Investment returns',
       m5: 'Use your own numbers',
       m6: 'Example at 7% per year, before taxes and fees. Not a guarantee.',
       spend: 'How do I organize my income?',
@@ -246,36 +246,41 @@
   const YEARS = 20, i = Math.pow(1.07, 1 / 12) - 1, n = YEARS * 12;
   const grow = months => (Math.pow(1 + i, months) - 1) / i * (1 + i);
   const eur = v => Math.round(v).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US') + ' €';
-  // part: wie viel der Laufzeit schon gezeigt wird (0 bis 1). Zählt einmal hoch, wenn man hinscrollt
-  let part = 1, counting = 0;
+  // Balken zeichnet sich einmal in zwei Schritten, wenn man hinscrollt: erst das Eingezahlte, dann die Erträge.
+  // a und b: wie weit die beiden Teile schon gezeichnet sind (0 bis 1)
+  const parts = $('m-parts');
+  let a = 1, b = 1, counting = 0;
   const calc = () => {
-    const rate = +m.value, months = n * part, total = rate * grow(months), paid = rate * months;
+    const rate = +m.value, paid = rate * n, total = Math.round(rate * grow(n) / 100) * 100, gain = total - paid;
     m.style.setProperty('--p', (rate - m.min) / (m.max - m.min) * 100 + '%');
     m.setAttribute('aria-valuetext', rate + ' ' + TXT[lang].rate);
     $('m-out').textContent = eur(rate);
-    $('m-res').textContent = eur(Math.round(total / 100) * 100);
-    $('m-paid').textContent = eur(paid);
-    $('m-gain').textContent = eur(Math.round(total / 100) * 100 - paid);
-    $('m-bar').style.transform = `scaleX(${total ? paid / total : 1})`;
+    $('m-res').textContent = eur(paid * a + gain * b);
+    $('m-paid').textContent = eur(paid * a);
+    $('m-gain').textContent = eur(gain * b);
+    parts.style.setProperty('--s', paid / total * 100);
+    parts.style.setProperty('--a', a);
+    parts.style.setProperty('--b', b);
+    parts.classList.toggle('first', !b);
   };
-  m.addEventListener('input', () => { cancelAnimationFrame(counting); part = 1; calc(); });
-  const res = document.querySelector('.res');
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && res.getBoundingClientRect().top > innerHeight) {
-    part = 0;
+  m.addEventListener('input', () => { cancelAnimationFrame(counting); a = b = 1; calc(); });
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && parts.getBoundingClientRect().bottom > innerHeight) {
+    a = b = 0;
     new IntersectionObserver((list, io) => {
       if(!list.some(e => e.isIntersecting)) return;
       io.disconnect();
-      if(part) return;
+      if(a) return;
       let start;
+      const ease = t => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
       const step = now => {
         start ??= now;
-        const t = Math.min((now - start) / 1500, 1);
-        part = 1 - (1 - t) ** 3;
+        a = ease((now - start) / 1200);
+        b = ease((now - start - 1500) / 1400);
         calc();
-        if(t < 1) counting = requestAnimationFrame(step);
+        if(b < 1) counting = requestAnimationFrame(step);
       };
       counting = requestAnimationFrame(step);
-    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(res);
+    }, { threshold: 1, rootMargin: '0px 0px -8% 0px' }).observe(parts);
   }
   calc();
 
