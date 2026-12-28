@@ -1078,3 +1078,16 @@ details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
   .cn-sessions details[open] summary::after{transform:translateY(3px) rotate(-135deg);}
   .cn-sessions ul{margin:0; padding:2px 18px 20px;}
 }
+
+/* Alles mittig: Foto auf dem Handy so breit wie die übrigen Karten,
+   schmale Spalten samt Überschrift ab Tablet in der Mitte statt am rechten Rand */
+@media (max-width:859.98px){ .cn-about-visual{width:min(480px,100%); margin-inline:auto;} }
+@media (min-width:600px){
+  /* feste Breite in px: --cn-measure hängt an der Schriftgröße, Überschriften wären sonst breiter */
+  .cn-section .cn-wrap.cn-narrow > *, #cost .cn-wrap > :not(.cn-calc), #faq .cn-wrap > *, .cn-section .cn-vs-foot{width:100%; max-width:640px; margin-inline:auto;}
+  #faq .cn-faq-more:not([hidden]){display:flex; align-items:center; justify-content:center;}
+  .cn-section .cn-vs-foot > *, .cn-section .cn-vs-foot li{max-width:none;}
+}
+.cn-about-stats > div{flex:1 1 auto; padding-inline:4px;}
+.cn-about-stats span{white-space:nowrap;}
+.cn-duel{max-width:none;}
