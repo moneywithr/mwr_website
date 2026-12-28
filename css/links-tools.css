@@ -227,7 +227,9 @@ html[dir=ltr] .lt-others svg{transform:scaleX(-1);}
 .lt-foot{margin:28px 0 0; padding:18px 0 8px; border-top:1px solid var(--line-soft); font-size:14px; line-height:1.8; color:var(--text-muted);}
 .lt-foot p{margin:0 0 8px; font-size:14px;}
 .lt-foot nav{display:flex; flex-wrap:wrap; gap:0 18px;}
-.lt-foot nav a{min-height:44px; display:inline-flex; align-items:center; color:var(--ink);}
+.lt-foot nav a{min-height:48px; display:inline-flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:600;}
+.foot-ico{flex:0 0 36px; width:36px; height:36px; display:grid; place-items:center; border-radius:11px; background:var(--fill); color:#DAFF00;}
+.foot-ico svg{width:19px; height:19px;}
 @media (prefers-reduced-motion:reduce){.lt *{transition:none !important; animation:none !important;}}
 
 /* Kartenstil wie /links/ und /group-coaching-v2/: ohne Rahmen, 20 px, weicher Schatten */
