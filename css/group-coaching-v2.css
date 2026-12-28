@@ -968,3 +968,41 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
   .cn-faq summary{padding-block:14px;}
   .cn-final{padding-block:30px;}
 }
+
+/* =====================================================================
+   Boxen-Stil: weiße Karten ohne Rahmen auf hellgrauem Grund,
+   ein weicher Schatten (8 % Schwarz), große Rundung, runde Buttons
+   ===================================================================== */
+:root{
+  --cn-bg:#F5F5F7;
+  --cn-radius-md:20px;
+  --cn-radius-lg:26px;
+  --cn-radius-btn:999px;
+  --cn-card-shadow:2px 4px 12px rgba(0,0,0,.08);
+  --cn-card-shadow-hover:2px 4px 16px rgba(0,0,0,.16);
+}
+/* Alle hellen Abschnitte gleich grau, damit weiße Karten sich ohne Rahmen abheben */
+.cn-section.cn-tinted{background:var(--cn-bg);}
+.cn-section:not(.cn-dark){border-color:transparent;}
+.cn-pains, .cn-fit-col, .cn-infl, .cn-pension, .cn-vs-row, ul.cn-how li, .cn-how-body,
+.cn-card, .cn-tinted .cn-card, .cn-price-card, .cn-details, .cn-email, .cn-about-stats,
+.cn-faq details, .cn-tinted .cn-faq details, .cn-faq details[open]{
+  background:var(--cn-surface); border:0; border-radius:var(--cn-radius-md); box-shadow:var(--cn-card-shadow);
+}
+.cn-faq summary{border-radius:var(--cn-radius-md);}
+.cn-faq summary:hover{background:none;}
+/* Dunkle Boxen: gleiche Rundung, gleicher Schatten */
+.cn-frank, .cn-calc, .cn-section .cn-lux-end, .cn-final{box-shadow:var(--cn-card-shadow);}
+.cn-calc-out, .cn-step, .cn-guarantee{border-radius:16px;}
+.cn-guarantee{box-shadow:none;}
+.cn-input{border-radius:14px;}
+.cn-disclaimer{border:0; background:none; padding-block:0;}
+details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
+.cn-row-nav .cn-dialog-btn{border:0; background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
+/* Keine Box in der Box: der graue Behälter fällt weg, die Karten bekommen die volle Breite */
+.cn-lux{padding:0; border:0; background:none; border-radius:0;}
+@media (hover:hover) and (pointer:fine){
+  .cn-card, .cn-faq details, .cn-fit-col, .cn-vs-row, details.cn-how summary, .cn-row-nav .cn-dialog-btn{transition:box-shadow 300ms ease-out, transform 300ms ease-out;}
+  .cn-card:hover, .cn-tinted .cn-card:hover, .cn-faq details:hover, .cn-fit-col:hover, .cn-vs-row:hover, details.cn-how summary:hover, .cn-row-nav .cn-dialog-btn:hover{box-shadow:var(--cn-card-shadow-hover);}
+  .cn-card:hover{transform:none;}
+}
