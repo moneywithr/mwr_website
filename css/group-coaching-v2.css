@@ -988,3 +988,105 @@ details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
 .cn-infl-stage{isolation:isolate; padding:26px 0 14px;}
 .cn-bn-canvas{position:absolute; top:0; left:-20px; width:calc(100% + 40px); height:100%; pointer-events:none;}
 .cn-bn-t{font-family:'IBM Plex Sans',system-ui,sans-serif; font-weight:700;}
+
+/* =====================================================================
+   Schlüsselsätze: groß, kurz, mit Marker, der beim Lesen aufleuchtet
+   ===================================================================== */
+.cn-section .cn-big{display:block; font-size:clamp(25px,6.6vw,34px); line-height:1.45; font-weight:700;}
+.cn-mark{font-weight:700; background:linear-gradient(rgba(218,255,0,.85),rgba(218,255,0,.85)) no-repeat right 88%/100% .42em; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+.js .rv .cn-mark{background-size:0 .42em; transition:background-size 800ms var(--cn-ease) 450ms;}
+.js .rv.is-in .cn-mark{background-size:100% .42em;}
+.cn-notice strong{font-size:var(--cn-fs-lg); line-height:1.6; margin-bottom:4px;}
+
+/* Rente: zwei Zahlen nebeneinander, Warnung, dann die Frage */
+.cn-pen-pair{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px;}
+.cn-section .cn-pen-pair p{margin:0; padding:14px; border-radius:14px; background:var(--cn-bg); font-size:var(--cn-fs-sm); line-height:1.55; display:flex; flex-direction:column; justify-content:space-between; gap:6px;}
+.cn-pen-pair b{font-size:clamp(23px,6.4vw,30px); line-height:1.2; white-space:nowrap; font-variant-numeric:tabular-nums;}
+.cn-section .cn-pen-pair .is-low{background:#FDECEA;}
+.cn-alert{margin-top:12px; padding:16px; border-radius:14px; background:#FDECEA;}
+.cn-section .cn-alert p{margin:0; line-height:1.75;}
+.cn-section .cn-alert .cn-alert-t{display:flex; align-items:center; gap:8px; font-size:var(--cn-fs-lg); font-weight:700; color:#B3261E; margin-bottom:4px;}
+.cn-section .cn-alert .cn-alert-key{margin-top:8px; font-weight:700;}
+.cn-alert .cn-mark{background-image:linear-gradient(rgba(217,83,74,.32),rgba(217,83,74,.32));}
+.cn-section .cn-pension .cn-pension-ask{margin:22px 0 4px; font-size:clamp(27px,7.4vw,36px); line-height:1.35; font-weight:700; text-align:center; color:#B3261E;}
+
+/* Umgedrehte Frage */
+.cn-section .cn-lux-end p{margin:0;}
+.cn-section .cn-lux-end .cn-big{margin-block:10px 14px;}
+.cn-lux-end .cn-ma{font-size:1.2em;}
+.js .cn-lux-end .cn-strike{transition:background-size 700ms var(--cn-ease) 600ms, opacity 500ms ease 1100ms;}
+
+/* Brücke zum nächsten Abschnitt */
+.cn-next{display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:56px; margin-top:28px; padding:12px 20px; border-radius:var(--cn-radius-md); background:var(--cn-surface); box-shadow:var(--cn-card-shadow); font-weight:700; line-height:1.5; text-decoration:none;}
+.cn-next svg{flex:0 0 auto; width:32px; height:32px; padding:6px; border-radius:50%; background:var(--cn-accent); color:var(--cn-on-accent); animation:cn-nudge 1.8s ease-in-out infinite;}
+.cn-cost .cn-next{max-width:var(--cn-measure);}
+@keyframes cn-nudge{0%,100%{transform:none;} 50%{transform:translateY(4px);}}
+#luxury, #cost, #system, #sessions{scroll-margin-top:0;}
+
+/* Schmerzpunkte antippen */
+.cn-section .cn-pains-hint{margin-top:4px; font-size:var(--cn-fs-sm); color:var(--cn-muted);}
+.cn-pains li:has(.cn-pain){padding:0;}
+.cn-pain{display:flex; align-items:flex-start; gap:10px; width:100%; min-height:48px; padding:12px 16px; border:0; background:none; color:inherit; font:inherit; text-align:start; cursor:pointer; transition:background-color var(--cn-fast);}
+.cn-pain b{color:var(--cn-lime-ink);}
+.cn-pain > span{flex:1;}
+.cn-pain::after{content:""; flex:0 0 24px; height:24px; margin-top:2px; border-radius:50%; box-shadow:inset 0 0 0 2px #B9BFBC; background:no-repeat center/14px 14px;}
+.cn-pain[aria-pressed="true"]{background:var(--cn-tint);}
+.cn-pain[aria-pressed="true"]::after{box-shadow:none; background-color:var(--cn-text); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23DAFF00' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
+.cn-pain:focus-visible{outline-offset:-3px;}
+.cn-section .cn-pains-sum{margin-top:14px; font-weight:700;}
+.cn-pains-sum:empty{display:none;}
+.cn-section .cn-lead-xl + p + .cn-big{margin-top:.3em;}
+
+/* Sitzungen: kompakte Kopfzeile, Text zum Aufklappen (Handy) */
+.cn-sessions summary{list-style:none;}
+.cn-sessions summary::-webkit-details-marker{display:none;}
+@media (max-width:859.98px){
+  .cn-sessions li{padding:0;}
+  .cn-sessions summary{display:flex; align-items:center; gap:14px; padding:16px 18px; cursor:pointer; border-radius:var(--cn-radius-md);}
+  .cn-sessions summary::after{content:""; flex:0 0 auto; width:10px; height:10px; margin-inline-start:auto; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); transition:transform 200ms var(--cn-ease);}
+  .cn-sessions details[open] summary::after{transform:translateY(3px) rotate(-135deg);}
+  .cn-sessions .cn-session-n{margin:0; flex:0 0 40px;}
+  .cn-sessions h3{margin:0;}
+  .cn-sessions .cn-meta{display:block;}
+  .cn-sessions details p{padding:0 18px 18px;}
+}
+.cn-sessions .cn-meta .cn-sep:first-child{display:none;}
+
+/* Vergleich: auf dem Handy seitlich wischen statt drei hohe Karten untereinander */
+@media (max-width:759.98px){
+  .cn-vs{display:flex; gap:12px; margin-inline:calc(var(--cn-gutter) * -1); padding:4px var(--cn-gutter) 20px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--cn-gutter); scrollbar-width:none;}
+  .cn-vs::-webkit-scrollbar{display:none;}
+  .cn-vs-row{flex:0 0 86%; grid-template-rows:auto 1fr; scroll-snap-align:start;}
+  .cn-vs-foot{margin-top:20px;}
+}
+
+/* Abschluss: zwei Wege */
+.cn-choice{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px; max-width:var(--cn-measure);}
+.cn-choice li{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border-radius:16px; line-height:1.7; font-weight:600;}
+.cn-choice svg{flex:0 0 22px; margin-top:.25em;}
+.cn-choice .is-go{padding-block:4px; color:var(--cn-bg); font-size:var(--cn-fs-lg);}
+.cn-choice .is-go svg{color:var(--cn-accent);}
+.cn-choice .is-stay{background:rgba(255,255,255,.07); color:rgba(251,251,250,.86);}
+.cn-choice .is-stay svg{color:#FF8A80;}
+.cn-choice small{display:block; margin-top:4px; font-size:var(--cn-fs-sm); font-weight:400; color:rgba(251,251,250,.78);}
+.cn-choice small b{color:#FF9C93;}
+.cn-faq [hidden]{display:none;}
+.cn-faq-more{width:100%; margin-top:14px;}
+.cn-faq-more[hidden]{display:none;}
+@media (prefers-reduced-motion:reduce){ .js .rv .cn-mark{background-size:100% .42em;} }
+
+/* Detailtabelle: auf dem Handy eingeklappt, da Preis, Dauer und Gruppe schon oben stehen */
+.cn-more .cn-details{background:none; box-shadow:none; border-radius:0;}
+.cn-more summary{list-style:none; display:none;}
+.cn-more summary::-webkit-details-marker{display:none;}
+@media (max-width:859.98px){
+  .cn-more summary{display:flex; align-items:center; justify-content:space-between; min-height:56px; padding:12px 24px; font-weight:700; cursor:pointer; border-radius:var(--cn-radius-md);}
+  .cn-more summary::after{content:""; width:10px; height:10px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-3px) rotate(45deg); transition:transform 200ms var(--cn-ease);}
+  .cn-more[open] summary::after{transform:translateY(3px) rotate(-135deg);}
+}
+/* Passt / passt nicht: auf dem Handy wischen, die zweite Karte schaut hervor */
+@media (max-width:759.98px){
+  .cn-fit{display:flex; gap:12px; margin-inline:calc(var(--cn-gutter) * -1); padding:4px var(--cn-gutter) 20px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--cn-gutter); scrollbar-width:none;}
+  .cn-fit::-webkit-scrollbar{display:none;}
+  .cn-fit-col{flex:0 0 84%; padding:20px; scroll-snap-align:start;}
+}

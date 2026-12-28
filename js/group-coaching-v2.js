@@ -222,7 +222,7 @@
     function set(pct){
       fill.style.setProperty('--w', pct + '%');
       val.textContent = Math.round(pct) + '%';
-      eur.textContent = String(Math.round(pct * 10));
+      eur.textContent = String(Math.round(pct * 20));
     }
     row.classList.add('is-full'); box.classList.add('is-wait'); set(100);
     var io = new IntersectionObserver(function(entries){
@@ -312,6 +312,8 @@
     }
 
     var how = { amt:document.getElementById('cn-how-amt'), now:document.getElementById('cn-how-now'), late:document.getElementById('cn-how-late'), diff:document.getElementById('cn-how-diff'), day:document.getElementById('cn-how-day') };
+    // derselbe Betrag taucht im Abschluss noch einmal auf
+    var fin = { amt:document.getElementById('cn-final-amt'), day:document.getElementById('cn-final-day') };
     function k(x){ return Math.round(x / 1000) * 1000; }
 
     function render(){
@@ -326,6 +328,7 @@
         how.diff.textContent = fmt.format(diffK) + ' €';
         how.day.textContent = fmt.format(day) + ' €';
       }
+      if(fin.amt){ fin.amt.textContent = fmt.format(amount); fin.day.textContent = fmt.format(day); }
       animateDay(day);
       amountBtns.forEach(function(b){ b.classList.toggle('is-on', +b.getAttribute('data-amount') === amount); });
       setRangeFill();
@@ -546,6 +549,43 @@
     }
     r.addEventListener('input', render);
     render();
+  })();
+
+  // ---------- 10) Schmerzpunkte zum Antippen (nichts wird gespeichert) ----------
+  (function(){
+    var list = document.getElementById('cn-pains'), sum = document.getElementById('cn-pains-sum'), hint = document.getElementById('cn-pains-hint');
+    if(!list || !sum || !hint) return;
+    var items = list.querySelectorAll('li');
+    items.forEach(function(li){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'cn-pain'; b.setAttribute('aria-pressed', 'false');
+      while(li.firstChild) b.appendChild(li.firstChild);
+      li.appendChild(b);
+      b.addEventListener('click', function(){
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        var n = list.querySelectorAll('[aria-pressed="true"]').length;
+        sum.textContent = !n ? '' : n === 1 ? 'وحدة بتكفي لتكون الجلسات إلك.' : n + ' من ' + items.length + ' بيحكوا عنك. كمّل، الجاي بيهمك.';
+      });
+    });
+    hint.hidden = false;
+  })();
+
+  // ---------- 11) Kürzer auf dem Handy: Sitzungen 2 und 3 sowie die Detailtabelle zu, FAQ erst 6 Fragen ----------
+  (function(){
+    var small = window.matchMedia('(max-width:859.98px)');
+    var ses = document.querySelectorAll('.cn-sessions details');
+    var facts = document.querySelector('.cn-more');
+    function fit(){ ses.forEach(function(d, i){ d.open = !small.matches || i === 0; }); if(facts) facts.open = !small.matches; }
+    fit(); if(small.addEventListener) small.addEventListener('change', fit);
+    [].concat(Array.from(ses), facts || []).forEach(function(d){ d.querySelector('summary').addEventListener('click', function(e){ if(!small.matches) e.preventDefault(); }); });
+
+    var more = document.getElementById('cn-faq-more'), qs = document.querySelectorAll('#cn-faq details'), SHOW = 6;
+    if(!more || qs.length <= SHOW) return;
+    qs.forEach(function(q, i){ q.hidden = i >= SHOW; });
+    more.hidden = false;
+    more.addEventListener('click', function(){
+      qs.forEach(function(q){ q.hidden = false; q.classList.add('is-in', 'is-done'); });
+      more.hidden = true; qs[SHOW].querySelector('summary').focus({ preventScroll:true });
+    });
   })();
 
   // ---------- 7) Lesefortschritt (Lime-Linie oben) ----------
