@@ -76,8 +76,8 @@ section > .fine{margin:14px 4px 0;}
 
 /* Karten */
 .card{display:block; background:var(--card); border-radius:var(--r); box-shadow:var(--shadow);}
-a.card,.btn,.brand,.line{transition:transform .2s var(--ease), box-shadow .2s ease, background-color .15s ease;}
-a.card:active,.btn:active,.brand:active{transform:scale(.975); transition-duration:.08s;}
+a.card,.btn,.line{transition:transform .2s var(--ease), box-shadow .2s ease, background-color .15s ease;}
+a.card:active,.btn:active{transform:scale(.975); transition-duration:.08s;}
 @media (hover:hover){a.card:hover{box-shadow:var(--shadow-up);} .btn:hover{background:#C9EB00;} .btn.dark:hover{background:#26302E;} .line:hover{background:var(--bg);} .tiles .line:hover{background:#E8EBE6;}}
 .txt{flex:1; min-width:0;}
 .txt b,.tool b{display:block; font-size:17px; line-height:1.45; font-weight:700;}
@@ -191,22 +191,27 @@ main > .note{margin-top:28px;}
 .use summary b,.flat b{font-size:18px;}
 .use summary:active .art2,.flat:active .art2{transform:scale(.93);}
 .art2{flex:0 0 58px; width:58px; height:51px; overflow:visible; transition:transform .2s var(--ease);}
-.chev{flex:0 0 11px; height:11px; margin-inline-end:4px; border:solid var(--ink); border-width:0 2.2px 2.2px 0; transform:translateY(-3px) rotate(45deg); transition:transform .22s var(--ease);}
-.use[open] .chev{transform:translateY(3px) rotate(225deg);}
 .use[open] .use-in{animation:drop .22s var(--ease);}
 @keyframes drop{from{opacity:0; transform:translateY(-6px);}}
 .use-in{padding:2px 14px 16px;}
-.smart{padding:12px 16px 16px; border-radius:var(--r-in); background:#000; color:#fff;}
-.smart-top{display:flex; align-items:center; justify-content:space-between;}
-.smart img{margin:0 -14px 0 0;}
-.smart p{display:flex; align-items:center; gap:8px; margin:-6px 0 12px; font-weight:600;}
-.smart p svg{width:20px; height:20px; fill:var(--lime);}
-.smart .btn .go{opacity:1;}
-.use .smart .btn{position:relative; width:max-content; min-height:44px; padding:4px 18px; gap:10px; font-size:16px;} .smart .btn .go{flex-basis:15px; width:15px; height:15px;}
-/* C24: gleiche Karte wie Smartbroker+, Logo weiß auf Schwarz */
-.smart.c24{padding-top:16px;} .smart.c24 .smart-top{margin-bottom:12px;} .smart.c24 img{width:auto; height:44px; margin:0; filter:brightness(0) invert(1);}
-.mini{flex:0 0 52px; width:52px; height:auto;}
-.smart + .lines,.smart + .btn{margin-top:10px;}
+/* Reiter: ein Angebot je Thema sofort sichtbar. Logos auf eigener Fläche, da für hellen bzw. schwarzen Grund gemacht */
+.lg{flex:none; display:grid; place-items:center; height:34px; padding:0 9px; border-radius:9px; background:#fff; box-shadow:inset 0 0 0 1px #E4E6E3;} .lg img{height:20px; width:auto;} .lg img[alt^=C24]{height:24px;} .lg.blk{background:#000; box-shadow:none; overflow:hidden; padding:0 2px;} .lg.blk img{height:52px; margin:-9px 0;} [data-theme=dark] .lg{box-shadow:none;}
+.offer{display:block; padding:12px 14px; border-radius:16px; background:var(--tile); transition:transform .2s var(--ease);} .offer:active,.ln:active{transform:scale(.98);} .offer .top,.offer .bot{display:flex; align-items:center; justify-content:space-between; gap:10px;} .offer .bot{margin-top:10px;} .offer b{font-size:15px; line-height:1.45; display:flex; gap:6px; align-items:center;} .offer b svg{flex:0 0 18px; width:18px; height:18px; fill:var(--ink);} [data-theme=dark] .offer b svg{fill:#DAFF00;}
+.mini-btn{flex:none; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border-radius:99px; background:#DAFF00; color:#12160A; font-size:15px; font-weight:700;} .mini-btn .go{width:13px; flex-basis:13px; opacity:1;}
+.offer em,.ln em{font-size:13px; font-style:normal; color:var(--muted);}
+.ln{display:flex; align-items:center; gap:10px; min-height:54px; padding:6px 4px; font-size:16px; line-height:1.45; transition:transform .2s var(--ease);} .ln .t{flex:1;} .ln + .ln{border-top:1px solid var(--line);} .ln .lg{height:28px; padding:0 7px;} .ln .lg img{height:16px;} .ln .go{width:16px; flex-basis:16px;}
+[role=tabpanel] .tip{margin:8px 2px 0;}
+.tabs3{padding:8px 14px 16px;} .tl{position:relative; display:grid; grid-template-columns:repeat(3,1fr); margin:0 -6px 12px; padding:0; border-radius:16px; background:var(--tile);}
+.tl button{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:84px; padding:11px 4px 9px; border:0; background:none; color:var(--muted); line-height:1.4; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border-radius:16px; transition:color .2s ease;} .tl .art2{flex:none; width:44px; height:38px; transition:transform .25s var(--ease), opacity .2s ease; opacity:.55;}
+.tl [aria-selected=true]{color:var(--ink); font-weight:700;} .tl [aria-selected=true] .art2{opacity:1; transform:translateY(-1px) scale(1.06);} .tl button:active .art2{transform:scale(.92);}
+.ind{position:absolute; inset-block:4px; inset-inline-start:0; width:calc(100%/3); padding:0 4px; transform:translateX(calc(var(--n,0)*100%)); transition:transform .28s var(--ease);} .ind::before{content:""; display:block; height:100%; border-radius:13px; background:var(--card); box-shadow:0 1px 5px rgba(14,21,20,.16), inset 0 -4px 0 #DAFF00;}
+[dir=rtl] .ind{transform:translateX(calc(var(--n,0)*-100%));}
+.cap{margin:0 4px 10px; font-size:15px; color:var(--muted);} [role=tabpanel]:not([hidden]){animation:drop .22s var(--ease);}
+/* Aufklappkarte sagt selbst, was passiert */
+.pill{white-space:nowrap; display:inline-flex; align-items:center; gap:9px; min-height:40px; padding:0 14px; border-radius:99px; background:var(--tile); font-size:15px; font-weight:700;} .pill .c{display:none;} .pill i{position:relative; width:12px; height:12px;} .pill i::before,.pill i::after{content:""; position:absolute; inset:5px 0; background:currentColor; transition:transform .2s ease;} .pill i::after{transform:rotate(90deg);}
+.use[open] .o{display:none;} .use[open] .c{display:inline;} .use[open] .pill{background:#DAFF00; color:#12160A;} .use[open] .pill i::after{transform:none;}
+.use summary{flex-wrap:wrap;} .use summary .txt{min-width:124px;} .use summary .pill{margin-inline-start:auto;}
+@media (max-width:359px){.offer b svg{display:none;} .tl button{font-size:14px;}}
 /* Versicherungen: jede auf eigener Fläche, "Werbung" oben in der Ecke, damit der Text Platz hat */
 .tiles{display:grid; gap:10px; margin-top:14px;}
 .tiles .line{position:relative; gap:14px; padding:14px; border-radius:var(--r); background:var(--tile); transition:transform .2s var(--ease), background-color .15s ease;}
@@ -218,15 +223,9 @@ main > .note{margin-top:28px;}
 .care{margin:0 2px 8px; font-size:15px; line-height:1.7; color:var(--text);} .care b{display:block; font-size:17px; color:var(--ink);}
 .lines .line + .line,.lines li + li .line{border-top:1px solid var(--line); border-radius:0;}
 .use-in > .fine{margin:10px 2px 0;}
-.brand{display:flex; align-items:center; gap:12px; min-height:84px; padding:10px 14px; border-radius:var(--r-in); background:var(--bg);}
-.smart + .brand,.brand + .btn{margin-top:10px;}
-.logo{flex:0 0 112px; display:grid; place-items:center;}
-.logo img{width:auto; height:auto; max-width:112px; max-height:50px;}
-.say{flex:1; min-width:0; font-size:15px; line-height:1.5;}
-.brand em,.btn em,.line em,.smart em,.flat em{font-size:13px; font-style:normal; font-weight:400; color:var(--muted);}
-.btn em,.smart em{color:#B9C1BE;}
-.use .btn{padding-inline:18px;} .use .btn span{flex:1;}
-/* .smart: Das Logo hat einen schwarzen Grund, auf schwarzer Fläche verschwindet seine Kante */
+.btn em,.line em,.flat em{font-size:13px; font-style:normal; font-weight:400; color:var(--muted);}
+.btn em{color:#B9C1BE;}
+.tabs3 .btn{padding-inline:18px;} .tabs3 .btn span{flex:1;}
 .free{font-size:15px; font-weight:700;}
 .lines{margin-top:6px;}
 .line{display:flex; align-items:center; gap:12px; min-height:54px; padding:8px 6px; border-radius:var(--r-in);}
@@ -261,7 +260,6 @@ footer :focus-visible{outline-color:var(--lime);}
 [dir=ltr] .rows{inset:0 auto auto 0; border-left:0; border-right:1px solid var(--edge);}
 [dir=ltr] .tabs{padding:0 0 0 26px;}
 [dir=ltr] .btn .amt{padding:0 0 0 12px; border-right:0; border-left:1.5px solid rgba(18,22,10,.25);}
-[dir=ltr] .smart:not(.c24) img{margin:0 0 0 -14px;}
 [lang=de] .line small[lang=de]{display:none;}
 
 @media (max-width:359px){[lang=de] .row{gap:12px; padding-inline:14px 12px;} [lang=de] .second{gap:10px;} .tool{padding:14px 12px;} .res b{font-size:36px;} .cells{grid-template-columns:minmax(0,1fr) 104px; padding-inline:34px 10px;} [dir=ltr] .cells{padding-inline:34px 10px;} .sheet.front{grid-template-columns:1fr 36px; gap:6px;} .donut{width:36px; height:36px;} .bars{gap:0;} .bars .b{margin-inline-end:1px;} .tabs i:last-child{display:none;} .brand{gap:10px; padding-inline:12px;} .logo{flex-basis:92px;} .logo img{max-width:92px;}}
@@ -271,7 +269,6 @@ footer :focus-visible{outline-color:var(--lime);}
 /* Dunkle Ansicht: nur über den Schalter. Flächen werden nach vorne heller, Lime bleibt Hauptaktion und Ergebnis */
 [data-theme=dark]{color-scheme:dark; --bg:#101615; --card:#1B2321; --ink:#EEF2F0; --text:#CBD3CF; --muted:#A5B0AC; --line:#323D3A; --fill:#34403C; --foot:#1B2321; --tile:#29332F; --paid:#83938D; --track:#3D4946; --grid:#222C29; --cell1:#2D3835; --cell2:#26302D; --edge:#3B4743; --sheet-green:#86D9A5; --menu:#2A3532; --shadow:0 0 0 1px rgba(255,255,255,.06); --shadow-up:0 0 0 1px rgba(255,255,255,.18);}
 [data-theme=dark] .curve-line{stroke:#C4E600;}
-[data-theme=dark] .brand{background:#262F2D;} [data-theme=dark] .logo{padding:6px 8px; border-radius:10px; background:#fff;} [data-theme=dark] .logo img{max-width:96px; max-height:42px;}
 [data-theme=dark] .lang-menu{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.6);}
 [data-theme=dark] .sheet{filter:brightness(.9);}
 [data-theme=dark] .try input::-webkit-slider-thumb{border-color:#1B2321; box-shadow:0 0 0 1.5px #DAFF00;}
@@ -283,5 +280,4 @@ footer :focus-visible{outline-color:var(--lime);}
 [data-theme=dark] main svg [stroke="#D5DAD6"]{stroke:#4B5854;}
 [data-theme=dark] main svg .cut[fill]{fill:var(--card);} [data-theme=dark] main svg path.cut:not([fill]){stroke:var(--card);}
 @media (hover:hover){[data-theme=dark] .btn.dark:hover{background:#404D49;} [data-theme=dark] .line:hover{background:#262F2D;} [data-theme=dark] .tiles .line:hover{background:#303B38;}}
-[data-theme=dark] .mini{box-sizing:content-box; margin:-4px -5px; padding:4px 5px; border-radius:6px; background:#fff;}
 [data-theme=dark] main .tiles svg .cut[fill]{fill:var(--tile);}

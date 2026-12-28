@@ -46,21 +46,23 @@
       g2D: 'Wege, Schulden abzuzahlen, auf Arabisch',
       free: 'Gratis',
       use: 'Was ich selbst nutze',
-      inv: 'Anlageplattformen',
+      inv: 'Broker',
       invD: 'Um Aktien und ETFs zu kaufen',
       ad: 'Werbung',
       fav: 'Mein Favorit, und kostenlos',
       smart: 'Konto eröffnen',
+      close: 'Schließen',
+      open: 'Anzeigen',
       saveH: 'So sparst du Geld',
       imp: 'Impressum',
       dse: 'Datenschutz',
       uae: 'Für die <b>VAE</b>',
       finder: 'Plattform für dein Land finden',
-      acc: 'Bankkonten',
+      acc: 'Konten',
       accD: 'Für Gehalt und tägliche Ausgaben',
       acc2: 'Girokonten vergleichen',
       tip: 'Klicke auf der nächsten Seite auf <mark>Jetzt vergleichen</mark> und wähle, was zu dir passt.',
-      card: 'Kreditkarten',
+      card: 'Karten',
       cardD: 'Zum Bezahlen und Einkaufen',
       card1: 'Kreditkarten vergleichen',
       power: 'Strom und Gas sparen',
@@ -117,21 +119,23 @@
       g2D: 'The best ways to pay off debt, in Arabic',
       free: 'Free',
       use: 'What I use',
-      inv: 'Investing platforms',
+      inv: 'Platforms',
       invD: 'For buying stocks and ETFs',
       ad: 'Ad',
       fav: 'My favorite, and free',
       smart: 'Open account',
+      close: 'Close',
+      open: 'Show',
       saveH: 'How to save money',
       imp: 'Legal notice',
       dse: 'Privacy policy',
       uae: 'If you live in the <b>UAE</b>',
       finder: 'Find a platform for your country',
-      acc: 'Bank accounts',
+      acc: 'Accounts',
       accD: 'For your salary and daily spending',
       acc2: 'Compare bank accounts',
       tip: 'On the next page, tap <mark lang="de">Jetzt vergleichen</mark> to pick what suits you best.',
-      card: 'Credit cards',
+      card: 'Cards',
       cardD: 'For payments and shopping',
       card1: 'Compare credit cards',
       power: 'Save on electricity and gas',
@@ -184,6 +188,28 @@
 
   document.addEventListener('click', e => { if(!langBox.contains(e.target)) langBox.open = false; });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && langBox.open){ langBox.open = false; langBox.firstElementChild.focus(); } });
+
+  // Reiter "Was ich nutze": Tippen oder Pfeiltasten
+  const list = document.querySelector('.tl'), tabs = [...list.querySelectorAll('[role=tab]')];
+  const pick = n => {
+    tabs.forEach((b, k) => {
+      b.setAttribute('aria-selected', k === n);
+      b.tabIndex = k === n ? 0 : -1;
+      $('tp-' + k).hidden = k !== n;
+    });
+    list.style.setProperty('--n', n);
+  };
+  tabs.forEach((b, n) => {
+    b.addEventListener('click', () => pick(n));
+    b.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key] * (document.documentElement.dir === 'rtl' ? -1 : 1);
+      if(!step) return;
+      e.preventDefault();
+      const to = (n + step + tabs.length) % tabs.length;
+      pick(to);
+      tabs[to].focus();
+    });
+  });
 
   // Lesefortschritt oben. Aufklappen ändert die Seitenhöhe, deshalb auch auf die Größe hören
   const bar = $('progress');
