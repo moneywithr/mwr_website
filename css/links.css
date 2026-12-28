@@ -226,6 +226,7 @@ mark{color:inherit; font-weight:700; background:linear-gradient(to top,transpare
 @keyframes wobble{20%{transform:rotate(-9deg);}45%{transform:rotate(6deg);}70%{transform:rotate(-3deg);}}
 
 footer{max-width:560px; margin:44px auto 0; padding:0 16px calc(28px + env(safe-area-inset-bottom)); text-align:center; font-size:15px; color:var(--muted);}
+.copy{display:flex; flex-wrap:wrap; justify-content:center; gap:0 8px; margin-top:6px; font-size:14px;}
 footer nav{display:flex; justify-content:center; gap:22px;}
 footer nav a{min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:3px;}
 

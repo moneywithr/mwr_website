@@ -79,6 +79,7 @@
       goal: 'Was ist dein finanzielles Ziel?',
       goalD: 'Das ist ein Daruma aus Japan. Setzt du dir ein Ziel, malst du ein Auge aus. Erreichst du es, das zweite. Tipp ihn an.',
       goalGo: 'Weg berechnen',
+      rights: 'Alle Rechte vorbehalten.',
       done: 'Dein Ziel steht! Rechne jetzt aus, wie viel du monatlich investieren musst, um das zweite Auge auszumalen.',
       rate: 'Euro pro Monat',
       eye: 'Auge des Daruma ausmalen',
@@ -152,6 +153,7 @@
       goal: 'What is your money goal?',
       goalD: 'This is a daruma from Japan. You paint one eye when you set a goal, and the other when you reach it. Tap it.',
       goalGo: 'Plan your path',
+      rights: 'All rights reserved.',
       done: 'You have a goal! Now work out how much to invest each month to paint the second eye.',
       rate: 'euros per month',
       eye: 'Paint the eye of the daruma',
@@ -219,6 +221,8 @@
   // Zurück aus einem Rechner: dort kann die Sprache gewechselt worden sein
   addEventListener('pageshow', e => { if(e.persisted) setLang(saved()); });
   setLang(saved());
+
+  $('year').textContent = new Date().getFullYear();
 
   daruma.addEventListener('click', e => {
     const b = e.currentTarget;
