@@ -39,7 +39,7 @@
   if(year) year.textContent = new Date().getFullYear();
 
 
-  // ---------- 5) Bewertungen: Reihe zum Wischen + Dialog (bewegt sich nicht von selbst) ----------
+  // ---------- 5) Bewertungen: drei sichtbar, Rest per Button; Antippen öffnet den ganzen Text ----------
   // Gleiche Daten wie dort (Name, Text, Datum, Flagge), Reihenfolge bei jedem Aufruf zufällig.
   (function(){
     // Pro Bewertung ein ausgewählter Satz, groß über dem gekürzten Text (nur auf dieser Seite;
@@ -66,10 +66,9 @@
       if(r.name === 'Mari') c.text = c.text.replace(/\u{1F605}+/gu, '');
       return c;
     });
-    var row = document.getElementById('cn-row');
     var track = document.getElementById('cn-track');
     var dialog = document.getElementById('cn-dialog');
-    if(!row || !track || !reviews.length) return;
+    if(!track || !reviews.length) return;
     var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
     // feste Reihenfolge (stärkste zuerst); Namen, die hier fehlen, kommen ans Ende
     var ORDER = ['Hiba','Inas','Fulla','Dr. Ahmad','Mari','Reham','Murad','Tala','Wafaa','Laila','Maysa','Haidar','Mustafa','Mahmud'];
@@ -103,7 +102,15 @@
       b.addEventListener('click', function(){ show(r); });
       return b;
     }
-    reviews.forEach(function(r){ track.appendChild(card(r, false)); });
+    var SHOW = 3, more = document.getElementById('cn-reviews-more');
+    reviews.forEach(function(r, i){ var c = card(r, false); c.hidden = i >= SHOW; track.appendChild(c); });
+    if(more && N > SHOW){
+      more.textContent += ' (' + N + ')'; more.hidden = false;
+      more.addEventListener('click', function(){
+        Array.from(track.children).forEach(function(c){ c.hidden = false; });
+        more.hidden = true; track.children[SHOW].focus({ preventScroll:true });
+      });
+    }
 
     // --- Dialog ---
     var openReview = null;
@@ -136,25 +143,6 @@
       var dx = e.changedTouches[0].clientX - touchX; touchX = null;
       if(Math.abs(dx) >= 60) step((dx > 0) === RTL ? 1 : -1);
     }, { passive:true });
-
-    // Pfeil-Buttons (nur Desktop sichtbar): eine Karte weiter. RTL: "weiter" = nach links.
-    var prev = document.getElementById('cn-row-prev'), next = document.getElementById('cn-row-next');
-    function stepRow(dir){
-      var c = track.querySelector('.cn-review');
-      var w = c ? c.offsetWidth + 16 : 320;
-      row.scrollBy({ left: (RTL ? -dir : dir) * w, behavior: reduced ? 'auto' : 'smooth' });
-    }
-    function updateNav(){
-      if(!prev) return;
-      var max = row.scrollWidth - row.clientWidth;
-      var pos = Math.abs(row.scrollLeft); // RTL: scrollLeft läuft ins Negative
-      prev.disabled = pos < 4;
-      next.disabled = pos > max - 4;
-    }
-    if(prev){ prev.addEventListener('click', function(){ stepRow(-1); }); next.addEventListener('click', function(){ stepRow(1); }); }
-    row.addEventListener('scroll', updateNav, { passive:true });
-    window.addEventListener('resize', updateNav);
-    updateNav();
   })();
 
   // ---------- 2) Scroll-Reveal ----------
@@ -569,14 +557,13 @@
     hint.hidden = false;
   })();
 
-  // ---------- 11) Kürzer auf dem Handy: Sitzungen 2 und 3 sowie die Detailtabelle zu, FAQ erst 6 Fragen ----------
+  // ---------- 11) Kürzer auf dem Handy: Detailtabelle zu, FAQ erst 6 Fragen ----------
   (function(){
     var small = window.matchMedia('(max-width:859.98px)');
-    var ses = document.querySelectorAll('.cn-sessions details');
     var facts = document.querySelector('.cn-more');
-    function fit(){ ses.forEach(function(d, i){ d.open = !small.matches || i === 0; }); if(facts) facts.open = !small.matches; }
+    function fit(){ if(facts) facts.open = !small.matches; }
     fit(); if(small.addEventListener) small.addEventListener('change', fit);
-    [].concat(Array.from(ses), facts || []).forEach(function(d){ d.querySelector('summary').addEventListener('click', function(e){ if(!small.matches) e.preventDefault(); }); });
+    if(facts) facts.querySelector('summary').addEventListener('click', function(e){ if(!small.matches) e.preventDefault(); });
 
     var more = document.getElementById('cn-faq-more'), qs = document.querySelectorAll('#cn-faq details'), SHOW = 6;
     if(!more || qs.length <= SHOW) return;
