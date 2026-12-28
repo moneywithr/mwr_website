@@ -566,13 +566,14 @@
     hint.hidden = false;
   })();
 
-  // ---------- 11) Kürzer auf dem Handy: Detailtabelle zu, FAQ erst 6 Fragen ----------
+  // ---------- 11) Kürzer auf dem Handy: Sitzungen 2 und 3 sowie die Detailtabelle zu, FAQ erst 6 Fragen ----------
   (function(){
     var small = window.matchMedia('(max-width:859.98px)');
     var facts = document.querySelector('.cn-more');
-    function fit(){ if(facts) facts.open = !small.matches; }
+    var ses = document.querySelectorAll('.cn-sessions details');
+    function fit(){ ses.forEach(function(d, i){ d.open = !small.matches || i === 0; }); if(facts) facts.open = !small.matches; }
     fit(); if(small.addEventListener) small.addEventListener('change', fit);
-    if(facts) facts.querySelector('summary').addEventListener('click', function(e){ if(!small.matches) e.preventDefault(); });
+    [].concat(Array.from(ses), facts || []).forEach(function(d){ d.querySelector('summary').addEventListener('click', function(e){ if(!small.matches) e.preventDefault(); }); });
 
     var more = document.getElementById('cn-faq-more'), qs = document.querySelectorAll('#cn-faq details'), SHOW = 6;
     if(!more || qs.length <= SHOW) return;
