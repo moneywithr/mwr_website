@@ -91,6 +91,19 @@ a.card:active,.btn:active,.brand:active{transform:scale(.975); transition-durati
 .facts{display:flex; flex-wrap:wrap; gap:2px 16px; margin:14px 2px 0; font-size:15px; color:var(--muted);}
 .facts li::before{content:""; display:inline-block; width:7px; height:7px; margin-inline-end:7px; border-radius:2px; background:var(--lime); box-shadow:0 0 0 1px rgba(14,21,20,.35); vertical-align:middle;}
 
+/* Kompakte Karte: Text und Mini-Blatt nebeneinander */
+.fx{height:24px; font-size:12px;} .cols{height:17px;} .tabs{height:24px; font-size:12px;}
+.cells{display:grid; grid-template-columns:minmax(0,1fr) 124px; gap:8px 12px; align-items:center; padding:9px 38px 9px 12px;}
+.what{order:-1;} .what h3{font-size:18px;} .what p{text-wrap:balance; margin:2px 0 0; font-size:15px; line-height:1.5;}
+.sheets{height:88px; margin:0;}
+.sheet{border-radius:6px; box-shadow:0 3px 10px rgba(14,21,20,.16);}
+.sheet.back{top:4px;}
+.sheet.front{inset:auto 0 6px 4px; height:66px; padding:7px 8px; grid-template-columns:1fr 46px; gap:7px;}
+.sheet .nums{display:none;} .bars{height:48px; gap:1px;} .bars .b{margin-inline-end:2px;} .donut{width:46px; height:46px;}
+.cells .btn{grid-column:1/-1; min-height:44px; padding-block:4px; font-size:17px;}
+.cells .facts{grid-column:1/-1; margin:0; gap:0 12px; font-size:13px; line-height:1.5; justify-content:space-between;}
+.cells .facts li::before{width:6px; height:6px; margin-inline-end:5px;}
+
 /* Zweites Produkt */
 .second{display:flex; align-items:center; gap:14px; min-height:92px; margin-top:14px; padding:14px 16px;}
 .chain{flex:0 0 76px; width:76px; height:57px; overflow:visible; fill:none; stroke:var(--ink); stroke-width:5.5; stroke-linecap:round;}
@@ -200,6 +213,6 @@ footer h2{color:var(--ink); font-size:20px;}
 footer nav{display:flex; justify-content:center; gap:22px;}
 footer nav a{min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:3px;}
 
-@media (max-width:359px){.tool{padding:14px 12px;} .goal{flex-direction:column; text-align:center;} .goal button{flex-basis:auto; width:140px;} .sheet.front{gap:8px; grid-template-columns:auto 1fr 66px;} .donut{width:66px; height:66px;} .res b{font-size:36px;} .cells{padding-left:10px; padding-right:36px;} .tabs i:last-child{display:none;} .brand{gap:10px; padding-inline:12px;} .logo{flex-basis:92px;} .logo img{max-width:92px;}}
+@media (max-width:359px){.tool{padding:14px 12px;} .goal{flex-direction:column; text-align:center;} .goal button{flex-basis:auto; width:140px;} .res b{font-size:36px;} .cells{grid-template-columns:minmax(0,1fr) 104px; padding-left:10px; padding-right:34px;} .sheet.front{grid-template-columns:1fr 36px; gap:6px;} .donut{width:36px; height:36px;} .bars{gap:0;} .bars .b{margin-inline-end:1px;} .tabs i:last-child{display:none;} .brand{gap:10px; padding-inline:12px;} .logo{flex-basis:92px;} .logo img{max-width:92px;}}
 @media (min-width:600px){.hero{margin-top:24px; border-radius:var(--r) var(--r) 0 0;}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *,*::before,*::after{animation:none !important; transition:none !important;}}
