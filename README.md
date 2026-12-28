@@ -66,6 +66,13 @@ Schlüsseln in `js/i18n.js`; nur Anschrift und Aufbau stehen doppelt und müssen
 Besucherzahlen: `js/links-stats.js` (GoatCounter, ohne Cookies), Auswertung unter `moneywithrami.goatcounter.com`.
 Ändert sich daran etwas, auch den Absatz in `/links/datenschutz/` anpassen.
 
+Zustimmung unter `/links/`: `js/links-consent.js`. Rechner-Ergebnisse werden nur nach „Zustimmen“ gespeichert,
+„Ablehnen“ schaltet auch die Statistik ab. Die Hauptseiten sind davon nicht betroffen.
+
+Ladezeit unter `/links/`: kleine Schriften `fonts/links-*.woff2` (aus den IBM-Plex-Dateien, nur benötigte Zeichen),
+Foto als `img/links/rami-*.avif`. `css/links-base.css` ist `style.css` ohne die großen Schriften und wird von
+`node tools/stamp-assets.js` erzeugt, nie von Hand ändern. Die Rechner werden von `/links/` aus vorgeladen (`#warm`).
+
 Hell/Dunkel unter `/links/`: `js/links-theme.js` (im `<head>`). Hell ist immer der Start, dunkel nur über den
 Schalter. `color-scheme: only light` verhindert, dass Safari (Adaptive Dark Mode) die Seite selbst umfärbt.
 Dunkle Farben: Block `[data-theme=dark]` am Ende von `css/links.css` und `css/links-tools.css`.

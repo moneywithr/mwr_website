@@ -217,11 +217,19 @@
 
   // Lesefortschritt oben. Aufklappen ändert die Seitenhöhe, deshalb auch auf die Größe hören
   const bar = $('progress');
-  let wait = 0;
+  // Nur Scrollen bewegt den Balken: Ändert sich die Seitenhöhe (Reiter, Aufklappen, Sprache), bleibt sein Stand,
+  // und ab dieser Stelle läuft er ohne Sprung bis 0 oben und 1 unten weiter
+  let wait = 0, max = -1, part0 = 0, y0 = 0, shown = 0;
   const progress = () => {
     wait = 0;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+    const y = Math.max(0, scrollY), now = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if(now !== max){
+      if(max < 0) shown = now > 0 ? Math.min(1, y / now) : 0;
+      max = now; y0 = y; part0 = shown;
+    } else if(y >= max - 1) shown = 1;
+    else if(y <= y0) shown = y0 ? part0 * y / y0 : 0;
+    else shown = part0 + (1 - part0) * (y - y0) / (max - y0);
+    bar.style.transform = `scaleX(${shown})`;
   };
   const ask = () => { wait ||= requestAnimationFrame(progress); };
   addEventListener('scroll', ask, { passive: true });
@@ -274,6 +282,17 @@
   // Zurück aus einem Rechner: dort kann die Sprache gewechselt worden sein
   addEventListener('pageshow', e => { if(e.persisted) setLang(saved()); });
   setLang(saved());
+
+  // Sobald alles hier geladen ist, die Dateien der Rechner vorladen: dann öffnen sie sofort. Nicht bei Datensparmodus
+  const net = navigator.connection || {};
+  const warm = () => {
+    if(net.saveData || /2g/.test(net.effectiveType || '')) return;
+    const links = $('warm').content;
+    if(document.createElement('link').relList.supports('prefetch')) document.head.append(links);
+    else links.querySelectorAll('link').forEach(l => fetch(l.href).catch(() => {}));   // Safari
+  };
+  const later = () => setTimeout(warm, 600);
+  if(document.readyState === 'complete') later(); else addEventListener('load', later);
 
   $('year').textContent = new Date().getFullYear();
 }

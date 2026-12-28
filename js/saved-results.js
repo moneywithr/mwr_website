@@ -33,6 +33,9 @@ window.SavedResults = (function(){
       document.cookie = key + '=; max-age=0; path=/; samesite=lax';
   }
 
+  // Unter /links/... nur mit Zustimmung (js/links-consent.js). Auf den Hauptseiten gibt es MWRSave nicht
+  const allowed = () => !window.MWRSave || window.MWRSave.ok();
+
   function fmtDate(d){
     const dd = String(d.getDate()).padStart(2, '0');
     const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -123,6 +126,7 @@ window.SavedResults = (function(){
     }
 
     function showForm(){
+      if(!allowed()){ window.MWRSave.ask(showForm); return; }
       const slot = document.getElementById('sr-form-slot');
       if(slot.querySelector('.save-result-form')) return;
       slot.innerHTML =
@@ -138,6 +142,7 @@ window.SavedResults = (function(){
       document.getElementById('sr-confirm-btn').addEventListener('click', confirmSave);
 
       function confirmSave(){
+        if(!allowed()){ window.MWRSave.ask(confirmSave); return; }
         const name = nameInput.value.trim() || t('savedResultsUnnamed');
         items.forEach(it => it.active = false);
         items.unshift({
@@ -175,7 +180,7 @@ window.SavedResults = (function(){
           const item = items.find(it => it.id === id);
           if(!item) return;
           items.forEach(it => it.active = (it.id === id));
-          persistItems(storeKey, items);
+          if(allowed()) persistItems(storeKey, items);
           applySnapshot(config.fields, item.values);
           renderList();
         });

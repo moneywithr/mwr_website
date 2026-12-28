@@ -15,7 +15,10 @@
     ['/e6ySJuf', 'Haftpflicht'], ['/PDkR35H', 'Kfz-Versicherung'], ['/mSYWUaS', 'Rechtsschutz'],
     ['instagram.com', 'Instagram'], ['tiktok.com', 'TikTok'], ['youtube.com', 'YouTube'], ['mailto:', 'E-Mail']
   ];
+  // Wer im Hinweis ablehnt (js/links-consent.js), wird nicht gezählt
+  const refused = () => { try { return localStorage.getItem('mwr_links_ok') === 'no'; } catch(e){ return false; } };
   const send = data => {
+    if(refused()) return;
     data.rnd = Math.random().toString(36).slice(2, 7);
     const url = 'https://' + CODE + '.goatcounter.com/count?' + new URLSearchParams(data);
     if(!navigator.sendBeacon || !navigator.sendBeacon(url)) new Image().src = url;

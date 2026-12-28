@@ -36,6 +36,19 @@ function hashOf(assetPath) {
   return h;
 }
 
+// css/links-base.css ist style.css ohne die grossen IBM-Plex-Sans-Schriften, nur fuer /links/<name>/:
+// dort stehen kleine Schriften in links-tools.css. Wird hier erzeugt, nie von Hand aendern.
+const basePath = path.join(ROOT, 'css/links-base.css');
+const base = '/* Erzeugt aus style.css von tools/stamp-assets.js, nicht von Hand aendern */\n'
+  + fs.readFileSync(path.join(ROOT, 'css/style.css'), 'utf8')
+    .replace(/@font-face\s*\{[^}]*\}\s*/g, (face) => (/IBM Plex Sans/.test(face) ? '' : face));
+const baseOld = !fs.existsSync(basePath) || fs.readFileSync(basePath, 'utf8') !== base;
+if (baseOld && !checkOnly) fs.writeFileSync(basePath, base);
+if (baseOld && checkOnly) {
+  console.error('css/links-base.css passt nicht zu css/style.css. Bitte ausfuehren: node tools/stamp-assets.js');
+  process.exit(1);
+}
+
 const files = execSync("git ls-files '*.html'", { cwd: ROOT })
   .toString()
   .split('\n')
