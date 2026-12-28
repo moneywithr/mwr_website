@@ -196,17 +196,16 @@ main > .note{margin-top:28px;}
 .use-in{padding:2px 14px 16px;}
 /* Reiter: ein Angebot je Thema sofort sichtbar. Logos auf eigener Fläche, da für hellen bzw. schwarzen Grund gemacht */
 .ln em{font-size:13px; font-style:normal; color:var(--muted);}
-.smart{padding:12px 16px 16px; border-radius:var(--r-in); background:#000; color:#fff;}
-.smart-top{display:flex; align-items:center; justify-content:space-between;}
-.smart img{margin:0 -14px 0 0;}
-.smart p{display:flex; align-items:center; gap:8px; margin:-6px 0 12px; font-weight:600;}
+.smart{padding:20px 16px 16px; border-radius:var(--r-in); background:#000; color:#fff;}
+.smart-top{gap:12px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between;}
+.smart img{margin:0;}
+.smart p{display:flex; align-items:center; gap:8px; margin:0 0 14px; font-weight:600;}
 .smart p svg{width:20px; height:20px; fill:var(--lime);}
 .smart .btn .go{opacity:1;}
 .tabs3 .smart .btn{position:relative; width:max-content; min-height:44px; padding:4px 18px; gap:10px; font-size:16px;} .smart .btn .go{flex-basis:15px; width:15px; height:15px;}
 .smart.c24{padding-top:16px;} .smart.c24 .smart-top{margin-bottom:12px;} .smart.c24 img{width:auto; height:44px; margin:0; filter:brightness(0) invert(1);}
-/* .smart: Das Logo hat einen schwarzen Grund, auf schwarzer Fläche verschwindet seine Kante. C24 dort in Weiß */
+/* .smart: Das Logo hat einen schwarzen Grund, auf schwarzer Fläche verschwindet seine Kante (nachgeschärft aus smartbroker-plus-v2.png). C24 dort in Weiß */
 .smart em{font-size:13px; font-style:normal; color:#B9C1BE;}
-[dir=ltr] .smart:not(.c24) img{margin:0 0 0 -14px;}
 .ln{display:flex; align-items:center; gap:10px; min-height:54px; padding:6px 4px; font-size:16px; line-height:1.45; transition:transform .2s var(--ease);} .ln .t{flex:1;} .ln + .ln{border-top:1px solid var(--line);} .ln .go{width:16px; flex-basis:16px;}
 [role=tabpanel] .tip{margin:8px 2px 0;}
 .tabs3{padding:8px 14px 16px;} .tl{position:relative; display:grid; grid-template-columns:repeat(3,1fr); margin:0 -6px 12px; padding:0; border-radius:16px; background:var(--tile);}
@@ -226,7 +225,7 @@ main > .note{margin-top:28px;}
 .pill{white-space:nowrap; display:inline-flex; align-items:center; gap:9px; min-height:40px; padding:0 14px; border-radius:99px; background:var(--tile); font-size:15px; font-weight:700;} .pill .c{display:none;} .pill i{position:relative; width:12px; height:12px;} .pill i::before,.pill i::after{content:""; position:absolute; inset:5px 0; background:currentColor; transition:transform .2s ease;} .pill i::after{transform:rotate(90deg);}
 .use[open] .o{display:none;} .use[open] .c{display:inline;} .use[open] .pill{background:#DAFF00; color:#12160A;} .use[open] .pill i::after{transform:none;}
 .use summary{flex-wrap:wrap;} .use summary .txt{min-width:124px;} .use summary .pill{margin-inline-start:auto;}
-@media (max-width:359px){[lang=ar] .tl button{padding-inline:12px;} .tl button{font-size:14px;} [lang=de] .tl button{font-size:13px;}}
+@media (max-width:359px){.smart:not(.c24) img{width:160px; height:auto;} [lang=ar] .tl button{padding-inline:12px;} .tl button{font-size:14px;} [lang=de] .tl button{font-size:13px;}}
 /* Versicherungen: jede auf eigener Fläche, "Werbung" oben in der Ecke, damit der Text Platz hat */
 .tiles{display:grid; gap:10px; margin-top:14px;}
 .tiles .line{position:relative; gap:14px; padding:14px; border-radius:var(--r); background:var(--tile); transition:transform .2s var(--ease), background-color .15s ease;}
