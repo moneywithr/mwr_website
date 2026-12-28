@@ -119,30 +119,37 @@ a.card:active,.btn:active,.brand:active{transform:scale(.975); transition-durati
 .cover{flex:0 0 56px; width:56px; height:70px; border-radius:6px; box-shadow:0 4px 10px rgba(14,21,20,.22); transform:rotate(-4deg); transition:transform .25s var(--ease);}
 li:nth-child(2) > .row .cover{transform:rotate(4deg);}
 .row:active .cover,.row:hover .cover{transform:rotate(0) scale(1.05);}
-.free{font-size:15px; font-weight:700;}
 
 /* Empfehlungen */
-.accs{overflow:hidden;}
-.acc + .acc{border-top:1px solid var(--line);}
-.acc summary{display:flex; align-items:center; gap:14px; min-height:76px; padding:12px 18px; cursor:pointer; list-style:none;}
-.acc summary::-webkit-details-marker{display:none;}
-.acc summary:focus-visible,.line:focus-visible{outline-offset:-4px;}
-.acc summary i{flex:0 0 11px; height:11px; margin-inline-end:4px; border:solid var(--ink); border-width:0 2.2px 2.2px 0; transform:translateY(-3px) rotate(45deg); transition:transform .22s var(--ease);}
-.acc[open] summary i{transform:translateY(3px) rotate(225deg);}
-.acc[open] .acc-in{animation:drop .22s var(--ease);}
-@keyframes drop{from{opacity:0; transform:translateY(-6px);}}
-.acc-in{padding:0 14px 14px;}
-.brands{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
-.brands li:first-child:nth-last-child(odd){grid-column:1/-1;}
-.brand{display:flex; flex-direction:column; height:100%; padding:10px; border-radius:var(--r-in); background:var(--bg);}
-.logo{display:grid; place-items:center; height:76px; padding:12px;}
-.logo img{width:auto; height:auto; max-width:100%; max-height:46px;}
-.meta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding:2px 4px;}
-.meta small{font-size:14px; line-height:1.4; color:#3C4644;}
-.meta em{font-size:13px; font-style:normal; color:var(--muted);}
-.lines{margin-top:4px;}
+mark{color:inherit; font-weight:700; background:linear-gradient(to top,transparent .1em,var(--lime) .1em,var(--lime) .52em,transparent .52em); -webkit-box-decoration-break:clone; box-decoration-break:clone;}
+.note{margin:-4px 0 16px; font-size:15px; line-height:1.75; color:#3C4644;}
+.note mark{color:var(--ink);}
+.use{padding:18px 16px 16px;}
+.use + .use{margin-top:20px;}
+.use header{display:flex; align-items:center; gap:14px; margin-bottom:16px;}
+.art2{flex:0 0 64px; width:64px; height:56px; overflow:visible;}
+.use h3{font-size:20px; line-height:1.35;}
+.use header p{font-size:15px; line-height:1.5; color:var(--muted);}
+.brand{display:flex; align-items:center; gap:12px; min-height:84px; padding:10px 14px; border-radius:var(--r-in); background:var(--bg);}
+.brand + .brand,.use .btn{margin-top:10px;}
+.logo{flex:0 0 112px; display:grid; place-items:center;}
+.logo img{width:auto; height:auto; max-width:112px; max-height:50px;}
+.say{flex:1; min-width:0; font-size:15px; line-height:1.5;}
+.brand em,.btn em{font-size:13px; font-style:normal; font-weight:400; color:var(--muted);}
+.btn em{color:#B9C1BE;}
+.use .btn{padding-inline:18px;} .use .btn span{flex:1;}
+/* Smartbroker-Logo hat einen schwarzen Grund: Die ganze Fläche wird schwarz, so verschwindet seine Kante */
+.black{background:#000; color:#fff; min-height:116px; flex-wrap:wrap; align-content:center; gap:8px 12px;}
+.black .logo{flex:1; justify-content:start;} .black .logo img{max-width:none; max-height:none; width:150px; height:72px; margin:-8px -12px -8px 0;}
+.black em{color:#B9C1BE;}
+.black .go{stroke:var(--lime); opacity:1;}
+.black .say{order:9; flex:0 0 100%; display:flex; gap:8px;}
+.fav,.gratis,.free{padding:3px 12px; border-radius:999px; font-size:15px; line-height:1.6; font-weight:700;}
+.fav,.free{background:var(--lime); color:#12160A;} .gratis{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);}
+.lines{margin-top:6px;}
 .line{display:flex; align-items:center; gap:12px; min-height:54px; padding:8px 6px; border-radius:var(--r-in);}
 .line b{font-weight:600;}
+.line:focus-visible{outline-offset:-4px;}
 
 /* Daruma */
 .goal{display:flex; align-items:center; gap:14px; padding:18px 18px 20px;}
@@ -166,6 +173,6 @@ footer h2{color:var(--ink); font-size:20px;}
 footer nav{display:flex; justify-content:center; gap:22px;}
 footer nav a{min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:3px;}
 
-@media (max-width:359px){.tool{padding:14px 12px;} .goal{flex-direction:column; text-align:center;} .sheet.front{gap:8px; grid-template-columns:auto 1fr 66px;} .donut{width:66px; height:66px;} .res b{font-size:36px;}}
+@media (max-width:359px){.tool{padding:14px 12px;} .goal{flex-direction:column; text-align:center;} .goal button{flex-basis:auto; width:140px;} .sheet.front{gap:8px; grid-template-columns:auto 1fr 66px;} .donut{width:66px; height:66px;} .res b{font-size:36px;} .use{padding-inline:14px;} .brand{gap:10px; padding-inline:12px;} .logo{flex-basis:92px;} .logo img{max-width:92px;}}
 @media (min-width:600px){.hero{margin-top:24px; border-radius:var(--r) var(--r) 0 0;}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *,*::before,*::after{animation:none !important; transition:none !important;}}
