@@ -57,7 +57,7 @@ html[dir=ltr] .lt-back svg{transform:scaleX(-1);}
 .lang-now{display:flex;} .lang-now span{display:none;}
 .lang-chev{width:16px; height:16px; transition:transform .2s ease;}
 .lang[open] .lang-chev{transform:rotate(180deg);}
-.lang-menu{position:absolute; z-index:5; top:50px; inset-inline-end:0; min-width:158px; padding:6px; border-radius:16px; background:var(--panel); box-shadow:0 12px 32px -6px rgba(14,21,20,.4);}
+.lang-menu{position:absolute; z-index:5; top:50px; left:0; min-width:158px; padding:6px; border-radius:16px; background:var(--panel); box-shadow:0 12px 32px -6px rgba(14,21,20,.4);} html[dir=ltr] .lang-menu{left:auto; right:0;}
 .lang .lang-menu button{display:flex; align-items:center; gap:12px; width:100%; min-height:46px; margin:0; padding:0 12px; border:0; border-radius:11px; background:none; color:var(--ink); font:inherit; letter-spacing:0; text-align:left; cursor:pointer;}
 .lang .lang-menu button:active,.lang .lang-menu [aria-pressed=true]{background:var(--menu);}
 .lang [aria-pressed=true]::after{content:""; width:6px; height:11px; margin:-3px 3px 0 auto; border:solid var(--ink); border-width:0 2.4px 2.4px 0; transform:rotate(45deg);}
