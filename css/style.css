@@ -621,8 +621,9 @@ body.lang-ar .switch-row .label{font-size:17px;}
 .switch::after{
   content:'';
   position:absolute;
-  top:50%;left:3px;
-  width:16px;height:16px;
+  top:50%;left:1px;
+  box-sizing:border-box; /* "*" gilt nicht für ::after, sonst käme der Rand obendrauf und der Thumb säße rechts zu weit außen */
+  width:18px;height:18px;
   background:#FFFFFF;
   border:1px solid rgba(32,30,31,.18);
   border-radius:50%;
@@ -634,13 +635,13 @@ body.lang-ar .switch-row .label{font-size:17px;}
    beim Sprachwechsel/Umschalten hängen, weil eine Transition nie sauber zu
    oder von "auto" animieren kann (der Browser springt dann inkonsistent,
    manchmal bleibt die alte Position optisch stehen). Deshalb wieder wie
-   ursprünglich: nur "left", nie "right", beide Ruhepositionen (3px bzw.
-   19px) sind rechnerisch exakt symmetrisch (38px Innenbreite - 16px Thumb -
-   3px Rand auf beiden Seiten), unabhängig von der Sprache. Aus/An liegen im
+   ursprünglich: nur "left", nie "right", beide Ruhepositionen (1px bzw.
+   19px) sind rechnerisch exakt symmetrisch (38px Innenbreite - 18px Thumb -
+   1px Abstand auf beiden Seiten, genau wie oben und unten), unabhängig von der Sprache. Aus/An liegen im
    Arabischen auf der gespiegelten Seite (rechts/links statt links/rechts). */
 .switch.on::after{left:19px;}
 body.lang-ar .switch::after{left:19px;}
-body.lang-ar .switch.on::after{left:3px;}
+body.lang-ar .switch.on::after{left:1px;}
 
 .fields{
   max-height:0;

@@ -76,7 +76,8 @@ html[dir=ltr] .lt-back svg{transform:scaleX(-1);}
 .lt .switch-row .label{font-size:16px; line-height:1.5;}
 .lt .switch{transform:scale(1.25); margin-inline:6px; flex-shrink:0; background:#7C8986; border-color:transparent;}
 .lt .switch.on{background:var(--switch,#0E1514);}
-.lt .switch.on::after{background:var(--mint); border-color:transparent;}
+.lt .switch::after{border-color:transparent;}
+.lt .switch.on::after{background:var(--mint);}
 .lt .fields.open{max-height:900px;}
 
 /* Eingaben: 16 px+ (sonst zoomt iOS beim Antippen), 52 px hoch, mit + und - */
