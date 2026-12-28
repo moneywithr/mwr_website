@@ -389,8 +389,9 @@
       'float edgeX(float y){return uX+(y-130.)*.16+5.*sin(y*.047+uX*.05)+2.8*sin(y*.13+2.-uX*.08)+1.6*sin(y*.33+uX*.11)+.9*sin(y*.81+1.);}',
       // vormultipliziertes "darüberlegen"
       'vec4 over(vec4 d,vec4 s){return s+d*(1.-s.a);}',
-      // Flammenfarbe nach Hitze: dunkelrot, orange, gelb, fast weiß
-      'vec3 heat(float t){return clamp(vec3(1.9*t,1.55*t*t-.02,1.5*t*t*t*t-.12),0.,1.);}',
+      // Flammenfarbe nach Hitze, für weißen Grund: Rotorange außen, Orange, sattes Gelb, hellgelber Kern
+      'vec3 heat(float t){vec3 c=mix(vec3(.80,.15,.02),vec3(.97,.36,.02),smoothstep(0.,.28,t));',
+      ' c=mix(c,vec3(1.,.63,.06),smoothstep(.22,.55,t));c=mix(c,vec3(1.,.86,.30),smoothstep(.5,.8,t));return mix(c,vec3(1.,.97,.74),smoothstep(.8,1.,t));}',
       'void main(){',
       ' vec2 p=vec2(gl_FragCoord.x,uH-gl_FragCoord.y)*uScale+uOff;', // SVG-Koordinaten, y nach unten
       ' float yc=clamp(p.y,50.,210.),ex=edgeX(yc),d=p.x-ex;',
@@ -413,8 +414,8 @@
       ' float up=50.-p.y;',
       ' vec2 sp=vec2(p.x*.022+.35*sin(uT*.4+p.y*.02),p.y*.017+uT*.42);',
       ' float sx=p.x-edgeX(50.)-6.-14.*sin(p.y*.025+uT*.7);',
-      ' float sm=smoothstep(.42,.85,fbm(sp+fbm(sp*1.7)))*exp(-sx*sx/900.)*smoothstep(130.,20.,p.y);',
-      ' c=over(c,vec4(vec3(.36,.35,.35),1.)*sm*.42);',
+      ' float sm=smoothstep(.42,.85,fbm(sp+fbm(sp*1.7)))*exp(-sx*sx/900.)*smoothstep(130.,20.,p.y)*smoothstep(-32.,8.,p.y);',
+      ' c=over(c,vec4(vec3(.42,.41,.41),1.)*sm*.34);',
       // 3) Flammen: Rauschen steigt auf, wird verzerrt und zur Spitze hin ausgedünnt
       ' float h=(210.-yc)/160.;',                       // 0 unten, 1 oben am Schein
       ' float top=clamp(up/(62.*uHeat),0.,1.);',
@@ -430,18 +431,18 @@
       ' f*=smoothstep(218.,200.,p.y)*smoothstep(-62.,-30.,p.y+10.*top);',
       ' f=clamp(f,0.,1.);',
       ' float i=pow(f,.85)*(1.-.25*top);',
-      ' vec3 fc=heat(.16+i*.80);',
-      ' float fa=clamp(smoothstep(0.,.42,f)*.94*(1.-.55*top),0.,1.);',
+      ' vec3 fc=heat(i);',
+      ' float fa=clamp(smoothstep(0.,.36,f)*.96*(1.-.5*top),0.,1.);',
       // Schein der Flammen in der Luft
       ' float halo=exp(-abs(d)/30.)*exp(-max(up,0.)/38.)*smoothstep(240.,195.,p.y)*flick*(1.-on);',
-      ' c=over(c,vec4(vec3(.95,.30,.05)*halo*.30,halo*.30));',
+      ' c=over(c,vec4(vec3(1.,.55,.16)*halo*.20,halo*.20));',
       ' c=over(c,vec4(fc*fa,fa));',
       // 4) Funken
       ' for(int k=0;k<12;k++){float fk=float(k),sd=hash(vec2(fk,1.7));float sT=uT*(.34+.3*sd)+sd*9.;float ph=fract(sT),id=floor(sT);',
       '  float r1=hash(vec2(fk+id,5.1)),r2=hash(vec2(fk+id*1.3,8.3));float y0=70.+130.*r1;',
       '  vec2 s=vec2(edgeX(y0)+4.+(r2-.35)*44.*ph+6.*sin(ph*9.+r1*20.),y0-(70.+90.*r2)*ph);',
       '  float g=length((p-s)*vec2(1.,.75)),b=(1.-ph)*smoothstep(0.,.06,ph)*(.6+.4*sin(uT*20.+fk*3.));',
-      '  float a=clamp(smoothstep(1.5,.2,g)+.25*exp(-g*g/9.),0.,1.)*b;c=over(c,vec4(vec3(1.,.66,.25)*a,a));}',
+      '  float a=clamp(smoothstep(1.5,.2,g)+.25*exp(-g*g/9.),0.,1.)*b;c=over(c,vec4(vec3(.98,.42,.04)*a,a));}',
       ' gl_FragColor=c;}'
     ].join('\n');
 

@@ -992,6 +992,6 @@ details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
   .cn-card:hover{transform:none;}
 }
 
-/* Brennender Schein: dunkle Bühne, damit das Feuer leuchtet; Canvas mit Feuer liegt über dem SVG */
-.cn-infl-stage{overflow:hidden; isolation:isolate; padding:26px 14px 6px; border-radius:16px; background:radial-gradient(120% 90% at 50% 100%, #1B1A18, #0B0D0D 70%);}
-.cn-bn-canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+/* Brennender Schein: Canvas mit Feuer liegt über dem SVG und ragt seitlich in den Kartenrand */
+.cn-infl-stage{isolation:isolate; padding:26px 0 0;}
+.cn-bn-canvas{position:absolute; top:0; left:-20px; width:calc(100% + 40px); height:100%; pointer-events:none;}
