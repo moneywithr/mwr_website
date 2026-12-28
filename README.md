@@ -63,6 +63,7 @@ dieselbe Rechenlogik wie `/calculator/…`; nur Aussehen und Bedienung kommen au
 Kein Link führt von dort zurück auf die Hauptseite: `/links/brokers/` (Broker-Finder, ohne TradersPlace),
 `/links/impressum/` und `/links/datenschutz/` sind eigene Seiten. Ihre Texte kommen aus denselben
 Schlüsseln in `js/i18n.js`; nur Anschrift und Aufbau stehen doppelt und müssen in beiden Seiten geändert werden.
+Besucherzahlen: `js/links-stats.js` (GoatCounter) ist vorbereitet, aber aus, bis dort ein Code steht.
 
 ## Coaching-Seiten und Warteliste
 
