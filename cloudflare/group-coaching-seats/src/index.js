@@ -7,6 +7,10 @@
 // Benötigte Secrets (per `wrangler secret put ...` gesetzt, siehe README):
 //   STRIPE_WEBHOOK_SECRET  -> Signing secret des Stripe-Webhooks (whsec_...)
 //   BREVO_API_KEY          -> API-Key aus Brevo (SMTP & API -> API keys & MCP)
+//   MEET_LINK              -> Google-Meet-Link der Sessions (nie in wrangler.toml, das Repo ist öffentlich)
+//
+// Optional (in wrangler.toml unter [vars]):
+//   PAYMENT_LINK_ID        -> plink_... ; nur Zahlungen über diesen Stripe-Payment-Link zählen
 //
 // KV-Keys:
 //   "taken"          -> Anzahl bereits bezahlter Plätze (String, Zahl)
@@ -46,15 +50,16 @@ async function handleSeats(env) {
 // https://docs.stripe.com/webhooks#verify-manually
 async function verifyStripeSignature(rawBody, signatureHeader, secret) {
   if (!signatureHeader) return false;
-  const parts = Object.fromEntries(
-    signatureHeader.split(",").map((p) => {
-      const [k, v] = p.split("=");
-      return [k, v];
-    })
-  );
-  const timestamp = parts.t;
-  const v1 = parts.v1;
-  if (!timestamp || !v1) return false;
+  // Der Header kann mehrere v1-Signaturen enthalten (z.B. während das Webhook-
+  // Secret in Stripe erneuert wird). Es reicht, wenn eine davon passt.
+  let timestamp = "";
+  const candidates = [];
+  for (const part of signatureHeader.split(",")) {
+    const [k, v] = part.trim().split("=");
+    if (k === "t") timestamp = v;
+    else if (k === "v1" && v) candidates.push(v);
+  }
+  if (!secret || !timestamp || !candidates.length) return false;
 
   // Gegen Replay: Zeitstempel darf nicht zu alt sein (5 Minuten Toleranz).
   const age = Math.abs(Date.now() / 1000 - parseInt(timestamp, 10));
@@ -72,10 +77,12 @@ async function verifyStripeSignature(rawBody, signatureHeader, secret) {
   const computed = [...new Uint8Array(sigBuffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
   // Konstante-Zeit-Vergleich.
-  if (computed.length !== v1.length) return false;
-  let diff = 0;
-  for (let i = 0; i < computed.length; i++) diff |= computed.charCodeAt(i) ^ v1.charCodeAt(i);
-  return diff === 0;
+  return candidates.some((v1) => {
+    if (computed.length !== v1.length) return false;
+    let diff = 0;
+    for (let i = 0; i < computed.length; i++) diff |= computed.charCodeAt(i) ^ v1.charCodeAt(i);
+    return diff === 0;
+  });
 }
 
 function confirmationEmailHtml(env) {
@@ -144,7 +151,15 @@ async function handleWebhook(request, env) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
-    if (session.payment_status === "paid") {
+    // Ohne Filter würde jede andere Zahlung im selben Stripe-Konto einen Platz belegen.
+    const isCoaching = !env.PAYMENT_LINK_ID || session.payment_link === env.PAYMENT_LINK_ID;
+    if (session.payment_status === "paid" && isCoaching) {
+      // Lieber abbrechen als eine Bestätigung ohne Link verschicken: bei einem
+      // Fehler stellt Stripe dasselbe Event später automatisch erneut zu.
+      if (!env.MEET_LINK) {
+        console.error("MEET_LINK secret missing");
+        return new Response("not configured", { status: 500 });
+      }
       const taken = await getTaken(env);
       const total = parseInt(env.TOTAL_SEATS || "5", 10);
       const next = Math.min(total, taken + 1);

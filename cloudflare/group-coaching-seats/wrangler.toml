@@ -4,7 +4,8 @@ compatibility_date = "2024-11-01"
 
 [vars]
 TOTAL_SEATS = "5"
-MEET_LINK = "https://meet.google.com/vgw-oevr-bko"
+# MEET_LINK steht bewusst NICHT hier: das Repo ist oeffentlich, und der Link ist
+# die Eintrittskarte fuer zahlende Teilnehmer. Als Secret setzen (siehe README).
 SENDER_EMAIL = "moneywithrami@gmail.com"
 SENDER_NAME = "Money with Rami"
 

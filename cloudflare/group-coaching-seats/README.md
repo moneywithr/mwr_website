@@ -50,6 +50,25 @@ Stripe ruft `POST /stripe-webhook` auf, sobald jemand erfolgreich bezahlt hat.
    `js/group-coaching.js` die Konstante `SEATS_API` auf deine Worker-URL setzen
    (z. B. `https://mwr-group-coaching-seats.<dein-konto>.workers.dev`).
 
+7. Den Google-Meet-Link als Secret hinterlegen (nach `wrangler deploy`):
+   ```bash
+   wrangler secret put MEET_LINK
+   ```
+   Der Link darf **nicht** in `wrangler.toml` stehen: dieses Repo ist öffentlich,
+   und wer den Link hat, kommt ohne Zahlung in die Sessions. Fehlt das Secret,
+   antwortet der Webhook mit Fehler 500 und Stripe versucht es später erneut.
+
+8. Optional, wenn über dasselbe Stripe-Konto noch andere Zahlungen laufen: in
+   `wrangler.toml` unter `[vars]` `PAYMENT_LINK_ID = "plink_..."` eintragen.
+   Dann zählen nur Zahlungen über diesen Payment-Link.
+
+## Vor jeder neuen Runde
+
+- Neuen Google-Meet-Link anlegen und als Secret setzen (Schritt 7).
+- Termine anpassen: `confirmationEmailHtml()` in `src/index.js` und die Texte
+  `groupCoachingProgramDates` / `groupCoachingFaqA3` in `js/i18n.js`.
+- Zähler auf 0 setzen (siehe unten).
+
 ## Zähler manuell zurücksetzen oder ändern
 
 ```bash
