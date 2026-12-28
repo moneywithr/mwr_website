@@ -52,6 +52,14 @@ Die Rechner-Seiten (`/calculator/…`) tragen `data-coach-box` im `<body>`, dann
 `js/coach-box.js` vor dem Footer die Box "Hilfe beim Einstieg?" mit Link zu
 `/one-on-one-coaching/` ein.
 
+## Handy-Linkseite /links/ (versteckte Vorschau)
+
+`/links/` ist die Linkseite fürs Handy (`css/links.css`), noindex und nirgends verlinkt.
+Darunter liegen die fünf Rechner in neuer Optik (`/links/investment/` usw.). Sie nutzen
+dieselbe Rechenlogik wie `/calculator/…`; nur Aussehen und Bedienung kommen aus
+`css/links-tools.css` und `js/links-tools.js`. Ändert sich ein Eingabefeld in
+`/calculator/…`, muss es hier von Hand nachgezogen werden.
+
 ## Coaching-Seiten und Warteliste
 
 - `/one-on-one-coaching/`: öffentlich, Buchung über Cal.com (`moneywithrami/15min`).
