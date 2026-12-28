@@ -43,8 +43,11 @@
     return { finalValue: portfolio, contributed, feesPaid, snapshots };
   }
 
+  let lastSeries = null;
   function drawChart(noCost, etf, fonds){
-    const H = window.MWR_CHART_H || 360, padL = 56, padT = 20, padB = 34;
+    lastSeries = [noCost, etf, fonds];
+    const { W, H } = window.ChartHelpers.size($('chart-svg'));
+    const padL = 56, padT = 20, padB = 34;
     const n = noCost.snapshots.length;
     const maxV = Math.max(...noCost.snapshots) * 1.06 || 1; // Fallback verhindert Division durch 0, wenn nie eingezahlt wird
     // Ziffern bleiben in Mono/Sans wie bei DE/EN (nicht IBM Plex Sans Arabic),
@@ -62,7 +65,6 @@
     const calloutW = Math.max(valueW, labelW);
     const padR = Math.max(calloutW + 8 + 10, 40);
 
-    const W = window.MWR_CHART_W || 860; // schmaler auf den Handy-Seiten unter /links/
     const { x, y } = window.ChartHelpers.scales({ padL, padT, padR, padB, W, H, n, maxV });
 
     const pathETF = window.ChartHelpers.pathFor(etf.snapshots, x, y);
@@ -206,6 +208,8 @@
       render();
     });
   }
+  window.ChartHelpers.onResize($('chart-svg'), ()=>{ if(lastSeries) drawChart(...lastSeries); });
+
   bindSwitch('sw-einmal','fields-einmal','einmalActive');
   bindSwitch('sw-sparplan','fields-sparplan','sparplanActive');
 

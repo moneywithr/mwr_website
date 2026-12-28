@@ -791,7 +791,7 @@ body.lang-ar .info-tip-glyph::before{content:"؟";}
   position:absolute;
   bottom:calc(100% + 9px);
   left:50%;
-  transform:translateX(-50%);
+  transform:translateX(calc(-50% + var(--tip-shift, 0px))); /* --tip-shift: initTips() in common.js */
   background:var(--ink);
   color:#FFFFFF;
   font-family:'IBM Plex Sans',sans-serif;
@@ -826,6 +826,8 @@ body.lang-ar .info-tip::before{
   transition:opacity .15s ease;
   z-index:30;
 }
+/* Unsichtbare Blasen nehmen sonst weiter Platz ein und verbreitern die Seite auf dem Handy. */
+.info-tip:not(:hover):not(:focus)::before{display:none;}
 .info-tip:hover::before, .info-tip:hover::after,
 .info-tip:focus::before, .info-tip:focus::after{
   opacity:1;
@@ -1167,13 +1169,13 @@ body.lang-ar .stat-card .v{font-size:28px;}
    Zukunft=purple, Kurzfristiges Sparen=Limette). */
 .stat-card.spend-fixed{background:var(--periwinkle-dim);}
 .stat-card.spend-fixed .v{color:#31417A;}
-.stat-card.spend-fixed .k{color:#31417A; opacity:.75;}
+.stat-card.spend-fixed .k{color:#31417A;}
 .stat-card.spend-variable{background:#FCE1D6;}
-.stat-card.spend-variable .v{color:var(--exuberant-orange);}
-.stat-card.spend-variable .k{color:var(--exuberant-orange); opacity:.8;}
+.stat-card.spend-variable .v{color:#9C3413;}
+.stat-card.spend-variable .k{color:#9C3413;}
 .stat-card.spend-save{background:#F7FFCC;}
 .stat-card.spend-save .v{color:#5C6600;}
-.stat-card.spend-save .k{color:#5C6600; opacity:.75;}
+.stat-card.spend-save .k{color:#5C6600;}
 .stat-card .sub{font-size:13px; color:var(--text-muted); margin-top:6px;}
 body.lang-ar .stat-card .sub{font-size:14.5px;}
 
@@ -1441,7 +1443,7 @@ body.lang-ar .b-row .b-val{font-weight:600;}
    (z.B. .currency-switch) aussehen sollen, statt wie ein Browser-Standard-
    Dropdown. Wird für "Was möchtest du berechnen?" und die Länderauswahl im
    Broker-Finder verwendet; Optionsliste kann per JS statisch oder dynamisch
-   befüllt werden (siehe initCustomSelects() in common.js). */
+   befüllt werden (siehe initLists() in common.js). */
 .custom-select{position:relative;}
 .custom-select-btn{
   width:100%;
@@ -1691,14 +1693,14 @@ body.lang-ar #broker-placeholder{font-size:15px;}
   border-bottom:2px solid var(--line);
   flex-wrap:wrap;
 }
-.broker-country-head h3{
+.broker-country-head h2{
   font-family:'IBM Plex Sans',sans-serif;
   font-weight:700;
   font-size:18px;
   margin:0;
   color:var(--ink);
 }
-body.lang-ar .broker-country-head h3{font-family:'IBM Plex Sans Arabic',sans-serif; font-size:19.5px;}
+body.lang-ar .broker-country-head h2{font-family:'IBM Plex Sans Arabic',sans-serif; font-size:19.5px;}
 .broker-count{font-size:12.5px; color:var(--text-muted); font-weight:500; font-family:'IBM Plex Mono',monospace;}
 body.lang-ar .broker-count{font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; font-size:14px;}
 
@@ -2061,10 +2063,12 @@ body.lang-ar .insurance-need-list li{font-size:14.5px; line-height:1.8;}
 .insurance-need-list li strong{font-weight:700;}
 
 .insurance-need-source{
-  font-size:12px;
+  font-size:12.5px;
+  line-height:1.7;
   color:var(--text-muted);
   margin:-8px 0 0;
 }
+.insurance-need-source + .insurance-need-source{margin-top:6px;}
 body.lang-ar .insurance-need-source{font-size:13px;}
 
 /* Zweck-Hinweis: kein Verkauf, sondern Hilfe zur eigenen Entscheidung -
@@ -2504,7 +2508,6 @@ body.lang-ar .service-card .service-name{font-family:'IBM Plex Sans Arabic',sans
   font-size:13px;
   line-height:1.5;
   margin-top:5px;
-  opacity:.72;
 }
 body.lang-ar .service-card .service-desc{font-size:13.5px;}
 
@@ -2516,7 +2519,7 @@ body.lang-ar .service-card .service-desc{font-size:13.5px;}
 .service-card .service-name-de{
   font-size:11px;
   font-weight:600;
-  opacity:.55;
+  color:var(--text-muted);
   margin-top:2px;
   line-height:1.3;
   unicode-bidi:plaintext;
@@ -2586,8 +2589,8 @@ body.lang-ar .service-card .service-cta-arrow svg{transform:scaleX(-1);}
   .service-card{padding:14px; border-radius:18px; gap:12px;}
   .service-card .service-name{font-size:14.5px;}
   body.lang-ar .service-card .service-name{font-size:15.5px;}
-  .service-card .service-name-de{font-size:10px;}
-  body.lang-ar .service-card .service-name-de{font-size:10.5px;}
+  .service-card .service-name-de{font-size:11px;}
+  body.lang-ar .service-card .service-name-de{font-size:11px;}
   .service-card .service-desc{font-size:12px;}
   body.lang-ar .service-card .service-desc{font-size:12.5px;}
   .service-card-icon{width:36px;height:36px;}
@@ -2953,7 +2956,7 @@ body.lang-ar .newsletter-compact .newsletter-desc{font-size:13.5px;}
   text-align:start;
 }
 .newsletter-disclaimer{
-  font-size:11.5px;
+  font-size:12.5px;
   line-height:1.6;
   color:var(--text-muted);
   margin:16px 0 0;
@@ -3406,3 +3409,41 @@ html{scroll-behavior:smooth;}
 .energy-jump:hover{background:#244a23;}
 .energy-jump svg{width:18px; height:18px;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
+/* ===== Bedienbarkeit: Trefferflächen, Tastatur-Fokus, sehr schmale Handys =====
+   WCAG 2.2 (2.5.8) verlangt mindestens 24px; auf dem Handy sind es hier meist
+   40px und mehr. Die Seiten unter /links/ (body.lt) haben eigene Regeln. */
+body{overflow-wrap:break-word;}
+.sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;}
+.switch:focus-visible,.info-tip:focus-visible,input[type=range]:focus-visible{outline:3px solid #685CC8; outline-offset:3px;}
+.currency-switch-menu li:focus,.custom-select-menu li:focus{outline:none;}
+.currency-switch-menu li:focus-visible,.custom-select-menu li:focus-visible{outline:2px solid #685CC8; outline-offset:-2px; background:#F0EEFA;}
+body:not(.lt) .info-tip{width:24px; height:24px; border:3px solid transparent; background-clip:padding-box; box-sizing:border-box;}
+body:not(.lt) .switch-row{cursor:pointer;}
+.switch::before{content:''; position:absolute; inset:-11px -4px;}
+.brand-name{padding:4px 0;}
+body:not(.lt) input[type=range]{height:32px; padding:12px 0; border-radius:16px; background-clip:content-box; cursor:pointer;}
+.lang-btn{min-height:32px;}
+.breadcrumb a{display:inline-block; padding:4px 0;}
+footer .copyright a,footer .copyright button{display:inline-block; padding:3px 0;}
+.newsletter-optin-checkbox{width:24px; height:24px; margin-top:0;}
+.saved-result-name{background:none; border:0; padding:4px 0; font-family:inherit; text-align:start; cursor:pointer; min-width:0;}
+.saved-result-name:focus-visible{outline-offset:-2px;}
+body:not(.lt) .saved-result-remove{min-width:32px; min-height:32px;}
+@media (max-width:640px){
+  .lang-btn{min-height:36px;}
+  .tools-quick-nav-item{min-height:42px;}
+  .category-switch-btn{min-height:40px;}
+  body:not(.lt) .saved-result-remove{min-width:40px; min-height:40px;}
+}
+@media (max-width:359px){
+  .b-group{padding:12px 10px 4px;}
+  .b-group .b-row{gap:8px; font-size:13px;}
+  .legal-page h1{font-size:26px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+}
+
+/* 404.html */
+.not-found-actions{display:flex; flex-wrap:wrap; gap:12px;}

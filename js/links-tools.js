@@ -65,23 +65,6 @@
     });
   }
 
-  function switches(){
-    document.querySelectorAll('.lt .switch-row').forEach(row=>{
-      const sw = row.querySelector('.switch');
-      if(!sw) return;
-      const label = row.querySelector('.label');
-      label.id = label.id || sw.id + '-label';
-      sw.setAttribute('role', 'switch');
-      sw.setAttribute('aria-labelledby', label.id);
-      sw.tabIndex = 0;
-      const sync = ()=> sw.setAttribute('aria-checked', sw.classList.contains('on'));
-      sync();
-      new MutationObserver(sync).observe(sw, { attributes:true, attributeFilter:['class'] });
-      row.addEventListener('click', e=>{ if(!sw.contains(e.target) && !e.target.closest('.info-tip')) sw.click(); });
-      pressable(sw, ()=> sw.click());
-    });
-  }
-
   function segments(){
     ['spar-target-select', 'fire-target-select'].forEach(id=>{
       const el = $(id);
@@ -196,7 +179,7 @@
   document.addEventListener('input', ()=> requestAnimationFrame(fills));
   document.addEventListener('change', ()=> requestAnimationFrame(fills));
 
-  groups(); costs(); steppers(); switches(); segments(); hints();
+  groups(); costs(); steppers(); segments(); hints();
   document.addEventListener('DOMContentLoaded', ()=>{ texts(); langMenu(); live(); fills(); });
   document.addEventListener('mwr:langchange', ()=>{
     texts(); langMenu();

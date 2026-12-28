@@ -12,14 +12,12 @@
   var DE = document.documentElement.lang === 'de';
   var RTL = document.documentElement.dir !== 'ltr';
   var T = DE ? {
-    review: function(n){ return 'Bewertung von ' + n + ', tippen zum Lesen'; },
     year1: 'Nach 1 Jahr', year2: null, yearsPre: 'Nach ', years: function(y){ return ' Jahren'; },
     valuetext: function(y, v){ return y + ' Jahre: ' + v + ' Euro von 100'; },
     badEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
     noConsent: 'Bitte stimme der Weitergabe deiner E-Mail an Brevo zu.',
     locale: 'de-DE'
   } : {
-    review: function(n){ return 'تقييم ' + n + '، اضغط لتقرأه كامل'; },
     year1: 'بعد سنة', year2: 'بعد سنتين', yearsPre: 'بعد ', years: function(y){ return ' ' + (y <= 10 ? 'سنين' : 'سنة'); },
     valuetext: function(y, v){ return y + ' سنين: ' + v + ' يورو من 100'; },
     badEmail: 'اكتب إيميل صحيح.',
@@ -58,7 +56,7 @@
       b.type = 'button';
       b.className = 'cn-review cn-card';
       if(dup){ b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
-      else b.setAttribute('aria-label', T.review(r.name));
+      else b.setAttribute('aria-haspopup', 'dialog');
       var p = document.createElement('p');
       p.className = 'cn-review-text'; p.dir = 'auto'; p.textContent = r.text.trim();
       var foot = document.createElement('span'); foot.className = 'cn-review-foot';

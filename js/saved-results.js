@@ -1,32 +1,36 @@
 // Wiederverwendbares "Ergebnis speichern"-Panel für die Rechner-Seiten.
 // Speichert eine Momentaufnahme der Eingabefelder rein clientseitig in
-// einem Cookie (keine Anmeldung, kein Server) und erlaubt, zwischen
+// localStorage (keine Anmeldung, kein Server) und erlaubt, zwischen
 // gespeicherten Ständen umzuschalten. Wird pro Seite mit einer eigenen
 // Feldliste initialisiert, siehe initSavedResults() am Ende von
 // investment-calculator.js / fund-comparison-calculator.js /
 // financial-freedom-calculator.js.
 window.SavedResults = (function(){
   const MAX_ITEMS = 15;
-  const COOKIE_DAYS = 365;
 
-  function getCookie(name){
-    const escaped = name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1');
-    const match = document.cookie.match(new RegExp('(?:^|; )' + escaped + '=([^;]*)'));
-    return match ? decodeURIComponent(match[1]) : null;
-  }
-  function setCookie(name, value){
-    const maxAge = COOKIE_DAYS * 24 * 60 * 60;
-    document.cookie = name + '=' + encodeURIComponent(value) + '; max-age=' + maxAge + '; path=/; samesite=lax';
-  }
-  function loadItems(cookieKey){
+  // Früher lagen die Ergebnisse in Cookies. Cookies gehen aber bei jedem Aufruf
+  // an den Server mit und fassen nur rund 4 KB (mehr ging still verloren).
+  // Vorhandene Cookies werden einmalig übernommen und erst danach gelöscht.
+  function parseItems(raw){
     try{
-      const raw = getCookie(cookieKey);
       const parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
     }catch(e){ return []; }
   }
-  function persistItems(cookieKey, items){
-    setCookie(cookieKey, JSON.stringify(items.slice(0, MAX_ITEMS)));
+  function readOldCookie(key){
+    const hit = document.cookie.split('; ').find(c=> c.startsWith(key + '='));
+    if(!hit) return null;
+    try{ return decodeURIComponent(hit.slice(key.length + 1)); }catch(e){ return null; }
+  }
+  function loadItems(key){
+    const stored = window.Site.store.get(key);
+    const items = parseItems(stored !== null ? stored : readOldCookie(key));
+    if(stored === null && items.length) persistItems(key, items);
+    return items;
+  }
+  function persistItems(key, items){
+    if(window.Site.store.set(key, JSON.stringify(items.slice(0, MAX_ITEMS))))
+      document.cookie = key + '=; max-age=0; path=/; samesite=lax';
   }
 
   function fmtDate(d){
@@ -89,9 +93,9 @@ window.SavedResults = (function(){
     const insertAfter = config.insertAfter;
     if(!insertAfter) return;
     const t = window.Site.t;
-    const cookieKey = 'mwr_saved_' + config.cookieKey;
+    const storeKey = 'mwr_saved_' + config.cookieKey;
 
-    let items = loadItems(cookieKey);
+    let items = loadItems(storeKey);
 
     const panel = document.createElement('div');
     panel.className = 'saved-results-panel';
@@ -123,7 +127,7 @@ window.SavedResults = (function(){
       if(slot.querySelector('.save-result-form')) return;
       slot.innerHTML =
         '<div class="save-result-form">'
-        + '<input type="text" id="sr-name-input" placeholder="' + t('savedResultsNamePlaceholder') + '">'
+        + '<input type="text" id="sr-name-input" maxlength="60" aria-label="' + t('savedResultsNamePlaceholder') + '" placeholder="' + t('savedResultsNamePlaceholder') + '">'
         + '<button type="button" class="save-result-confirm" id="sr-confirm-btn">' + t('savedResultsConfirm') + '</button>'
         + '<button type="button" class="save-result-cancel" id="sr-cancel-btn">' + t('savedResultsCancel') + '</button>'
         + '</div>';
@@ -142,7 +146,7 @@ window.SavedResults = (function(){
           active: true,
           values: captureSnapshot(config.fields),
         });
-        persistItems(cookieKey, items);
+        persistItems(storeKey, items);
         slot.innerHTML = '';
         renderList();
       }
@@ -157,10 +161,10 @@ window.SavedResults = (function(){
       list.innerHTML = items.map(it =>
         '<div class="saved-result-item' + (it.active ? ' active' : '') + '" data-id="' + Number(it.id) + '">'
         + '<div class="saved-result-main"><span class="saved-result-dot"></span>'
-        + '<span class="saved-result-name">' + escapeHtml(it.name) + '</span></div>'
+        + '<button type="button" class="saved-result-name"' + (it.active ? ' aria-current="true"' : '') + '>' + escapeHtml(it.name) + '</button></div>'
         + '<div style="display:flex;align-items:center;gap:8px;">'
         + '<span class="saved-result-date">' + fmtDate(new Date(it.id)) + '</span>'
-        + '<button type="button" class="saved-result-remove" data-remove="' + Number(it.id) + '">×</button>'
+        + '<button type="button" class="saved-result-remove" data-remove="' + Number(it.id) + '" aria-label="' + t('savedResultsRemove') + '">×</button>'
         + '</div></div>'
       ).join('');
 
@@ -171,7 +175,7 @@ window.SavedResults = (function(){
           const item = items.find(it => it.id === id);
           if(!item) return;
           items.forEach(it => it.active = (it.id === id));
-          persistItems(cookieKey, items);
+          persistItems(storeKey, items);
           applySnapshot(config.fields, item.values);
           renderList();
         });
@@ -181,7 +185,7 @@ window.SavedResults = (function(){
           e.stopPropagation();
           const id = Number(btn.dataset.remove);
           items = items.filter(it => it.id !== id);
-          persistItems(cookieKey, items);
+          persistItems(storeKey, items);
           renderList();
         });
       });

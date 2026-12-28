@@ -15,15 +15,23 @@ window.Site = (function(){
   // Erstbesucher (kein gespeicherter Wert) bekommen immer Arabisch, die
   // Hauptzielgruppe, unabhängig von der Gerätesprache. Sobald jemand die Sprache
   // per Umschalter wählt, wird das in localStorage gemerkt und bleibt bestehen.
+  // Zugriff auf localStorage kann werfen (gesperrte Cookies, manche In-App-
+  // Browser). Ohne Absicherung bliebe die ganze Seite ohne Skript.
+  const store = {
+    get(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } },
+    set(key, value){ try{ localStorage.setItem(key, value); return true; }catch(e){ return false; } },
+    remove(key){ try{ localStorage.removeItem(key); }catch(e){} },
+  };
+
   function detectLang(){
-    const stored = localStorage.getItem(LANG_KEY);
-    if(stored && window.I18N && window.I18N[stored]) return stored;
+    const stored = store.get(LANG_KEY);
+    if(stored && window.I18N && Object.prototype.hasOwnProperty.call(window.I18N, stored)) return stored;
     return 'ar';
   }
 
   const state = {
     lang: detectLang(),
-    currency: CURRENCIES.includes(localStorage.getItem(CURRENCY_KEY)) ? localStorage.getItem(CURRENCY_KEY) : 'EUR',
+    currency: CURRENCIES.includes(store.get(CURRENCY_KEY)) ? store.get(CURRENCY_KEY) : 'EUR',
   };
 
   function t(key){ return window.I18N[state.lang][key]; }
@@ -63,7 +71,11 @@ window.Site = (function(){
       el.textContent = t(el.getAttribute('data-i18n'));
     });
     document.querySelectorAll('[data-i18n-tip]').forEach(el=>{
-      el.setAttribute('data-tip', t(el.getAttribute('data-i18n-tip')));
+      const tip = t(el.getAttribute('data-i18n-tip'));
+      el.setAttribute('data-tip', tip);
+      // Der Hinweis selbst steht nur in einem CSS-Pseudo-Element. Auf den
+      // Seiten unter /links/ (.lt) übernimmt das links-tools.js.
+      if(!el.closest('.lt')){ el.setAttribute('role', 'note'); el.setAttribute('aria-label', tip); }
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
@@ -84,7 +96,9 @@ window.Site = (function(){
     const titleKey = document.body.getAttribute('data-i18n-title');
     if(titleKey) document.title = t(titleKey);
     document.querySelectorAll('.lang-btn').forEach(btn=>{
-      btn.classList.toggle('active', btn.getAttribute('data-lang') === state.lang);
+      const active = btn.getAttribute('data-lang') === state.lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     updateCurrencyUI();
     document.querySelectorAll('.category-switch').forEach(el=>{
@@ -100,7 +114,7 @@ window.Site = (function(){
     wrap.classList.add('lang-fade');
     window.setTimeout(()=>{
       state.lang = lang;
-      localStorage.setItem(LANG_KEY, lang);
+      store.set(LANG_KEY, lang);
       applyStatic();
       // Andere Skripte (rechner.js, roi.js, broker.js) hören auf dieses Event,
       // um ihre eigenen dynamischen Inhalte (Zahlen, Charts) neu zu rendern.
@@ -281,114 +295,167 @@ window.Site = (function(){
   function setCurrency(code){
     if(!CURRENCIES.includes(code)) return;
     state.currency = code;
-    localStorage.setItem(CURRENCY_KEY, code);
+    store.set(CURRENCY_KEY, code);
     updateCurrencyUI();
     // Rechner-Skripte hören auf dieses Event, um Beträge in der neuen
     // Anzeigewährung neu zu rendern (keine Umrechnung, nur Neuformatierung).
     document.dispatchEvent(new CustomEvent('mwr:currencychange', { detail: { currency: code } }));
   }
 
-  // Bindet Klick-Interaktionen für jede .currency-switch-Instanz (Button öffnet/
-  // schließt das Menü, Optionsklick setzt die Währung). Mehrere Instanzen pro
-  // Seite (Desktop-/Mobil-Variante) bleiben über updateCurrencyUI() synchron.
-  function initCurrencySwitches(){
-    document.querySelectorAll('.currency-switch').forEach(el=>{
+  // Auswahllisten: .currency-switch (Währung) und .custom-select (Ersatz für
+  // native <select>-Elemente). Beide haben denselben Aufbau (Button + ul
+  // role=listbox) und werden hier gemeinsam per Maus, Touch und Tastatur
+  // bedient: Enter/Leertaste/Pfeil runter öffnet, Pfeile/Pos1/Ende wandern,
+  // Enter wählt, Escape schließt und setzt den Fokus zurück auf den Button.
+  // Klicks laufen über die Liste (Delegation), deshalb funktioniert es auch,
+  // wenn eine Seite (z.B. broker.js) die Optionen neu aufbaut. Die eigentliche
+  // Auswahl bleibt beim Seiten-Skript, das auf "customselect:change" hört.
+  const LISTS = [
+    { root: '.currency-switch', btn: '.currency-switch-btn', menu: '.currency-switch-menu', attr: 'data-currency',
+      pick: (el, value)=> setCurrency(value) },
+    { root: '.custom-select', btn: '.custom-select-btn', menu: '.custom-select-menu', attr: 'data-value',
+      pick: (el, value)=> el.dispatchEvent(new CustomEvent('customselect:change', { detail: { value }, bubbles: true })) },
+  ];
+
+  function closeLists(except){
+    LISTS.forEach(cfg=> document.querySelectorAll(cfg.root + '.open').forEach(el=>{
+      if(el === except) return;
+      el.classList.remove('open');
+      el.querySelector(cfg.btn).setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  function initLists(){
+    LISTS.forEach(cfg=> document.querySelectorAll(cfg.root).forEach(el=>{
       if(el._csInit) return;
-      el._csInit = true;
-      const btn = el.querySelector('.currency-switch-btn');
-      const menu = el.querySelector('.currency-switch-menu');
+      const btn = el.querySelector(cfg.btn);
+      const menu = el.querySelector(cfg.menu);
       if(!btn || !menu) return;
+      el._csInit = true;
+
+      const options = ()=> Array.from(menu.querySelectorAll('[' + cfg.attr + ']')).filter(o=> o.offsetParent !== null);
+      const focusOption = i=>{
+        const opts = options();
+        if(!opts.length) return;
+        const opt = opts[Math.max(0, Math.min(i, opts.length - 1))];
+        opt.tabIndex = -1;
+        opt.focus();
+      };
+      const close = refocus=>{ closeLists(); if(refocus) btn.focus(); };
+      const choose = opt=>{ cfg.pick(el, opt.getAttribute(cfg.attr)); close(true); };
 
       btn.addEventListener('click', e=>{
         e.stopPropagation();
         const willOpen = !el.classList.contains('open');
-        document.querySelectorAll('.currency-switch.open').forEach(o=>{
-          o.classList.remove('open');
-          o.querySelector('.currency-switch-btn').setAttribute('aria-expanded','false');
-        });
-        if(willOpen){
-          el.classList.add('open');
-          btn.setAttribute('aria-expanded','true');
+        closeLists();
+        if(!willOpen) return;
+        el.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        // e.detail === 0: per Tastatur ausgelöst, also gleich in die Liste.
+        if(e.detail === 0 && e.isTrusted) focusOption(Math.max(0, options().findIndex(o=> o.classList.contains('active'))));
+      });
+      btn.addEventListener('keydown', e=>{
+        if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+          e.preventDefault();
+          if(!el.classList.contains('open')) btn.click();
+          focusOption(Math.max(0, options().findIndex(o=> o.classList.contains('active'))));
         }
       });
-
-      menu.querySelectorAll('[data-currency]').forEach(opt=>{
-        opt.addEventListener('click', ()=>{
-          setCurrency(opt.getAttribute('data-currency'));
-          el.classList.remove('open');
-          btn.setAttribute('aria-expanded','false');
-        });
+      menu.addEventListener('click', e=>{
+        const opt = e.target.closest('[' + cfg.attr + ']');
+        if(opt){ e.stopPropagation(); choose(opt); }
       });
-    });
-
-    document.addEventListener('click', ()=>{
-      document.querySelectorAll('.currency-switch.open').forEach(o=>{
-        o.classList.remove('open');
-        o.querySelector('.currency-switch-btn').setAttribute('aria-expanded','false');
+      menu.addEventListener('keydown', e=>{
+        const opts = options(), i = opts.indexOf(document.activeElement);
+        const typing = e.target.matches('input'); // Suchfeld in der ETF-Liste
+        if(e.key === 'ArrowDown'){ e.preventDefault(); focusOption(i + 1); }
+        else if(e.key === 'ArrowUp'){ e.preventDefault(); focusOption(i - 1); }
+        else if(!typing && e.key === 'Home'){ e.preventDefault(); focusOption(0); }
+        else if(!typing && e.key === 'End'){ e.preventDefault(); focusOption(opts.length - 1); }
+        else if(e.key === 'Enter' || (!typing && e.key === ' ')){
+          e.preventDefault();
+          if(i >= 0) choose(opts[i]);
+          else if(typing && opts.length === 1) choose(opts[0]);
+        }
+        else if(e.key === 'Tab') closeLists();
       });
-    });
-    document.addEventListener('keydown', e=>{
-      if(e.key === 'Escape'){
-        document.querySelectorAll('.currency-switch.open').forEach(o=> o.classList.remove('open'));
-      }
+      el.addEventListener('keydown', e=>{
+        if(e.key === 'Escape' && el.classList.contains('open')){ e.stopPropagation(); close(true); }
+      });
+    }));
+    document.addEventListener('click', ()=> closeLists());
+  }
+
+  // Schalter (div.switch) für Tastatur und Screenreader. Ein Tipp auf die
+  // Beschriftung schaltet ebenfalls um, nicht nur der kleine Knopf selbst.
+  function initSwitches(){
+    document.querySelectorAll('.switch-row').forEach(row=>{
+      const sw = row.querySelector('.switch'), label = row.querySelector('.label');
+      if(!sw || !label) return;
+      const text = label.querySelector('[data-i18n]') || label;
+      text.id = text.id || sw.id + '-label';
+      sw.setAttribute('role', 'switch');
+      sw.setAttribute('aria-labelledby', text.id);
+      sw.tabIndex = 0;
+      const sync = ()=> sw.setAttribute('aria-checked', sw.classList.contains('on') ? 'true' : 'false');
+      sync();
+      new MutationObserver(sync).observe(sw, { attributes: true, attributeFilter: ['class'] });
+      row.addEventListener('click', e=>{ if(!sw.contains(e.target) && !e.target.closest('.info-tip')) sw.click(); });
+      sw.addEventListener('keydown', e=>{
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sw.click(); }
+      });
     });
   }
 
-  // Bindet Klick-Interaktionen für jede .custom-select-Instanz (Ersatz für
-  // native <select>-Elemente, siehe css .custom-select). Nutzt Event-
-  // Delegation auf .custom-select-menu statt Listener pro <li>, dadurch
-  // funktioniert es auch, wenn eine Seite (z.B. broker.js) die Optionsliste
-  // per innerHTML neu aufbaut, ohne initCustomSelects() erneut aufzurufen.
-  // Die eigentliche Auswahl-Logik bleibt beim jeweiligen Seiten-Skript: hier
-  // wird nur geöffnet/geschlossen und ein "customselect:change"-Event mit
-  // dem gewählten Wert ausgelöst.
-  function initCustomSelects(){
-    document.querySelectorAll('.custom-select').forEach(el=>{
-      if(el._csInit) return;
-      el._csInit = true;
-      const btn = el.querySelector('.custom-select-btn');
-      const menu = el.querySelector('.custom-select-menu');
-      if(!btn || !menu) return;
-
-      btn.addEventListener('click', e=>{
-        e.stopPropagation();
-        const willOpen = !el.classList.contains('open');
-        document.querySelectorAll('.custom-select.open').forEach(o=>{
-          o.classList.remove('open');
-          o.querySelector('.custom-select-btn').setAttribute('aria-expanded','false');
-        });
-        if(willOpen){
-          el.classList.add('open');
-          btn.setAttribute('aria-expanded','true');
-        }
+  // Sichtbare Beschriftungen (.field-label) mit ihren Feldern verbinden, damit
+  // Screenreader sie vorlesen. Felder ohne eigene Beschriftung (z.B. "Was
+  // willst du berechnen?") bekommen den Titel ihres Abschnitts.
+  function initFieldLabels(){
+    let n = 0;
+    const idFor = el=> el.id || (el.id = 'lbl-' + (++n));
+    document.querySelectorAll('.field').forEach(field=>{
+      const own = field.querySelector('.field-label [data-i18n]');
+      const block = field.closest('.block');
+      const label = own || (block && block.querySelector('.section-title [data-i18n], .section-title[data-i18n]'));
+      if(!label) return;
+      field.querySelectorAll('input').forEach(input=>{
+        if(input.closest('.custom-select')) return;
+        if(!input.labels.length && !input.hasAttribute('aria-label') && !input.hasAttribute('aria-labelledby'))
+          input.setAttribute('aria-labelledby', idFor(label));
       });
-
-      menu.addEventListener('click', e=>{
-        const opt = e.target.closest('[data-value]');
-        if(!opt) return;
-        el.classList.remove('open');
-        btn.setAttribute('aria-expanded','false');
-        el.dispatchEvent(new CustomEvent('customselect:change', { detail: { value: opt.getAttribute('data-value') }, bubbles: true }));
+      field.querySelectorAll('.custom-select').forEach(sel=>{
+        const value = sel.querySelector('.custom-select-value');
+        if(value) sel.querySelector('.custom-select-btn').setAttribute('aria-labelledby', idFor(label) + ' ' + idFor(value));
+        sel.querySelector('.custom-select-menu').setAttribute('aria-labelledby', idFor(label));
       });
     });
+    document.querySelectorAll('.currency-switch').forEach(el=>{
+      const code = el.querySelector('.cs-code'), menu = el.querySelector('.currency-switch-menu');
+      if(code && menu) menu.setAttribute('aria-labelledby', idFor(code));
+    });
+  }
 
-    document.addEventListener('click', ()=>{
-      document.querySelectorAll('.custom-select.open').forEach(o=>{
-        o.classList.remove('open');
-        o.querySelector('.custom-select-btn').setAttribute('aria-expanded','false');
-      });
-    });
-    document.addEventListener('keydown', e=>{
-      if(e.key === 'Escape'){
-        document.querySelectorAll('.custom-select.open').forEach(o=> o.classList.remove('open'));
-      }
-    });
+  // Hinweis-Blasen (.info-tip) sind 200px breit und mittig über dem Fragezeichen.
+  // Nah am Bildschirmrand würden sie abgeschnitten, deshalb dort verschieben.
+  function initTips(){
+    const place = e=>{
+      const tip = e.target.closest && e.target.closest('.info-tip');
+      if(!tip) return;
+      const r = tip.getBoundingClientRect(), mid = r.left + r.width / 2, half = 108;
+      const max = document.documentElement.clientWidth;
+      const shift = mid < half ? half - mid : (mid > max - half ? max - half - mid : 0);
+      tip.style.setProperty('--tip-shift', shift.toFixed(1) + 'px');
+    };
+    document.addEventListener('pointerover', place);
+    document.addEventListener('focusin', place);
   }
 
   function init(){
     applyStatic();
-    initCurrencySwitches();
-    initCustomSelects();
+    initLists();
+    initSwitches();
+    initFieldLabels();
+    initTips();
     initCategorySwitch();
     document.querySelectorAll('.lang-btn').forEach(btn=>{
       btn.addEventListener('click', ()=> setLanguage(btn.getAttribute('data-lang')));
@@ -427,7 +494,9 @@ window.Site = (function(){
     // document.fonts.ready sorgt zusätzlich dafür, dass die Fonts (und damit
     // die finalen Zeilenumbrüche/Höhen) schon feststehen, bevor gesprungen wird.
     if(location.hash){
-      const target = document.querySelector(location.hash);
+      let id = location.hash.slice(1);
+      try{ id = decodeURIComponent(id); }catch(e){}
+      const target = document.getElementById(id);
       if(target){
         const jump = ()=> target.scrollIntoView({ block: 'start', behavior: 'instant' });
         if(document.fonts && document.fonts.ready) document.fonts.ready.then(jump).catch(jump);
@@ -500,5 +569,5 @@ window.Site = (function(){
 
   document.addEventListener('DOMContentLoaded', init);
 
-  return { state, t, locale, fmtEUR, fmtCompact, fmtPct, textWidth, setLanguage, setCurrency, applyStatic };
+  return { state, store, t, locale, fmtEUR, fmtCompact, fmtPct, textWidth, setLanguage, setCurrency, applyStatic };
 })();

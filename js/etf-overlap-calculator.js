@@ -246,7 +246,7 @@
 
   // Bei jedem Öffnen die Suche zurücksetzen (alle Optionen wieder sichtbar)
   // und ins Suchfeld fokussieren - der Toggle selbst passiert schon in
-  // common.js (initCustomSelects), dieser Listener kommt danach dran.
+  // common.js (initLists), dieser Listener kommt danach dran.
   function bindSearchReset(selectId){
     const btn = $(selectId).querySelector('.custom-select-btn');
     if(btn._overlapSearchInit) return;

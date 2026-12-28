@@ -7,7 +7,7 @@
 <script>setTimeout(function(){document.documentElement.style.visibility="visible";}, 1500);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Money with Rami | كل شي بتحتاجه عن المصاري</title>
-<meta name="description" content="أدوات مجانية بالعربي: احسب عوائد استثمارك، قارن تكاليف الصناديق وETF، اعرف رأس مال الحرية المالية، ولاقي منصات إستثمارية وحسابات بنكية مجانية.">
+<meta name="description" content="أدوات مجانية بالعربي: احسب عوائد استثمارك، قارن تكاليف الصناديق وETF، اعرف رأس مال الحرية المالية، ولاقي منصات استثمارية وحسابات بنكية مجانية.">
 <meta name="author" content="Rami Alhasan">
 <link rel="canonical" href="https://moneywithrami.com/">
 <!-- Vorschau beim Teilen (erzeugt von tools/sync-html.js) -->
@@ -16,13 +16,13 @@
 <meta property="og:locale" content="ar_AR">
 <meta property="og:url" content="https://moneywithrami.com/">
 <meta property="og:title" content="Money with Rami | كل شي بتحتاجه عن المصاري">
-<meta property="og:description" content="أدوات مجانية بالعربي: احسب عوائد استثمارك، قارن تكاليف الصناديق وETF، اعرف رأس مال الحرية المالية، ولاقي منصات إستثمارية وحسابات بنكية مجانية.">
+<meta property="og:description" content="أدوات مجانية بالعربي: احسب عوائد استثمارك، قارن تكاليف الصناديق وETF، اعرف رأس مال الحرية المالية، ولاقي منصات استثمارية وحسابات بنكية مجانية.">
 <meta property="og:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Money with Rami | كل شي بتحتاجه عن المصاري">
-<meta name="twitter:description" content="أدوات مجانية بالعربي: احسب عوائد استثمارك، قارن تكاليف الصناديق وETF، اعرف رأس مال الحرية المالية، ولاقي منصات إستثمارية وحسابات بنكية مجانية.">
+<meta name="twitter:description" content="أدوات مجانية بالعربي: احسب عوائد استثمارك، قارن تكاليف الصناديق وETF، اعرف رأس مال الحرية المالية، ولاقي منصات استثمارية وحسابات بنكية مجانية.">
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,8 +32,8 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=d8a6c712">
-<link rel="stylesheet" href="/css/coaching.css?v=81c6f5a2">
+<link rel="stylesheet" href="/css/style.css?v=a23ad28d">
+<link rel="stylesheet" href="/css/coaching.css?v=3bb3dd5d">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon/icon-192.png">
@@ -60,15 +60,15 @@
 
 <div class="page-bg" aria-hidden="true"></div>
 
-<div class="top-banner">
+<div class="top-banner" role="banner">
   <div class="top-banner-inner">
     <a class="brand-name" href="/">
       <span class="brand-line">moneywithrami<span class="brand-dot">.</span></span>
     </a>
     <div class="lang-switch">
-      <button class="lang-btn" data-lang="de">DE</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-      <button class="lang-btn active" data-lang="ar">عربي</button>
+      <button type="button" class="lang-btn" data-lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn active" data-lang="ar">عربي</button>
     </div>
   </div>
   <div class="category-switch-row">
@@ -82,6 +82,7 @@
 </div>
 
 <div class="wrap landing-wrap">
+  <main id="main">
 
   <section class="home-hero cat-section" data-category="start">
     <div class="home-hero-eyebrow"><span data-i18n="homeHeroEyebrow">خطوتك الأولى بالاستثمار</span></div>
@@ -106,9 +107,10 @@
   </section>
 
   <div class="landing-services" id="tools" data-hide-on="start">
+    <h1 class="sr-only" data-i18n="landingPageTitle">Money with Rami | كل شي بتحتاجه عن المصاري</h1>
     <div class="services-panel">
       <div class="cat-section" data-category="tools">
-      <div class="section-title" data-i18n="landingToolsSaveTitle">أدوات بستخدمها لأوفر مصاري</div>
+      <h2 class="section-title" data-i18n="landingToolsSaveTitle">أدوات بستخدمها لأوفر مصاري</h2>
       <div class="service-cards">
 
         <a class="service-card card-lime" href="/stuff_i_use/brokerage_finder/">
@@ -124,7 +126,7 @@
             </span>
           </div>
           <div class="service-card-text">
-            <div class="service-name" data-i18n="landingBrokerTitle">منصات إستثمارية</div>
+            <div class="service-name" data-i18n="landingBrokerTitle">منصات استثمارية</div>
             <div class="service-desc" data-i18n="landingBrokerDesc">دورتلك وعملتلك قائمة بأفضل الأماكن الي ممكن تستثمر فيهم حسب بلدك!</div>
           </div>
         </a>
@@ -164,7 +166,7 @@
             </span>
           </div>
           <div class="service-card-text">
-            <div class="service-name" data-i18n="landingCardsTitle">بطاقات إئتمانية</div>
+            <div class="service-name" data-i18n="landingCardsTitle">بطاقات ائتمانية</div>
             <div class="service-desc" data-i18n="landingCardsDesc">لسا عم تدفع رسوم على بطاقتك الائتمانية؟ اختار البطاقة الي بناسبك.</div>
           </div>
         </a>
@@ -207,7 +209,7 @@
       </div>
 
       <div class="cat-section" data-category="calculators">
-      <div class="section-title" data-i18n="landingCatCalculators">الحاسبات</div>
+      <h2 class="section-title" data-i18n="landingCatCalculators">الحاسبات</h2>
       <div class="service-cards">
 
         <a class="service-card card-blue" href="/calculator/investment/">
@@ -405,6 +407,7 @@
         </div>
       </div>
     </div>
+  </main>
 
   <footer>
     <div class="footer-social-banner">
@@ -451,8 +454,8 @@
   </div>
 </dialog>
 
-<script src="/js/i18n.js?v=cb711db0"></script>
-<script src="/js/common.js?v=ebb8a081"></script>
+<script src="/js/i18n.js?v=93a01f0b"></script>
+<script src="/js/common.js?v=6bab19bf"></script>
 <script src="/js/consent.js?v=2f4761b5"></script>
 <script src="/js/coaching-reviews.js?v=3aa90ad0"></script>
 <script src="/js/coaching.js?v=5f876bdf"></script>

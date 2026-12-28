@@ -169,7 +169,7 @@ if (missingKeys.size) {
 if (!totalChanged) {
   console.log('Alle HTML-Platzhalter stimmen mit den arabischen Texten ueberein.');
 } else if (checkOnly) {
-  console.error(`\n${totalChanged} Platzhalter in ${filesChanged} Dateien weichen ab. "node tools/sync-html-fallbacks.js" gleicht sie an.`);
+  console.error(`\n${totalChanged} Platzhalter in ${filesChanged} Dateien weichen ab. "node tools/sync-html.js" gleicht sie an.`);
 } else {
   console.log(`\n${totalChanged} Platzhalter in ${filesChanged} Dateien angeglichen.`);
 }

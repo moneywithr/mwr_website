@@ -88,6 +88,7 @@ body.lang-ar .coaching-title{line-height:1.35; letter-spacing:0;}
 .waitlist-input::placeholder{color:var(--c-muted);}
 .waitlist-input:focus-visible{outline:3px solid #AEC0F2; outline-offset:2px;}
 .waitlist-row .coaching-btn{white-space:nowrap; height:56px; padding:0 24px;}
+.waitlist-consent-box{width:22px; height:22px; margin:0; flex-shrink:0; accent-color:var(--purple);}
 .waitlist-consent{display:flex; gap:10px; align-items:flex-start; text-align:start; margin-top:14px; font-size:13px; line-height:1.6; color:var(--c-muted);}
 .waitlist-consent input{margin-top:4px; accent-color:#DAFF00; flex-shrink:0;}
 .waitlist-consent a{color:var(--c-text); text-decoration:underline;}

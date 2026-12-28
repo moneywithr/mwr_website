@@ -27,7 +27,7 @@ window.ChartHelpers = (function(){
     return 'M ' + forward + ' L ' + backward + ' Z';
   }
 
-  function gridLines({padL, padT, W, padR, maxV, steps, monoFont, y, fmtCompact}){
+  function gridLines({padL, W, padR, maxV, steps, monoFont, y, fmtCompact}){
     let grid = '';
     for(let s=0; s<=steps; s++){
       const val = maxV * s/steps;
@@ -38,5 +38,24 @@ window.ChartHelpers = (function(){
     return grid;
   }
 
-  return { scales, pathFor, areaBetween, gridLines };
+  // Zeichenfläche so breit wie der Platz auf der Seite, sonst würde das ganze
+  // Diagramm samt Achsentexten auf dem Handy auf ein Drittel verkleinert.
+  // Die Seiten unter /links/ geben ihre Maße selbst vor (MWR_CHART_W/_H).
+  function size(el){
+    const W = window.MWR_CHART_W || Math.max(270, Math.min(Math.round(el.clientWidth) || 860, 860));
+    return { W, H: window.MWR_CHART_H || (W < 520 ? 280 : 360) };
+  }
+
+  // Neu zeichnen, wenn sich die Breite ändert (Handy gedreht, Fenster verändert).
+  function onResize(el, draw){
+    if(window.MWR_CHART_W || !window.ResizeObserver) return;
+    let last = el.clientWidth;
+    new ResizeObserver(()=>{
+      if(!el.clientWidth || el.clientWidth === last) return;
+      last = el.clientWidth;
+      requestAnimationFrame(draw);
+    }).observe(el);
+  }
+
+  return { size, onResize, scales, pathFor, areaBetween, gridLines };
 })();

@@ -280,7 +280,7 @@ body.lt:not(.lang-ar), body.lt:not(.lang-ar) *{font-family:'IBM Plex Sans','IBM 
 .lt #broker-country-select .custom-select-group-icon{display:none;}
 .lt .custom-select-menu::-webkit-scrollbar-thumb{background-color:#C3C9C5;}
 .lt #broker-results{margin-top:20px;}
-.lt .broker-country-head h3{font-size:21px;}
+.lt .broker-country-head h2{font-size:21px;}
 .lt .broker-count{font-size:15px;}
 .lt #broker-cards{display:flex; flex-direction:column; gap:10px;}
 .lt .broker-card, .lt .broker-card:hover{margin:0; padding:14px; border:0; border-radius:14px; background:var(--bg); box-shadow:none; transform:none; flex-direction:row; align-items:center; gap:12px;}
