@@ -1,12 +1,10 @@
 // Besucherzahlen für /links/... über GoatCounter (kostenlos, ohne Cookies).
-// AUS, solange CODE leer ist. Zum Einschalten:
-//   1. Konto auf goatcounter.com anlegen, der Code ist der Teil vor .goatcounter.com
-//   2. Zuerst den Absatz in der Datenschutzerklärung ergänzen
-//   3. Code hier eintragen, danach node tools/stamp-assets.js
+// Auswertung: https://moneywithrami.goatcounter.com. Zum Ausschalten CODE leeren.
+// Der passende Absatz steht in /links/datenschutz/ (Texte in links-tools.js: stats, statsText).
 // Gesendet werden nur Seite, Herkunft (Referrer, Kampagne) und der Name des angetippten Links.
 // Es wird nichts auf dem Gerät gespeichert, eingegebene Beträge bleiben im Browser.
 (function(){
-  const CODE = '';
+  const CODE = 'moneywithrami';
   if(!CODE || !/(^|\.)moneywithrami\.com$/.test(location.hostname) || navigator.webdriver) return;
 
   const NAMES = [
