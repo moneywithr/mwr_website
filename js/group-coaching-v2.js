@@ -39,7 +39,7 @@
   if(year) year.textContent = new Date().getFullYear();
 
 
-  // ---------- 5) Bewertungen: drei sichtbar, Rest per Button; Antippen öffnet den ganzen Text ----------
+  // ---------- 5) Bewertungen: Reihe zum Wischen + Dialog (bewegt sich nicht von selbst) ----------
   // Gleiche Daten wie dort (Name, Text, Datum, Flagge), Reihenfolge bei jedem Aufruf zufällig.
   (function(){
     // Pro Bewertung ein ausgewählter Satz, groß über dem gekürzten Text (nur auf dieser Seite;
@@ -66,12 +66,13 @@
       if(r.name === 'Mari') c.text = c.text.replace(/\u{1F605}+/gu, '');
       return c;
     });
+    var row = document.getElementById('cn-row');
     var track = document.getElementById('cn-track');
     var dialog = document.getElementById('cn-dialog');
-    if(!track || !reviews.length) return;
+    if(!row || !track || !reviews.length) return;
     var COUNTRY = { de:'Deutschland', at:'Österreich', se:'Schweden', us:'USA', uk:'United Kingdom' };
     // feste Reihenfolge (stärkste zuerst); Namen, die hier fehlen, kommen ans Ende
-    var ORDER = ['Hiba','Inas','Fulla','Dr. Ahmad','Mari','Reham','Murad','Tala','Wafaa','Laila','Maysa','Haidar','Mustafa','Mahmud'];
+    var ORDER = ['Inas','Fulla','Hiba','Dr. Ahmad','Mari','Reham','Murad','Tala','Wafaa','Laila','Maysa','Haidar','Mustafa','Mahmud'];
     function rank(r){ var i = ORDER.indexOf(r.name); return i < 0 ? ORDER.length : i; }
     reviews.sort(function(a, b){ return rank(a) - rank(b); });
     var N = reviews.length;
@@ -102,15 +103,7 @@
       b.addEventListener('click', function(){ show(r); });
       return b;
     }
-    var SHOW = 3, more = document.getElementById('cn-reviews-more');
-    reviews.forEach(function(r, i){ var c = card(r, false); c.hidden = i >= SHOW; track.appendChild(c); });
-    if(more && N > SHOW){
-      more.textContent += ' (' + N + ')'; more.hidden = false;
-      more.addEventListener('click', function(){
-        Array.from(track.children).forEach(function(c){ c.hidden = false; });
-        more.hidden = true; track.children[SHOW].focus({ preventScroll:true });
-      });
-    }
+    reviews.forEach(function(r){ track.appendChild(card(r, false)); });
 
     // --- Dialog ---
     var openReview = null;
@@ -143,6 +136,25 @@
       var dx = e.changedTouches[0].clientX - touchX; touchX = null;
       if(Math.abs(dx) >= 60) step((dx > 0) === RTL ? 1 : -1);
     }, { passive:true });
+
+    // Pfeil-Buttons (nur Desktop sichtbar): eine Karte weiter. RTL: "weiter" = nach links.
+    var prev = document.getElementById('cn-row-prev'), next = document.getElementById('cn-row-next');
+    function stepRow(dir){
+      var c = track.querySelector('.cn-review');
+      var w = c ? c.offsetWidth + 16 : 320;
+      row.scrollBy({ left: (RTL ? -dir : dir) * w, behavior: reduced ? 'auto' : 'smooth' });
+    }
+    function updateNav(){
+      if(!prev) return;
+      var max = row.scrollWidth - row.clientWidth;
+      var pos = Math.abs(row.scrollLeft); // RTL: scrollLeft läuft ins Negative
+      prev.disabled = pos < 4;
+      next.disabled = pos > max - 4;
+    }
+    if(prev){ prev.addEventListener('click', function(){ stepRow(-1); }); next.addEventListener('click', function(){ stepRow(1); }); }
+    row.addEventListener('scroll', updateNav, { passive:true });
+    window.addEventListener('resize', updateNav);
+    updateNav();
   })();
 
   // ---------- 2) Scroll-Reveal ----------
@@ -300,8 +312,6 @@
     }
 
     var how = { amt:document.getElementById('cn-how-amt'), now:document.getElementById('cn-how-now'), late:document.getElementById('cn-how-late'), diff:document.getElementById('cn-how-diff'), day:document.getElementById('cn-how-day') };
-    // derselbe Betrag taucht im Abschluss noch einmal auf
-    var fin = { amt:document.getElementById('cn-final-amt'), day:document.getElementById('cn-final-day') };
     function k(x){ return Math.round(x / 1000) * 1000; }
 
     function render(){
@@ -316,7 +326,6 @@
         how.diff.textContent = fmt.format(diffK) + ' €';
         how.day.textContent = fmt.format(day) + ' €';
       }
-      if(fin.amt){ fin.amt.textContent = fmt.format(amount); fin.day.textContent = fmt.format(day); }
       animateDay(day);
       amountBtns.forEach(function(b){ b.classList.toggle('is-on', +b.getAttribute('data-amount') === amount); });
       setRangeFill();

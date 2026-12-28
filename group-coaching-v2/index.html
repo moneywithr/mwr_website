@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-v2.css?v=a2a49306">
+<link rel="stylesheet" href="/css/group-coaching-v2.css?v=3b98927b">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -379,9 +379,14 @@
     <h2 class="cn-h2 rv" id="s7-title">شو بيقولوا الناس يلي اشتغلوا معي</h2>
     <div class="cn-reviews-top rv">
       <p class="cn-reviews-hint">تقييمات من أشخاص اشتغلت معهم. اضغط على أي تقييم لتقرأه كامل.</p>
+      <div class="cn-row-nav">
+        <button type="button" class="cn-dialog-btn" id="cn-row-prev" aria-label="التقييمات السابقة" aria-controls="cn-row"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="cn-dialog-btn" id="cn-row-next" aria-label="التقييمات التالية" aria-controls="cn-row"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polyline points="15 5 8 12 15 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
-    <div class="cn-reviews rv" id="cn-track"></div>
-    <button type="button" class="cn-btn-quiet cn-faq-more" id="cn-reviews-more" aria-controls="cn-track" hidden>شوف كل التقييمات</button>
+  </div>
+  <div class="cn-row rv" id="cn-row" role="region" aria-label="التقييمات" tabindex="0"><div class="cn-track" id="cn-track"></div></div>
+  <div class="cn-wrap">
     <div class="cn-cta-block rv">
       <a class="cn-btn" href="#details" data-cta>احجز مقعدك</a>
     </div>
@@ -518,18 +523,11 @@
   </div>
 </section>
 
-<!-- 13. الخلاصة -->
-<section class="cn-section cn-section-tight" aria-labelledby="s13-title">
+<!-- 13. الحجز -->
+<section class="cn-section cn-section-tight" aria-label="احجز مقعدك">
   <div class="cn-wrap">
     <div class="cn-final rv">
-      <h2 class="cn-h2" id="s13-title">جاهز لخطوتك الأولى؟</h2>
-      <p>الخلاصة: تلات جلسات مباشرة، مجموعة صغيرة، 240 يورو، والتاريخ بينعلن قريبًا. بتطلع منها وعندك أول استثمار شغّال، مو بس معلومات جديدة.</p>
-      <p>والقرار هلق واحد من تنين:</p>
-      <ul class="cn-choice">
-        <li class="is-go"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg><span>يا تحجز مقعدك</span></li>
-        <li class="is-stay"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#i-x"/></svg><span>يا تضل بنفس المكان يلي أنت فيه من سنتين، وتدفع كلفة التأجيل بهدوء.<small>حسب الحاسبة فوق، مع <span id="cn-final-amt">200</span> يورو بالشهر: حوالي <b><span id="cn-final-day">45</span> يورو</b> كل يوم.</small></span></li>
-      </ul>
-      <p class="cn-final-guarantee"><svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg><span>ومع ضمان الجلسة الأولى: ما عجبتك، بترجّعلك مصاريك.</span></p>
+      <p class="cn-final-guarantee"><svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg><span>ضمان الجلسة الأولى: ما عجبتك، بترجّعلك مصاريك.</span></p>
       <a class="cn-btn" href="#STRIPE_LINK" data-cta>احجز مقعدك <span class="cn-sep">·</span> 240 يورو</a>
     </div>
     <div class="cn-final-notify" id="notify">
@@ -607,6 +605,6 @@
 </dialog>
 
 <script src="/js/coaching-reviews.js?v=3aa90ad0" defer></script>
-<script src="/js/group-coaching-v2.js?v=6b50f755" defer></script>
+<script src="/js/group-coaching-v2.js?v=b14ac6ec" defer></script>
 </body>
 </html>
