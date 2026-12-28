@@ -66,6 +66,10 @@ Schlüsseln in `js/i18n.js`; nur Anschrift und Aufbau stehen doppelt und müssen
 Besucherzahlen: `js/links-stats.js` (GoatCounter, ohne Cookies), Auswertung unter `moneywithrami.goatcounter.com`.
 Ändert sich daran etwas, auch den Absatz in `/links/datenschutz/` anpassen.
 
+Hell/Dunkel unter `/links/`: `js/links-theme.js` (im `<head>`). Hell ist immer der Start, dunkel nur über den
+Schalter. `color-scheme: only light` verhindert, dass Safari (Adaptive Dark Mode) die Seite selbst umfärbt.
+Dunkle Farben: Block `[data-theme=dark]` am Ende von `css/links.css` und `css/links-tools.css`.
+
 ## Coaching-Seiten und Warteliste
 
 - `/one-on-one-coaching/`: öffentlich, Buchung über Cal.com (`moneywithrami/15min`).
