@@ -98,7 +98,7 @@
 
   // Ausgabenplan: jede Gruppe ist eine Zeile mit ihrer Summe, nur die erste ist offen
   function groups(){
-    const map = [['cat-fixed','spend-stat-fixed','#0E1514'], ['cat-variable','spend-stat-variable','#E4633C'],
+    const map = [['cat-fixed','spend-stat-fixed','#0E1514'], ['cat-variable','spend-stat-variable','#6B7774'],
                  ['cat-save','spend-stat-shortterm','#DAFF00'], ['cat-invest','spend-stat-future','#55710A']];
     map.forEach(([cls, statId, color], i)=>{
       const title = document.querySelector('.lt .section-title.' + cls);

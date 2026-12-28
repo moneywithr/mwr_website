@@ -1,7 +1,189 @@
-// /links/: Mini-Rechner, Einblendungen und Daruma. Ohne JavaScript bleiben alle Links nutzbar.
+// /links/: Sprache, Mini-Rechner, Einblendungen und Daruma. Ohne JavaScript bleiben alle Links nutzbar.
 {
   const $ = id => document.getElementById(id);
   document.documentElement.classList.add('js');
+
+  // Sprache: Arabisch steht im HTML, Deutsch und Englisch hier. Die Wahl teilt sich die Seite mit den Rechnern (mwr_lang)
+  const TXT = {
+    ar: {
+      done: 'صار عندك هدف! هلق احسب قديش لازم تستثمر كل شهر لتلوّن العين التانية.',
+      rate: 'يورو بالشهر',
+      eye: 'لوّن عين الداروما',
+      legal: 'معلومات قانونية',
+      photo: 'رامي الحسن قدّام حيط من دمى الداروما الحمرا'
+    },
+    de: {
+      skip: 'Zum Inhalt springen',
+      promise: 'Ich zeige dir Schritt für Schritt, wie du dein Geld organisierst und investierst.',
+      start: 'Fang hier an',
+      fx: '=Einnahmen-Ausgaben',
+      budget: 'Automatische Budgetvorlage',
+      budgetD: 'Sieh jeden Monat, <mark>wohin dein Gehalt geht</mark>',
+      budgetGo: 'Vorlage holen',
+      video: 'Mit Erklärvideo',
+      tab1: 'Setup',
+      tab2: 'Jahr',
+      tab3: 'Monat 4',
+      tab4: 'Monat 5',
+      debt: 'Mit Plan schuldenfrei',
+      debtD: 'Zeigt dir, wann du es geschafft hast',
+      tools: 'Kostenlose Rechner',
+      toolsD: '<mark>Ohne Anmeldung</mark>, direkt auf dem Handy.',
+      m1: 'Wenn du monatlich investierst',
+      m2: 'Nach 20 Jahren hast du möglicherweise',
+      m3: 'Eingezahlt',
+      m4: 'Gewinn',
+      m5: 'Mit deinen Zahlen rechnen',
+      m6: 'Beispiel mit 7 % Rendite pro Jahr, ohne Steuern und Gebühren. Keine Garantie.',
+      spend: 'Wie organisiere ich mein Einkommen?',
+      spendD: 'Teile dein Gehalt in 4 Bereiche',
+      fire: 'Finanzielle Freiheit',
+      fireD: 'Wie viel du dafür investieren musst',
+      bank: 'Selbst investieren oder über die Bank?',
+      bankD: 'Sieh, was die Gebühren über Jahre ausmachen',
+      learn: 'Kostenlos lernen',
+      g1: 'Invest-Guide',
+      g1D: 'Grundlagen und Begriffe, auf Arabisch',
+      g2: 'Schulden-Guide',
+      g2D: 'Wege, Schulden abzuzahlen, auf Arabisch',
+      free: 'Gratis',
+      use: 'Was ich selbst nutze',
+      inv: 'Plattformen, die ich nutze',
+      invD: 'Um Aktien und ETFs zu kaufen',
+      ad: 'Werbung',
+      fav: 'Mein Favorit, und kostenlos',
+      smart: 'Zu Smartbroker+',
+      uae: 'Für die <b>VAE</b>',
+      finder: 'Plattform für dein Land finden',
+      acc: 'Bankkonten, die ich nutze',
+      accD: 'Für Gehalt und tägliche Ausgaben',
+      acc1: 'Konto',
+      acc2: 'Girokonten vergleichen',
+      tip: 'Klicke auf der nächsten Seite auf <mark>Jetzt vergleichen</mark> und wähle, was zu dir passt.',
+      card: 'Karten, die ich nutze',
+      cardD: 'Kreditkarten',
+      card1: 'Kreditkarten vergleichen',
+      power: 'Strom und Gas sparen',
+      powerD: 'Vertrag prüfen und in wenigen Minuten wechseln',
+      ins: 'Versicherungen',
+      insD: 'Welche brauchst du wirklich?',
+      care: '<b>Prüfe zuerst, ob du sie brauchst.</b> Nicht jede Versicherung ist für jeden nötig. Ich will dir helfen, nicht dir etwas verkaufen.',
+      i1: 'Haftpflicht',
+      i1D: 'Schützt dich, wenn du aus Versehen jemandem schadest',
+      i2: 'Auto',
+      i2D: 'Wenn du ein Auto hast: Preise und Leistungen vergleichen',
+      i3: 'Rechtsschutz',
+      i3D: 'Übernimmt Anwalts- und Gerichtskosten',
+      terms: 'Lies Bedingungen und Leistungen genau, bevor du unterschreibst.',
+      note: '<b>Werbung:</b> Wenn du dich über diese Links anmeldest, bekomme ich eventuell eine Provision. <mark>Für dich ändert sich dadurch überhaupt nichts.</mark>',
+      goal: 'Was ist dein finanzielles Ziel?',
+      goalD: 'Das ist ein Daruma aus Japan. Setzt du dir ein Ziel, malst du ein Auge aus. Erreichst du es, das zweite. Tipp ihn an.',
+      goalGo: 'Weg berechnen',
+      done: 'Dein Ziel steht! Rechne jetzt aus, wie viel du monatlich investieren musst, um das zweite Auge auszumalen.',
+      rate: 'Euro pro Monat',
+      eye: 'Auge des Daruma ausmalen',
+      legal: 'Rechtliches',
+      photo: 'Rami Alhasan vor einer Wand aus roten Daruma-Figuren'
+    },
+    en: {
+      skip: 'Skip to content',
+      promise: 'I show you how to organize your money and invest, step by step.',
+      start: 'Start here',
+      fx: '=Income-Expenses',
+      budget: 'Automatic budget template',
+      budgetD: 'See <mark>where your salary goes</mark> every month',
+      budgetGo: 'Get the template',
+      video: 'Includes a how-to video',
+      tab1: 'Setup',
+      tab2: 'Year',
+      tab3: 'Month 4',
+      tab4: 'Month 5',
+      debt: 'Pay off your debt with a clear plan',
+      debtD: 'The tool shows the date you become debt-free',
+      tools: 'Free calculators',
+      toolsD: '<mark>No sign-up</mark>, works right on your phone.',
+      m1: 'If you invest every month',
+      m2: 'After 20 years you could have',
+      m3: 'Paid in',
+      m4: 'Gains',
+      m5: 'Use your own numbers',
+      m6: 'Example at 7% per year, before taxes and fees. Not a guarantee.',
+      spend: 'How do I organize my income?',
+      spendD: 'Split your salary into 4 parts',
+      fire: 'Financial freedom',
+      fireD: 'How much you need to invest to get there',
+      bank: 'Invest yourself or through your bank?',
+      bankD: 'See what the fees add up to over the years',
+      learn: 'Learn for free',
+      g1: 'Investing guide',
+      g1D: 'Key principles and terms, in Arabic',
+      g2: 'Debt guide',
+      g2D: 'The best ways to pay off debt, in Arabic',
+      free: 'Free',
+      use: 'What I use',
+      inv: 'Investing platforms I use',
+      invD: 'For buying stocks and ETFs',
+      ad: 'Ad',
+      fav: 'My favorite, and free',
+      smart: 'Go to Smartbroker+',
+      uae: 'If you live in the <b>UAE</b>',
+      finder: 'Find a platform for your country',
+      acc: 'Bank accounts I use',
+      accD: 'For your salary and daily spending',
+      acc1: 'Bank account',
+      acc2: 'Compare bank accounts',
+      tip: 'On the next page, tap <mark lang="de">Jetzt vergleichen</mark> to pick what suits you best.',
+      card: 'Cards I use',
+      cardD: 'Credit cards',
+      card1: 'Compare credit cards',
+      power: 'Save on electricity and gas',
+      powerD: 'Check your contract and switch in minutes',
+      ins: 'Insurance',
+      insD: 'Which ones do you really need?',
+      care: '<b>First check whether you need it.</b> Not everyone needs every insurance. My goal is to help you, not to sell you something.',
+      i1: 'Liability insurance',
+      i1D: 'Protects you if you accidentally harm someone',
+      i2: 'Car insurance',
+      i2D: 'If you have a car, compare prices and cover',
+      i3: 'Legal insurance',
+      i3D: 'Covers lawyer and court costs',
+      terms: 'Read the terms and cover carefully before you sign.',
+      note: '<b>Ad:</b> I may earn a commission if you sign up through these links. <mark>Nothing at all changes for you.</mark>',
+      goal: 'What is your money goal?',
+      goalD: 'This is a daruma from Japan. You paint one eye when you set a goal, and the other when you reach it. Tap it.',
+      goalGo: 'Plan your path',
+      done: 'You have a goal! Now work out how much to invest each month to paint the second eye.',
+      rate: 'euros per month',
+      eye: 'Paint the eye of the daruma',
+      legal: 'Legal',
+      photo: 'Rami Alhasan in front of a wall of red daruma dolls'
+    }
+  };
+  const nodes = [...document.querySelectorAll('[data-t]')];
+  nodes.forEach(el => { TXT.ar[el.dataset.t] = el.innerHTML; });
+  const daruma = $('daruma'), m = $('m');
+  let lang = 'ar';
+  const saved = () => { try{ return localStorage.getItem('mwr_lang'); } catch(e){ return null; } };
+  const setLang = l => {
+    if(!TXT[l]) l = 'ar';
+    lang = l;
+    const t = TXT[l];
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(el => { el.innerHTML = t[el.dataset.t]; });
+    if(daruma.getAttribute('aria-pressed') === 'true') $('goal-text').textContent = t.done;
+    daruma.setAttribute('aria-label', t.eye);
+    document.querySelector('footer nav').setAttribute('aria-label', t.legal);
+    document.querySelector('.photo').alt = t.photo;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    m.dispatchEvent(new Event('input'));   // Beträge in der Schreibweise der Sprache
+  };
+  document.querySelector('.lang').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if(!b) return;
+    setLang(b.dataset.lang);
+    try{ localStorage.setItem('mwr_lang', lang); } catch(err){}
+  });
 
   // Grafiken in den Produktkarten starten erst, wenn man sie sieht
   const seen = new IntersectionObserver(list => list.forEach(e => {
@@ -9,27 +191,14 @@
   }), { threshold: .3 });
   document.querySelectorAll('[data-in]').forEach(el => seen.observe(el));
 
-  // Followerzahl zählt einmal kurz hoch; Breite vorher festhalten, damit nichts springt
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('[data-count]').forEach(el => {
-    const end = +el.dataset.count, start = performance.now();
-    el.style.minWidth = el.offsetWidth + 'px';
-    const step = now => {
-      const t = Math.min((now - start) / 900, 1);
-      el.textContent = (end * (1 - Math.pow(1 - t, 3))).toFixed(1) + 'K';
-      if(t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  });
-
   // Gleiche Formel wie js/investment-calculator.js: Monatszins 1,07^(1/12) - 1, Rate am Monatsanfang
   const YEARS = 20, i = Math.pow(1.07, 1 / 12) - 1, n = YEARS * 12;
   const factor = (Math.pow(1 + i, n) - 1) / i * (1 + i);
-  const eur = v => Math.round(v).toLocaleString('en-US') + ' €';
-  const m = $('m');
+  const eur = v => Math.round(v).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US') + ' €';
   const calc = () => {
     const rate = +m.value, total = rate * factor, paid = rate * n;
     m.style.setProperty('--p', (rate - m.min) / (m.max - m.min) * 100 + '%');
-    m.setAttribute('aria-valuetext', rate + ' يورو بالشهر');
+    m.setAttribute('aria-valuetext', rate + ' ' + TXT[lang].rate);
     $('m-out').textContent = eur(rate);
     $('m-res').textContent = eur(Math.round(total / 100) * 100);
     $('m-paid').textContent = eur(paid);
@@ -39,10 +208,14 @@
   m.addEventListener('input', calc);
   calc();
 
-  $('daruma').addEventListener('click', e => {
+  // Zurück aus einem Rechner: dort kann die Sprache gewechselt worden sein
+  addEventListener('pageshow', e => { if(e.persisted) setLang(saved()); });
+  if(saved() && saved() !== 'ar') setLang(saved());
+
+  daruma.addEventListener('click', e => {
     const b = e.currentTarget;
     if(b.getAttribute('aria-pressed') === 'true') return;
     b.setAttribute('aria-pressed', 'true');
-    $('goal-text').textContent = 'صار عندك هدف! هلق احسب قديش لازم تستثمر كل شهر لتلوّن العين التانية.';
+    $('goal-text').textContent = TXT[lang].done;
   });
 }
