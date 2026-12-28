@@ -15,3 +15,9 @@
 - Nie den langen Gedankenstrich `—` (Em-Dash) verwenden, nirgends auf der Website (HTML, `js/i18n.js`, sonstige JS/CSS-Texte), egal in welcher Sprache. Wirkt wie KI-generierter Text.
 - Stattdessen je nach Satz: Komma, Punkt, Doppelpunkt oder „و“ / neuer Satz.
 - Vor dem Commit prüfen: `git grep -I "—" -- . ':!graphify-out' ':!CLAUDE.md'` darf nichts finden.
+
+# Mobile zuerst
+
+- Schwerpunkt ist immer die Nutzung auf dem Handy: Die meisten Besucher kommen mobil.
+- Änderungen und Prüfungen zuerst in der Handy-Ansicht (ca. 390 px, zusätzlich 320 px) machen, Desktop danach.
+- Bei Zielkonflikten zwischen Handy und Desktop gewinnt das Handy.

@@ -942,3 +942,67 @@ html[dir="ltr"] .cn-infl-range::-moz-range-track{background:linear-gradient(to r
 /* Logo-Links: Tippfläche mind. 44 px hoch, ohne das Layout zu verschieben */
 .top-banner .brand-name{padding-block:0; margin-block:-13px; min-height:44px; align-items:center;}
 .cn-footer .brand-name{min-height:44px; margin-block:-11px; align-items:center;}
+
+/* =====================================================================
+   Handy-Feinschliff
+   ===================================================================== */
+/* E-Mail-Formular ist vorerst Ziel der Kauf-Buttons */
+#notify{scroll-margin-top:24px;}
+/* Formularfehler: roter Rahmen am betroffenen Feld */
+.cn-input[aria-invalid="true"]{border-color:#B3261E; box-shadow:0 0 0 1px #B3261E;}
+.cn-input[aria-invalid="true"]:focus-visible{outline-color:#B3261E;}
+.cn-consent input[aria-invalid="true"]::before{border-color:#B3261E;}
+.cn-consent input[aria-invalid="true"]:focus-visible::before{outline-color:#B3261E;}
+/* Textlinks: Tippfläche 44 px hoch, Layout bleibt gleich */
+.cn-faq-ask a{display:inline-block; padding-block:10px; margin-block:-10px;}
+.cn-consent a{padding-block:4px 18px;}
+/* Weniger Leerraum, damit die Seite kürzer wird */
+@media (max-width:767.98px){
+  :root{--cn-section-y:44px;}
+  .cn-review{min-height:0;}
+  .cn-section .cn-price-sub{margin-top:0;}
+  .cn-sessions li{padding:20px;}
+  .cn-session-n{margin-bottom:10px;}
+  .cn-about-visual{margin-bottom:28px;}
+  .cn-about{gap:28px;}
+  .cn-faq summary{padding-block:14px;}
+  .cn-final{padding-block:30px;}
+}
+
+/* =====================================================================
+   Boxen-Stil: weiße Karten ohne Rahmen auf hellgrauem Grund,
+   ein weicher Schatten (8 % Schwarz), große Rundung, runde Buttons
+   ===================================================================== */
+:root{
+  --cn-bg:#F5F5F7;
+  --cn-radius-md:20px;
+  --cn-radius-lg:26px;
+  --cn-radius-btn:999px;
+  --cn-card-shadow:2px 4px 12px rgba(0,0,0,.08);
+  --cn-card-shadow-hover:2px 4px 16px rgba(0,0,0,.16);
+}
+/* Alle hellen Abschnitte gleich grau, damit weiße Karten sich ohne Rahmen abheben */
+.cn-section.cn-tinted{background:var(--cn-bg);}
+.cn-section:not(.cn-dark){border-color:transparent;}
+.cn-pains, .cn-fit-col, .cn-infl, .cn-pension, .cn-vs-row, ul.cn-how li, .cn-how-body,
+.cn-card, .cn-tinted .cn-card, .cn-price-card, .cn-details, .cn-email, .cn-about-stats,
+.cn-faq details, .cn-tinted .cn-faq details, .cn-faq details[open]{
+  background:var(--cn-surface); border:0; border-radius:var(--cn-radius-md); box-shadow:var(--cn-card-shadow);
+}
+.cn-faq summary{border-radius:var(--cn-radius-md);}
+.cn-faq summary:hover{background:none;}
+/* Dunkle Boxen: gleiche Rundung, gleicher Schatten */
+.cn-frank, .cn-calc, .cn-section .cn-lux-end, .cn-final{box-shadow:var(--cn-card-shadow);}
+.cn-calc-out, .cn-step, .cn-guarantee{border-radius:16px;}
+.cn-guarantee{box-shadow:none;}
+.cn-input{border-radius:14px;}
+.cn-disclaimer{border:0; background:none; padding-block:0;}
+details.cn-how summary{border:0; box-shadow:var(--cn-card-shadow);}
+.cn-row-nav .cn-dialog-btn{border:0; background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
+/* Keine Box in der Box: der graue Behälter fällt weg, die Karten bekommen die volle Breite */
+.cn-lux{padding:0; border:0; background:none; border-radius:0;}
+@media (hover:hover) and (pointer:fine){
+  .cn-card, .cn-faq details, .cn-fit-col, .cn-vs-row, details.cn-how summary, .cn-row-nav .cn-dialog-btn{transition:box-shadow 300ms ease-out, transform 300ms ease-out;}
+  .cn-card:hover, .cn-tinted .cn-card:hover, .cn-faq details:hover, .cn-fit-col:hover, .cn-vs-row:hover, details.cn-how summary:hover, .cn-row-nav .cn-dialog-btn:hover{box-shadow:var(--cn-card-shadow-hover);}
+  .cn-card:hover{transform:none;}
+}

@@ -7,7 +7,7 @@
   'use strict';
 
   // TODO vor dem Livegang: echten Stripe-Checkout-Link (240 €) eintragen.
-  // Solange leer, bleibt href="#STRIPE_LINK" aus dem HTML stehen.
+  // Solange leer, führen die Kauf-Buttons zum E-Mail-Formular (#notify); mit Link direkt zur Zahlung.
   var STRIPE_URL = '';
 
   // Sprache: Arabisch (Standard, RTL) oder Deutsch (Testseite /group-coaching-test/de/, LTR)
@@ -32,10 +32,8 @@
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
-  if(STRIPE_URL){
-    // nur die Buttons mit Preis führen direkt zur Zahlung; die übrigen springen zu den Details
-    document.querySelectorAll('[data-cta][href="#STRIPE_LINK"]').forEach(function(a){ a.href = STRIPE_URL; });
-  }
+  // nur die Buttons mit Preis führen zur Zahlung (bzw. vorerst zum Formular); die übrigen springen zu den Details
+  document.querySelectorAll('[data-cta][href="#STRIPE_LINK"]').forEach(function(a){ a.href = STRIPE_URL || '#notify'; });
 
   var year = document.getElementById('cn-year');
   if(year) year.textContent = new Date().getFullYear();
@@ -252,7 +250,7 @@
   // ---------- 4) Sticky-CTA: erscheint, sobald der Hero aus dem Bild ist ----------
   var sticky = document.getElementById('cn-sticky');
   var hero = document.getElementById('top');
-  // Blendet sich aus, solange ein anderer Buchungs-Button, das E-Mail-Formular oder der
+  // Blendet sich aus, solange der Details-Abschnitt (sein eigenes Ziel), ein anderer Buchungs-Button, das E-Mail-Formular oder der
   // Footer im Bild ist (sonst doppelter Button bzw. verdeckte Eingabe), und solange
   // ein Eingabefeld fokussiert ist (Tastatur offen).
   if(sticky && hero && hasIO){
@@ -273,7 +271,7 @@
       entries.forEach(function(en){ if(en.isIntersecting) inView.add(en.target); else inView.delete(en.target); });
       update();
     }, { rootMargin: '0px 0px -60px 0px' });
-    document.querySelectorAll('main [data-cta], .cn-email, .cn-footer').forEach(function(el){
+    document.querySelectorAll('main [data-cta], #details, .cn-email, .cn-footer').forEach(function(el){
       if(!sticky.contains(el)) blockIO.observe(el);
     });
     document.addEventListener('focusin', function(e){ if(e.target.matches('input, textarea')){ typing = true; update(); } });
@@ -297,7 +295,7 @@
 
     function fv(m, years){ var n = years * 12; return m * (Math.pow(1 + R, n) - 1) / R; }
     function parse(v){ v = String(v).replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 0x0660; }).replace(/[^\d]/g, ''); return v ? parseInt(v, 10) : 0; }
-    function setRangeFill(){ var p = (Math.min(Math.max(amount, 25), 2000) - 25) / (2000 - 25) * 100; range.style.setProperty('--p', p + '%'); }
+    function setRangeFill(){ var p = (range.value - 25) / (2000 - 25) * 100; range.style.setProperty('--p', p + '%'); }
 
     function animateDay(to){
       if(anim) cancelAnimationFrame(anim);
@@ -335,11 +333,14 @@
 
     amountEl.addEventListener('input', function(){
       var v = Math.min(parse(amountEl.value), MAX);
-      amount = Math.max(v, 1);
-      if(v) amountEl.value = v;
-      if(amount >= 25 && amount <= 2000) range.value = amount;
+      // leeres Feld: letztes Ergebnis stehen lassen, beim Verlassen kommt der letzte Betrag zurück
+      if(!v){ if(amountEl.value) amountEl.value = ''; return; }
+      amount = v; amountEl.value = v;
+      range.value = v; // außerhalb von 25 bis 2000 bleibt der Regler am Anschlag
       render();
     });
+    // Antippen markiert den Betrag, damit man ihn direkt überschreiben kann (Timeout wegen iOS)
+    amountEl.addEventListener('focus', function(){ setTimeout(function(){ if(document.activeElement === amountEl) amountEl.setSelectionRange(0, amountEl.value.length); }, 0); });
     amountEl.addEventListener('blur', function(){ amountEl.value = amount; });
     range.addEventListener('input', function(){ amount = +range.value; amountEl.value = amount; render(); });
     amountBtns.forEach(function(b){ b.addEventListener('click', function(){ amount = +b.getAttribute('data-amount'); amountEl.value = amount; range.value = amount; render(); }); });
@@ -449,9 +450,17 @@
   var form = document.querySelector('.cn-email');
   if(form){
     var status = document.getElementById('cn-email-status');
+    var emailEl = form.elements.EMAIL, consentEl = document.getElementById('cn-consent');
+    function clearErr(){
+      emailEl.removeAttribute('aria-invalid'); consentEl.removeAttribute('aria-invalid');
+      status.textContent = ''; status.className = 'cn-email-status';
+    }
+    emailEl.addEventListener('input', clearErr);
+    consentEl.addEventListener('change', clearErr);
     form.addEventListener('submit', function(e){
-      var email = form.elements.EMAIL.value.trim();
-      var consent = document.getElementById('cn-consent').checked;
+      clearErr();
+      var email = emailEl.value.trim();
+      var consent = consentEl.checked;
       var msg = '';
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = T.badEmail;
       else if(!consent) msg = T.noConsent;
@@ -459,11 +468,10 @@
         e.preventDefault();
         status.textContent = msg;
         status.className = 'cn-email-status is-err';
-        (msg.indexOf('Brevo') > -1 ? document.getElementById('cn-consent') : form.elements.EMAIL).focus();
-        return;
+        var bad = msg === T.noConsent ? consentEl : emailEl;
+        bad.setAttribute('aria-invalid', 'true');
+        bad.focus();
       }
-      status.textContent = '';
-      status.className = 'cn-email-status';
     });
   }
 })();
