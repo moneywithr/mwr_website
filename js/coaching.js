@@ -19,10 +19,9 @@
     [reviews[i], reviews[k]] = [reviews[k], reviews[i]];
   }
 
-  // Rein numerisch (TT.MM.JJJJ) in allen Sprachen, damit gemischte Schrift/Ziffern nicht kippen.
+  // Rein numerisch (JJJJ.MM.TT) in allen Sprachen, damit gemischte Schrift/Ziffern nicht kippen.
   function fmtDate(iso){
-    const [y, m, d] = iso.split('-');
-    return d + '.' + m + '.' + y;
+    return iso.split('-').join('.');
   }
 
   function card(r, dup){

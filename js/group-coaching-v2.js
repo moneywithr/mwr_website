@@ -75,7 +75,7 @@
     reviews.sort(function(a, b){ return rank(a) - rank(b); });
     var N = reviews.length;
 
-    function fmtDate(iso){ var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+    function fmtDate(iso){ var p = iso.split('-'); return p.join('.'); }
 
     function card(r, dup){
       var b = document.createElement('button');

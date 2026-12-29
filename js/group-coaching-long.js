@@ -49,7 +49,7 @@
     var N = reviews.length;
     for(var i = N - 1; i > 0; i--){ var k = Math.floor(Math.random() * (i + 1)); var t = reviews[i]; reviews[i] = reviews[k]; reviews[k] = t; }
 
-    function fmtDate(iso){ var p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+    function fmtDate(iso){ var p = iso.split('-'); return p.join('.'); }
 
     function card(r, dup){
       var b = document.createElement('button');
