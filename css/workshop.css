@@ -11,24 +11,6 @@
 .cn-section .ws-note{margin-top:16px; font-size:var(--cn-fs-sm); line-height:1.8; color:rgba(251,251,250,.72);}
 #signup .cn-email{margin-top:20px;}
 @media (max-width:480px){ #signup .cn-email-row .cn-btn{flex:1 1 100%;} }
-/* Hero mit 3D-Szene (js/workshop-hero.js) */
-.cn-hero-dark.ws-hero{padding-top:72px; padding-bottom:40px;}
-.ws-stage{position:relative; margin-inline:-12px;}
-.ws-stage[hidden]{display:none;}
-.ws-stage canvas{display:block; width:100%; height:auto; aspect-ratio:1.72;}
-.ws-age{position:absolute; left:0; top:0; padding:2px 12px; border-radius:999px; background:#fff; color:#0E1514; font-size:14px; font-weight:600; line-height:1.7; white-space:nowrap; opacity:0;}
-.ws-age b{display:inline-block; min-width:1.3em; text-align:center; font-variant-numeric:tabular-nums;}
-.ws-key{display:flex; justify-content:center; gap:18px; margin-top:-6px; font-size:13px; line-height:1.5; color:rgba(251,251,250,.8);}
-.ws-key li{display:flex; align-items:center; gap:6px;}
-.ws-key li::before{content:""; width:12px; height:12px; border-radius:50%; background:var(--cn-accent);}
-.ws-key li + li::before{background:#fff;}
-.ws-hero .cn-h1{margin-top:22px;}
-@media (min-width:960px){
-  .cn-hero-dark.ws-hero{padding-top:104px; padding-bottom:72px;}
-  .ws-hero .cn-wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:32px; align-items:center;}
-  .ws-stage{order:2; margin:0;}
-  .ws-hero .cn-h1{margin-top:0; font-size:clamp(38px,4vw,52px);}
-}
 /* Überleitung von den Problemen zur Förderung */
 .ws-bridge{margin-top:clamp(48px,8vw,72px);}
 .ws-bridge ul{list-style:none; margin:18px 0 0; padding:0;}
