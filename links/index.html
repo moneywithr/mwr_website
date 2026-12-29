@@ -198,12 +198,12 @@
     </ul>
   </section>
 
-  <!-- 5. Newsletter (Brevo): Adresse des Brevo-Formulars (https://....sibforms.com/serve/...) unten bei action statt BREVO_FORM_URL
-       eintragen. Solange sie fehlt, bleibt die Karte versteckt (js/links.js). Nie einen API-Schlüssel eintragen. -->
+  <!-- 5. Newsletter (Brevo): action ist die Adresse des Brevo-Formulars "Newsletter | Linkseite (/links/)". Ohne https-Adresse
+       bleibt die Karte versteckt (js/links.js). Nie einen API-Schlüssel eintragen. -->
   <section class="card news" id="news" aria-labelledby="t-news" hidden>
     <h2 id="t-news" data-t="news">خلّينا على تواصل</h2>
     <p data-t="newsD">نصايح عن المصاري والاستثمار بأوروبا، على إيميلك وببلاش.</p>
-    <form method="POST" action="BREVO_FORM_URL" novalidate>
+    <form method="POST" action="https://196246c1.sibforms.com/serve/MUIFAJJjNpWabesKSWvBX9ReuHk-PDj8ow2fgtTgpvim2ZBxa4fFEFyIDA7kqMpCAh4J6cve_OMC3Fei3AbR8gEYFwLkoilWe4I3OurBcdqNeJRyQkH70QQjwQfatGrDofDPHDMhcDhoI5rS-TCoJhvuh2YdDIkw9Bs-eIrg9zORTH1IzpjGq5DXXKaQSjGJSr3iHvCnMq2rQnHfXg==" novalidate>
       <label class="vh" for="news-mail" data-t="newsMail">إيميلك</label>
       <div class="news-row">
         <input id="news-mail" type="email" name="EMAIL" autocomplete="email" inputmode="email" dir="ltr" required placeholder="name@example.com" aria-describedby="news-msg">
@@ -247,8 +247,8 @@
 </footer>
 
 <!-- Dateien der Rechner: js/links.js lädt sie vor, sobald diese Seite fertig ist -->
-<template id="warm"><link rel="prefetch" as="style" href="/css/links-base.css?v=b4654337"><link rel="prefetch" as="style" href="/css/links-tools.css?v=aa208a07"><link rel="prefetch" as="script" href="/js/i18n.js?v=0e30a82e"><link rel="prefetch" as="script" href="/js/common.js?v=6bab19bf"><link rel="prefetch" as="script" href="/js/links-tools.js?v=2eb45bf0"><link rel="prefetch" as="script" href="/js/chart-helpers.js?v=6a4a94dd"><link rel="prefetch" as="script" href="/js/saved-results.js?v=f588a34e"><link rel="prefetch" as="script" href="/js/spending-plan-calculator.js?v=176da467"><link rel="prefetch" as="script" href="/js/investment-calculator.js?v=acdeb7fe"><link rel="prefetch" as="script" href="/js/financial-freedom-calculator.js?v=aaeb8448"><link rel="prefetch" as="script" href="/js/fund-comparison-calculator.js?v=8ebe50f3"></template>
-<script src="/js/links.js?v=85e8e6a3"></script>
+<template id="warm"><link rel="prefetch" as="style" href="/css/links-base.css?v=b4654337"><link rel="prefetch" as="style" href="/css/links-tools.css?v=aa208a07"><link rel="prefetch" as="script" href="/js/i18n.js?v=b691d093"><link rel="prefetch" as="script" href="/js/common.js?v=6bab19bf"><link rel="prefetch" as="script" href="/js/links-tools.js?v=2eb45bf0"><link rel="prefetch" as="script" href="/js/chart-helpers.js?v=6a4a94dd"><link rel="prefetch" as="script" href="/js/saved-results.js?v=f588a34e"><link rel="prefetch" as="script" href="/js/spending-plan-calculator.js?v=176da467"><link rel="prefetch" as="script" href="/js/investment-calculator.js?v=acdeb7fe"><link rel="prefetch" as="script" href="/js/financial-freedom-calculator.js?v=aaeb8448"><link rel="prefetch" as="script" href="/js/fund-comparison-calculator.js?v=8ebe50f3"></template>
+<script src="/js/links.js?v=ecc9bd3f"></script>
 <script src="/js/links-consent.js?v=8ba3fd3f"></script>
 <script src="/js/links-stats.js?v=f84067a9" defer></script>
 </body>

@@ -306,7 +306,8 @@
   }
   calc();
 
-  // Newsletter (Brevo). Erfolg steht hier nur, wenn Brevo ihn bestätigt hat (JSON mit success: true).
+  // Newsletter (Brevo). Brevo antwortet auch bei ungültigen Adressen mit success: true, deshalb wird die Adresse hier geprüft
+  // und die Meldung verweist nur auf die Bestätigungsmail.
   // Kann der Browser die Antwort nicht lesen, geht das Formular normal ab und Brevo zeigt seine eigene Seite
   const form = document.querySelector('#news form'), mail = $('news-mail'), msg = $('news-msg');
   let note = '', sending = false;
