@@ -26,8 +26,8 @@
 <meta name="twitter:image" content="https://moneywithrami.com/img/social/og-cover.png">
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/group-coaching-v2.css?v=777c0bc5">
-<link rel="stylesheet" href="/css/workshop.css?v=bad38ead">
+<link rel="stylesheet" href="/css/group-coaching-v2.css?v=8c0965f0">
+<link rel="stylesheet" href="/css/workshop.css?v=e63bd62f">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -55,8 +55,14 @@
 <main id="main">
 
 <!-- 1. الواجهة -->
-<section class="cn-hero cn-hero-dark" id="top" aria-labelledby="hero-title">
+<section class="cn-hero cn-hero-dark ws-hero" id="top" aria-labelledby="hero-title">
   <div class="cn-wrap">
+    <div class="ws-stage cn-hero-in" id="ws-stage" role="img" aria-label="رسم متحرك: شخص عم يكبر من عمر 25 لـ67، وكومات المصاري جنبه عم تكبر معه">
+      <canvas aria-hidden="true"></canvas>
+      <span class="ws-age" id="ws-age" aria-hidden="true">عمرك <b>25</b></span>
+      <ul class="ws-key" aria-hidden="true"><li>مصاريك</li><li>دعم الدولة</li></ul>
+    </div>
+    <div class="ws-hero-text">
     <h1 class="cn-h1 cn-hero-in" id="hero-title">الدولة الألمانية صارت تدعم استثمارك، <span class="cn-accent-word">تعال تعرف كيف تستفيد!</span></h1>
     <div class="cn-hero-copy cn-hero-in" style="--d:120ms">
       <p class="cn-lead">ورشة مجانية أونلاين عن برنامج الدعم الجديد <span lang="de" dir="ltr">Altersvorsorgedepot</span>: كيف بيشتغل، قديش بتاخد، وكيف بتبلّش.</p>
@@ -70,6 +76,7 @@
     <div class="cn-cta-block cn-hero-in" style="--d:300ms">
       <a class="cn-btn" href="#signup" data-cta>سجّل مجانًا</a>
       <p class="cn-cta-note">الموعد ورابط الدخول بيوصلوك بالإيميل بعد التسجيل.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -438,6 +445,7 @@
 
 <script src="/js/coaching-reviews.js?v=3aa90ad0" defer></script>
 <script src="/js/group-coaching-v2.js?v=f05528f1" defer></script>
+<script src="/js/workshop-hero.js?v=62d70303" defer></script>
 <script src="/js/workshop.js?v=b74f45c7" defer></script>
 </body>
 </html>

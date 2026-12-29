@@ -248,9 +248,8 @@ body.lt .lt-seg .custom-select-menu li.active, body.lt.lang-ar .lt-seg .custom-s
 html[dir=ltr] .lt-others svg{transform:scaleX(-1);}
 .lt-note{margin:28px 0 0; font-size:14px; line-height:1.8; color:var(--text-muted);}
 /* Fuß genau wie auf /links/ (css/links.css): dunkles Blatt, Lime-Symbole. Änderungen immer an beiden Stellen */
-body.lt .lt-foot{position:relative; overflow:hidden; max-width:560px; margin:44px auto 0; padding:28px 20px calc(24px + env(safe-area-inset-bottom)); border:0; border-radius:28px 28px 0 0; background:radial-gradient(circle at 100% -40%,rgba(218,255,0,.16),transparent 60%) #0E1514; color:rgba(251,251,250,.72); text-align:center; font-size:14px; line-height:1.6;}
+body.lt .lt-foot{position:relative; overflow:hidden; max-width:560px; margin:44px auto 0; padding:28px 20px calc(24px + env(safe-area-inset-bottom)); border:0; border-radius:28px 28px 0 0; background:#0E1514; color:rgba(251,251,250,.72); text-align:center; font-size:14px; line-height:1.6;}
 [data-theme=dark] body.lt .lt-foot{background-color:#1B2321;}
-.lt-foot::before{content:""; position:absolute; inset:0 24px auto; height:1px; background:linear-gradient(90deg,transparent,rgba(218,255,0,.45),transparent);}
 .lt-foot p{margin:0; font-size:14px; line-height:1.6; color:inherit;}
 .lt-foot nav{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:18px;}
 .lt-foot nav a{min-height:52px; display:flex; align-items:center; justify-content:center; gap:10px; border-radius:14px; color:#FBFBFA; font-size:15px; font-weight:600; line-height:1.4; text-align:start; text-decoration:none;}

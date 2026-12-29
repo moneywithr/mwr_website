@@ -30,7 +30,7 @@ body.lang-ar .coaching-title{line-height:1.35; letter-spacing:0;}
   transition:transform .18s ease, box-shadow .18s ease;
 }
 .coaching-btn svg{width:20px; height:20px; transition:transform .18s ease;}
-.coaching-btn:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(218,255,0,.25);}
+.coaching-btn:hover{transform:translateY(-2px);}
 .coaching-btn:hover svg{transform:translateX(4px);}
 [dir="rtl"] .coaching-btn svg{transform:scaleX(-1);}
 [dir="rtl"] .coaching-btn:hover svg{transform:scaleX(-1) translateX(4px);}
@@ -295,7 +295,7 @@ body.lang-ar.has-light-reviews .review-dialog, body.lang-ar.has-light-reviews .r
 /* Hervorhebung im Titel: fett auf Limetten-Textmarker (unregelmäßige Kanten wie von Hand gezogen), dunkle Schrift für Kontrast */
 .coaching-title em,.one-page .coaching-title em{
   font-style:normal; font-weight:800; color:#201E1F; padding:.06em .2em .02em; margin:0 -.04em;
-  background:linear-gradient(100deg,#DAFF00 0%,#E6FF4D 100%); background-size:100% 100%; background-position:0 0; background-repeat:no-repeat;
+  background:#DAFF00;
   border-radius:.35em .6em .3em .55em / .5em .3em .55em .35em;
   -webkit-box-decoration-break:clone; box-decoration-break:clone;
 }

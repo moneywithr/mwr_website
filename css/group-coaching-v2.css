@@ -346,8 +346,6 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-footer{background:var(--cn-bg); padding-top:clamp(8px,2vw,16px); font-size:var(--cn-fs-sm);}
 /* dunkles "Blatt" mit runden oberen Ecken: wirkt bewusst gesetzt statt harter Kante */
 .cn-foot-sheet{position:relative; overflow:hidden; isolation:isolate; background:var(--cn-text); color:var(--cn-bg); border-radius:clamp(24px,4vw,40px) clamp(24px,4vw,40px) 0 0; padding:clamp(40px,6vw,60px) 0 calc(28px + env(safe-area-inset-bottom)); box-shadow:0 -18px 40px -24px rgba(14,21,20,.35);}
-.cn-foot-sheet::before{content:""; position:absolute; z-index:-1; width:min(560px,110vw); aspect-ratio:1; inset-inline-end:-160px; top:-300px; background:radial-gradient(circle,rgba(218,255,0,.16) 0%,transparent 65%); pointer-events:none;}
-.cn-foot-sheet::after{content:""; position:absolute; z-index:-1; inset-inline:clamp(24px,6vw,80px); top:0; height:1px; background:linear-gradient(90deg,transparent,rgba(218,255,0,.45),transparent);}
 .cn-footer :focus-visible{outline-color:var(--cn-accent);}
 .cn-foot-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding-bottom:26px; border-bottom:1px solid rgba(255,255,255,.1);}
 .cn-footer .brand-name{color:var(--cn-bg); font-size:18px; direction:ltr;}
@@ -426,30 +424,24 @@ mark.cn-ph{background:var(--cn-ph-bg); color:var(--cn-text); padding:0 .25em; bo
 .cn-dark :focus-visible{outline-color:var(--cn-accent);}
 
 /* =====================================================================
-   v7: mehr Farbe & Bewegung (dunkler Hero mit Lime-Glow, farbige Wörter,
-   Glanz-Buttons, pulsierende Schritte, Geschenk-Box). Nur transform/opacity
+   v7: mehr Farbe & Bewegung (dunkler Hero, farbige Wörter,
+   pulsierende Schritte, Geschenk-Box). Nur transform/opacity
    animiert; bei reduced motion greift der Block weiter oben (animation:none).
    ===================================================================== */
 :root{ --cn-ink:#0E1514; --cn-lime-ink:#4F6B00; }
 
 /* farbige Schlüsselwörter: Lime-Schrift auf Dunkel, dunkles Oliv auf Hell (Kontrast) */
-.cn-accent-word{color:var(--cn-accent); text-shadow:0 0 28px rgba(218,255,0,.35);}
+.cn-accent-word{color:var(--cn-accent);}
 .cn-accent-ink{color:var(--cn-lime-ink);}
 .cn-dark .cn-accent-ink{color:var(--cn-accent);}
 
-/* Banner + Hero dunkel, mit Raster und Lime-Glow */
+/* Banner + Hero dunkel, einfarbig */
 .top-banner{position:relative; z-index:2; background:transparent; padding-bottom:0;}
 body.gcl-page{background:var(--cn-ink);}
 body.gcl-page main{background:var(--cn-bg);}
 .top-banner-inner{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); box-shadow:none;}
 .top-banner .brand-name{color:var(--cn-bg);}
 .cn-hero-dark{position:relative; overflow:hidden; isolation:isolate; background:var(--cn-ink); color:var(--cn-bg); margin-top:-64px; padding-top:calc(64px + clamp(56px,9vw,110px)); padding-bottom:clamp(64px,9vw,112px);}
-.cn-hero-dark::before{content:""; position:absolute; inset:0; z-index:-2;
-  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:44px 44px; -webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 30%,#000 30%,transparent 75%); mask-image:radial-gradient(ellipse 80% 70% at 70% 30%,#000 30%,transparent 75%);}
-.cn-hero-dark::after{content:""; position:absolute; z-index:-1; width:min(720px,120vw); aspect-ratio:1; inset-inline-start:-18%; top:-38%;
-  background:radial-gradient(circle,rgba(218,255,0,.28) 0%,rgba(218,255,0,.08) 40%,transparent 68%); filter:blur(10px); animation:cn-float 14s ease-in-out infinite alternate;}
-@keyframes cn-float{from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(-6%,10%,0) scale(1.12);}}
 .cn-hero-dark .cn-h1{font-size:clamp(32px,6.6vw,62px); line-height:1.3; max-width:19ch;}
 .cn-hero-dark .cn-accent-word{display:inline-block;}
 .cn-hero-dark .cn-lead{font-size:var(--cn-fs-lg); color:var(--cn-bg);}
@@ -466,11 +458,9 @@ body.gcl-page main{background:var(--cn-bg);}
 @keyframes cn-rise{to{opacity:1; transform:none;}}
 @media (prefers-reduced-motion:reduce){ .js .cn-hero-in{opacity:1; transform:none;} }
 
-/* Buttons: Lichtstreifen, der regelmäßig drüberläuft */
+/* Buttons */
 .cn-btn{position:relative; overflow:hidden; isolation:isolate;}
-.cn-btn::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%); transform:translateX(-120%); animation:cn-shine 4.5s ease-in-out infinite;}
-@keyframes cn-shine{0%,60%{transform:translateX(120%);} 85%,100%{transform:translateX(-120%);}}
-.cn-hero-dark .cn-btn, .cn-final .cn-btn{box-shadow:0 0 0 1px rgba(218,255,0,.5), 0 12px 40px -8px rgba(218,255,0,.45);}
+.cn-hero-dark .cn-btn, .cn-final .cn-btn{box-shadow:0 0 0 1px rgba(218,255,0,.5);}
 
 /* Problem-Liste: Lime-Kante beim Drüberfahren */
 .cn-pains li{transition:border-color var(--cn-fast) ease-out, transform var(--cn-fast) ease-out;}
@@ -483,12 +473,9 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-stat{transition:transform var(--cn-fast) ease-out, box-shadow var(--cn-fast) ease-out;}
 @media (hover:hover){ .cn-stat:hover{transform:translateY(-3px); box-shadow:var(--cn-shadow-md);} }
 .cn-stat-hi{position:relative; overflow:hidden; box-shadow:0 18px 40px -16px rgba(74,99,0,.55);}
-.cn-stat-hi::before{content:""; position:absolute; width:220px; height:220px; inset-inline-end:-80px; top:-90px; border-radius:50%; background:radial-gradient(circle,rgba(218,255,0,.35),transparent 65%); animation:cn-pulse-glow 3.2s ease-in-out infinite;}
-@keyframes cn-pulse-glow{0%,100%{opacity:.5; transform:scale(.9);} 50%{opacity:1; transform:scale(1.1);}}
 
-/* System-Abschnitt: Glow im Hintergrund */
+/* System-Abschnitt */
 .cn-glow{position:relative; overflow:hidden; isolation:isolate;}
-.cn-glow::before{content:""; position:absolute; z-index:-1; width:900px; height:900px; inset-inline-end:-300px; bottom:-500px; border-radius:50%; background:radial-gradient(circle,rgba(218,255,0,.14),transparent 62%); animation:cn-float 16s ease-in-out infinite alternate;}
 
 .cn-dark .cn-card{transition:transform var(--cn-fast) ease-out, border-color var(--cn-fast) ease-out;}
 @media (hover:hover){ .cn-dark .cn-card:hover{border-color:rgba(218,255,0,.45);} }
@@ -506,9 +493,8 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-gift-icon{flex:0 0 40px; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--cn-accent); color:var(--cn-ink); animation:cn-wiggle 3.5s ease-in-out infinite;}
 @keyframes cn-wiggle{0%,82%,100%{transform:rotate(0);} 86%{transform:rotate(-12deg);} 90%{transform:rotate(10deg);} 94%{transform:rotate(-6deg);}}
 
-/* Abschluss: Glow */
+/* Abschluss */
 .cn-final{position:relative; overflow:hidden; isolation:isolate;}
-.cn-final::before{content:""; position:absolute; z-index:-1; width:600px; height:600px; inset-inline-start:-200px; top:-300px; border-radius:50%; background:radial-gradient(circle,rgba(218,255,0,.22),transparent 65%); animation:cn-float 12s ease-in-out infinite alternate;}
 
 /* Lesefortschritt oben (Lime) */
 .cn-progress{position:fixed; inset-inline:0; top:0; height:3px; z-index:60; background:var(--cn-accent); transform-origin:right; transform:scaleX(0); pointer-events:none;}
@@ -519,7 +505,6 @@ body.gcl-page main{background:var(--cn-bg);}
    v8: Rechner "كم عم يكلفك كل يوم تأجيل"
    ===================================================================== */
 .cn-calc{margin-top:clamp(28px,4vw,44px); background:var(--cn-ink); color:var(--cn-bg); border-radius:var(--cn-radius-lg); padding:clamp(22px,4vw,40px); position:relative; overflow:hidden; isolation:isolate; box-shadow:0 30px 60px -30px rgba(14,21,20,.6);}
-.cn-calc::before{content:""; position:absolute; z-index:-1; width:520px; height:520px; inset-inline-start:-180px; top:-260px; border-radius:50%; background:radial-gradient(circle,rgba(218,255,0,.2),transparent 65%); animation:cn-float 12s ease-in-out infinite alternate;}
 .cn-calc-badge{font-size:var(--cn-fs-sm); font-weight:700; padding:3px 12px; border-radius:999px; background:rgba(218,255,0,.14); color:var(--cn-accent); border:1px solid rgba(218,255,0,.3);}
 .cn-calc h3{font-size:var(--cn-fs-lg); line-height:1.4;}
 .cn-calc-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(22px,3vw,36px);}
@@ -538,9 +523,9 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-calc-range:active::-webkit-slider-thumb{transform:scale(1.08);}
 .cn-calc-range::-moz-range-thumb{width:22px; height:22px; border-radius:50%; background:#fff; border:0; box-shadow:0 0 0 6px rgba(218,255,0,.45), 0 2px 8px rgba(14,21,20,.22);}
 /* auf dunklem Grund (Rechner): kräftiger Lime-Ring mit Leuchten statt halbtransparentem (wirkt dort olivgrün) */
-.cn-calc .cn-calc-range::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--cn-accent), 0 0 18px 4px rgba(218,255,0,.45);}
-.cn-calc .cn-calc-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--cn-accent), 0 0 24px 6px rgba(218,255,0,.55);}
-.cn-calc .cn-calc-range::-moz-range-thumb{box-shadow:0 0 0 4px var(--cn-accent), 0 0 18px 4px rgba(218,255,0,.45);}
+.cn-calc .cn-calc-range::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--cn-accent);}
+.cn-calc .cn-calc-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--cn-accent);}
+.cn-calc .cn-calc-range::-moz-range-thumb{box-shadow:0 0 0 4px var(--cn-accent);}
 .cn-calc-range:focus-visible{outline:2px solid var(--cn-accent); outline-offset:6px;}
 .cn-calc-presets{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
 .cn-calc-presets button{min-height:44px; padding:0 6px; white-space:nowrap; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:transparent; color:var(--cn-bg); font:inherit; font-size:var(--cn-fs-sm); font-weight:600; cursor:pointer; transition:background-color var(--cn-fast), color var(--cn-fast), border-color var(--cn-fast), transform var(--cn-fast);}
@@ -550,7 +535,7 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-calc-out{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:var(--cn-radius-md); padding:clamp(20px,3vw,28px); display:flex; flex-direction:column; gap:14px;}
 .cn-calc-day-label{font-weight:600; color:rgba(251,251,250,.75);}
 .cn-calc-day{display:flex; align-items:baseline; gap:10px; line-height:1; margin-top:-4px !important;}
-.cn-calc-day b{font-size:clamp(56px,10vw,88px); color:var(--cn-accent); font-variant-numeric:tabular-nums; letter-spacing:-.02em; text-shadow:0 0 40px rgba(218,255,0,.35);}
+.cn-calc-day b{font-size:clamp(56px,10vw,88px); color:var(--cn-accent); font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
 .cn-calc-day span{font-size:22px; font-weight:700;}
 .cn-calc-day b.is-bump{animation:cn-bump 350ms var(--cn-ease);}
 @keyframes cn-bump{0%{transform:scale(1);} 40%{transform:scale(1.06);} 100%{transform:scale(1);}}
@@ -598,10 +583,7 @@ body.gcl-page main{background:var(--cn-bg);}
    v11: ruhiger. Weniger Glow, Lime nur noch als Akzent, nicht als Leuchtfläche
    ===================================================================== */
 .cn-accent-word{text-shadow:none;}
-.cn-hero-dark::after{opacity:.5;}
-.cn-glow::before, .cn-final::before, .cn-calc::before{opacity:.45;}
-.cn-btn::after{opacity:.45; animation-duration:6s;}
-.cn-hero-dark .cn-btn, .cn-final .cn-btn{box-shadow:0 1px 0 rgba(14,21,20,.2), 0 10px 24px -14px rgba(218,255,0,.35);}
+.cn-hero-dark .cn-btn, .cn-final .cn-btn{box-shadow:none;}
 .cn-price-card{border:1px solid var(--cn-tint-border); box-shadow:var(--cn-shadow-md);}
 .cn-calc-day b{text-shadow:none;}
 @keyframes cn-ring{0%{box-shadow:0 0 0 0 rgba(218,255,0,.3);} 100%{box-shadow:0 0 0 12px rgba(218,255,0,0);}}
@@ -614,10 +596,6 @@ body.gcl-page main{background:var(--cn-bg);}
    kompakte Problem-Liste, Renten-Balken, Vergleich "جربت / هون",
    neutrale Passt-Boxen (nur Icons grün/rot), Rechner-Label mit Icon.
    ===================================================================== */
-/* Hero: statt Raster nur ein weicher Verlauf von oben */
-.cn-hero-dark::before{background-image:none; -webkit-mask-image:none; mask-image:none;
-  background:linear-gradient(180deg,rgba(218,255,0,.05) 0%,transparent 45%),radial-gradient(120% 80% at 100% 0%,#17211F 0%,transparent 60%);}
-.cn-btn::after{display:none;}
 
 /* Problem-Liste: eine Box, Zeilen mit Trennlinie, "لو" vorne */
 .cn-pains{margin-top:16px; gap:0; background:var(--cn-surface); border:1px solid var(--cn-border); border-radius:var(--cn-radius-md); overflow:hidden;}
@@ -751,7 +729,7 @@ body.gcl-page main{background:var(--cn-bg);}
 
 /* =====================================================================
    Status-Seiten nach der Anmeldung (/coaching/thank-you/, /coaching/confirmed/)
-   Gleicher Look wie der dunkle Hero oben: Pill-Banner, Raster + Lime-Glow,
+   Gleicher Look wie der dunkle Hero oben: Pill-Banner, einfarbig dunkel,
    Lime nur als Akzent. Texte kommen aus js/i18n.js (DE/EN bleiben möglich).
    ===================================================================== */
 .cn-status{display:flex; align-items:center;}
@@ -759,10 +737,10 @@ body.gcl-page main{background:var(--cn-bg);}
 @media (max-width:767.98px){ .cn-hero-dark.cn-status{padding-top:calc(64px + 40px);} }
 .cn-status .cn-wrap{width:100%;}
 .cn-status-inner{max-width:640px;}
-.cn-status-icon{width:64px; height:64px; border-radius:20px; display:grid; place-items:center; background:rgba(218,255,0,.1); border:1px solid rgba(218,255,0,.35); color:var(--cn-accent); box-shadow:0 0 40px -6px rgba(218,255,0,.45); margin-bottom:28px;}
+.cn-status-icon{width:64px; height:64px; border-radius:20px; display:grid; place-items:center; background:rgba(218,255,0,.1); border:1px solid rgba(218,255,0,.35); color:var(--cn-accent); margin-bottom:28px;}
 .cn-status-icon svg{width:30px; height:30px;}
 .cn-status .cn-h1{font-size:clamp(30px,6vw,52px); max-width:18ch;}
-.cn-status .cn-h1 em{font-style:normal; color:var(--cn-accent); text-shadow:0 0 28px rgba(218,255,0,.35);}
+.cn-status .cn-h1 em{font-style:normal; color:var(--cn-accent);}
 .cn-status-sub{margin-top:18px; font-size:var(--cn-fs-lg); line-height:1.7; color:rgba(251,251,250,.86); max-width:var(--cn-measure);}
 .cn-status-hint{margin-top:22px; display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); font-size:var(--cn-fs-sm); color:rgba(251,251,250,.78);}
 .cn-status-hint svg{width:18px; height:18px; color:var(--cn-accent);}

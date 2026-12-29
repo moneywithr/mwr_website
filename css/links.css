@@ -276,8 +276,7 @@ mark{color:inherit; font-weight:700; background:linear-gradient(to top,transpare
 .line:focus-visible{outline-offset:-4px;}
 
 /* Fuß wie bei /group-coaching-v2/: dunkles Blatt mit runden oberen Ecken, Lime-Symbole auf Kacheln */
-footer{position:relative; overflow:hidden; max-width:560px; margin:44px auto 0; padding:28px 20px calc(24px + env(safe-area-inset-bottom)); border-radius:28px 28px 0 0; background:radial-gradient(circle at 100% -40%,rgba(218,255,0,.16),transparent 60%) var(--foot); color:rgba(251,251,250,.72); text-align:center; font-size:14px;}
-footer::before{content:""; position:absolute; inset:0 24px auto; height:1px; background:linear-gradient(90deg,transparent,rgba(218,255,0,.45),transparent);}
+footer{position:relative; overflow:hidden; max-width:560px; margin:44px auto 0; padding:28px 20px calc(24px + env(safe-area-inset-bottom)); border-radius:28px 28px 0 0; background:var(--foot); color:rgba(251,251,250,.72); text-align:center; font-size:14px;}
 footer nav{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:18px;}
 footer nav a{min-height:52px; display:flex; align-items:center; justify-content:center; gap:10px; border-radius:var(--r-in); color:#FBFBFA; font-size:15px; font-weight:600; transition:transform .2s var(--ease);}
 footer nav a{text-align:start; line-height:1.4;} footer nav small{display:block; font-size:13px; font-weight:400; color:rgba(251,251,250,.72); text-align:right;}
