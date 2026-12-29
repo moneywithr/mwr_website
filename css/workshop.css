@@ -1,0 +1,13 @@
+/* Nur /workshop/: Ergänzung zu group-coaching-v2.css */
+.ws-table{width:100%; margin-top:24px; border-collapse:separate; border-spacing:0; border:1px solid rgba(255,255,255,.14); border-radius:16px; overflow:hidden; font-variant-numeric:tabular-nums;}
+.ws-table th, .ws-table td{padding:14px 16px; text-align:start; line-height:1.5;}
+.ws-table th{font-size:var(--cn-fs-sm); font-weight:600; color:rgba(251,251,250,.72); background:rgba(255,255,255,.06);}
+.ws-table td{border-top:1px solid rgba(255,255,255,.1); color:var(--cn-bg);}
+.ws-table td b{font-size:26px; line-height:1.2; color:var(--cn-accent);}
+.ws-table .is-top td{background:rgba(218,255,0,.08);}
+.ws-table .is-top b{font-size:34px;}
+.cn-section .ws-kids{margin-top:16px; padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.06); color:var(--cn-bg);}
+.ws-kids b{color:var(--cn-accent);}
+.cn-section .ws-note{margin-top:16px; font-size:var(--cn-fs-sm); line-height:1.8; color:rgba(251,251,250,.72);}
+#signup .cn-email{margin-top:20px;}
+@media (max-width:480px){ #signup .cn-email-row .cn-btn{flex:1 1 100%;} }

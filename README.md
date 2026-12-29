@@ -19,6 +19,7 @@ project/
 ├─ coaching/                              Trainingssessions in Kleingruppen (versteckt, noindex, nicht in der Sitemap)
 │  ├─ thank-you/                          Bestätigungsseite nach dem Absenden des Wartelisten-Formulars
 │  └─ confirmed/                          Seite nach Klick auf den Double-Opt-In-Link
+├─ workshop/                              Gratis-Workshop Altersvorsorgedepot (noindex, bis das Brevo-Formular in action steht)
 ├─ impressum/  datenschutz/               Rechtstexte
 ├─ fonts/                                 Selbst gehostete Schriften (woff2)
 ├─ img/flags/                             Länderflaggen (SVG) für die Bewertungen
