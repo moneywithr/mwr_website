@@ -62,8 +62,8 @@ const OG_IMAGE = ORIGIN + '/img/social/og-cover.png';
 // Seiten mit eigenem Vorschaubild (Schluessel: Canonical-Adresse), alle anderen bekommen OG_IMAGE.
 const OG_OWN = {
   [ORIGIN + '/workshop/avd27/']: {
-    image: ORIGIN + '/img/social/workshop-avd27-v2.png', // Vorlage: tools/og-workshop-avd27.html
-    alt: 'ورشة مجانية أونلاين مع رامي الحسن: الدولة الألمانية بتزيدلك لحد 540 يورو بالسنة. كل شي عن الـAltersvorsorgedepot بالعربي، الأحد 17.01.2027، الساعة 19:00',
+    image: ORIGIN + '/img/social/workshop-avd27-v3.png', // Vorlage: tools/og-workshop-avd27.html
+    alt: 'ورشة مجانية أونلاين مع رامي الحسن: الدولة الألمانية راح تدفعلك لحد 540 يورو بالسنة. كل شي عن الـAltersvorsorgedepot بالعربي، الأحد 17.01.2027، الساعة 19:00',
   },
 };
 const OG_MARK = '<!-- Vorschau beim Teilen (erzeugt von tools/sync-html.js) -->';
