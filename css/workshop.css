@@ -17,6 +17,10 @@
 .ws-dark .cn-h2 + p, .cn-section.ws-dark .cn-topic-head p{color:rgba(251,251,250,.84);}
 .ws-dark .cn-topic-head{padding-inline:0;}
 .ws-dark .cn-next:focus-visible{outline-color:var(--cn-accent);}
+/* Anmeldung: dunkel, damit sie sich von den hellen Abschnitten davor und danach abhebt */
+#signup .cn-wrap > p{color:rgba(251,251,250,.84);}
+#signup .cn-wrap > .ws-when{color:var(--cn-bg);}
+#signup .ws-when svg{color:var(--cn-accent);}
 #signup .cn-email{margin-top:20px;}
 /* Fehlermeldung direkt unter dem Zustimmungs-Kästchen */
 .cn-email .ws-consent-err{margin:0; font-size:var(--cn-fs-sm); font-weight:600; line-height:1.6; color:#B3261E;}
@@ -84,6 +88,15 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .ws-share-sec{padding:0 0 40px; background:var(--cn-bg);}
 .ws-share{padding:20px; border-radius:20px; background:var(--cn-surface); color:var(--cn-text); box-shadow:2px 4px 12px rgba(0,0,0,.08);}
 @media (min-width:768px){ .ws-share-sec .ws-share{max-width:640px; margin-inline:auto;} }
+/* Auf /workshop/avd27/: zart grün, das Herz schlägt dreimal, sobald die Karte sichtbar wird */
+.ws-share-sec .ws-share{background:var(--cn-tint); border:1px solid var(--cn-tint-border); box-shadow:none;}
+.ws-share-head{display:flex; align-items:center; gap:14px;}
+.ws-share-ico{flex:0 0 48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--cn-accent); color:var(--cn-text);}
+@media (prefers-reduced-motion:no-preference){
+  .js .ws-share.is-in .ws-share-ico{animation:ws-pop .45s cubic-bezier(.3,1.6,.5,1) .25s backwards;}
+  .js .ws-share.is-in .ws-share-ico svg{animation:ws-heart .9s ease-in-out .8s 3;}
+}
+@keyframes ws-heart{ 15%{transform:scale(1.25);} 30%{transform:scale(1);} 45%{transform:scale(1.18);} 65%{transform:scale(1);} }
 .ws-share[hidden]{display:none;}
 .ws-share .ws-share-t{margin:0; font-size:18px; font-weight:700; line-height:1.5;}
 .ws-share p{margin:2px 0 0; font-size:15px; line-height:1.6; color:var(--cn-muted);}
