@@ -15,14 +15,13 @@
 .ws-dark .cn-h2, .ws-dark .cn-topic-title, .cn-section.ws-dark .ws-why-key{color:var(--cn-bg);}
 .ws-dark .cn-h2 .cn-accent-ink, .ws-dark .ws-why-key b{color:var(--cn-accent);}
 .ws-dark .cn-h2 + p, .cn-section.ws-dark .cn-topic-head p{color:rgba(251,251,250,.84);}
-.ws-dark .cn-topic + .cn-topic{border-top-color:rgba(255,255,255,.24);}
-.cn-section.ws-dark .cn-lux-end{background:#18211F; border:1px solid #2A3533;}
+.ws-dark .cn-topic-head{padding-inline:0;}
 .ws-dark .cn-next:focus-visible{outline-color:var(--cn-accent);}
 #signup .cn-email{margin-top:20px;}
 /* Fehlermeldung direkt unter dem Zustimmungs-Kästchen */
 .cn-email .ws-consent-err{margin:0; font-size:var(--cn-fs-sm); font-weight:600; line-height:1.6; color:#B3261E;}
 .ws-consent-err:empty{display:none;}
-/* Warum der Staat fördert: Fazit nach den zwei Gründen */
+/* Warum der Staat fördert: Fazit nach der Rente */
 .cn-section .ws-why-key{margin-top:clamp(28px,5vw,40px); font-size:clamp(20px,5.4vw,26px); line-height:1.6; color:var(--cn-text);}
 .ws-name{flex:none; width:100%;}
 /* Kurzer Hinweis als eigener Abschnitt */

@@ -1,3 +1,9 @@
+// /workshop/avd27/: Ab 10.01.2027, 0 Uhr deutscher Zeit, kommt der Zugangslink sofort nach der Anmeldung.
+// Bis dahin gilt der Satz aus dem HTML.
+if(Date.now() >= Date.parse('2027-01-10T00:00:00+01:00')){
+  document.querySelectorAll('[data-ws-link]').forEach(function(el){ el.textContent = 'رابط الدخول بيوصلك بالإيميل فورًا بعد التسجيل.'; });
+}
+
 // /workshop/: Name prüfen (E-Mail und Zustimmung prüft js/group-coaching-v2.js) und, solange im Formular
 // keine Brevo-Adresse steht (action leer), nichts senden und das ehrlich sagen.
 (function(){
