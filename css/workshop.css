@@ -34,3 +34,22 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .ws-status .ws-st-pre{display:block; font-size:.62em; font-weight:600; color:rgba(251,251,250,.86);}
 .ws-status .cn-h1 em{display:block;}
 .ws-status .cn-status .cn-btn{border-radius:999px;}
+
+/* Termin (Hero, Anmeldung, Bestätigungsseite) */
+.ws-when{display:flex; align-items:center; gap:10px; margin:18px 0 0; font-size:18px; line-height:1.5;}
+.ws-when svg{flex:0 0 22px; width:22px; height:22px;}
+.ws-when b{font-weight:700;}
+.ws-when small{font-size:14px; opacity:.75; white-space:nowrap;}
+.cn-hero-dark .ws-when{color:var(--cn-bg);}
+.cn-hero-dark .ws-when svg{color:var(--cn-accent);}
+.ws-when time span{white-space:nowrap;}
+
+/* Rami im Hero: kleines Gesicht über der Überschrift */
+.ws-host{display:flex; align-items:center; gap:12px; margin:0 0 18px; color:var(--cn-bg);}
+.ws-host img{flex:0 0 56px; width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid var(--cn-accent);}
+.ws-host span{display:flex; flex-direction:column; line-height:1.5;}
+.ws-host b{font-size:16px; font-weight:700;}
+.ws-host small{font-size:14px; color:rgba(251,251,250,.7);}
+#top.cn-hero-dark{padding-top:calc(64px + 32px);}
+@media (max-width:359.98px){ .ws-status .ws-when{flex-direction:column; gap:6px;} }
+@media (min-width:768px){ .ws-host img{flex-basis:72px; width:72px; height:72px;} .ws-host b{font-size:18px;} }
