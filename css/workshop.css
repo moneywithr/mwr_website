@@ -101,13 +101,19 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .ws-share .ws-share-t{margin:0; font-size:18px; font-weight:700; line-height:1.5;}
 .ws-share p{margin:2px 0 0; font-size:15px; line-height:1.6; color:var(--cn-muted);}
 .ws-share-btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
-.ws-share-btns button{flex:1 1 0; min-width:0; min-height:44px; display:flex; align-items:center; justify-content:center; gap:8px; padding:6px 10px; border:1px solid var(--cn-border); border-radius:999px; background:var(--cn-surface); color:var(--cn-text); font:inherit; font-size:15px; font-weight:600; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer;}
+.ws-share-btns :is(a,button){flex:1 1 0; min-width:0; min-height:44px; display:flex; align-items:center; justify-content:center; gap:8px; padding:6px 10px; border:1px solid var(--cn-border); border-radius:999px; background:var(--cn-surface); color:var(--cn-text); font:inherit; font-size:15px; font-weight:600; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer;}
 .ws-share-btns .ws-share-main{flex-basis:100%; min-height:48px; border-color:var(--cn-text); font-size:17px; font-weight:700;}
-.ws-share-btns button:hover{background:var(--cn-subtle);}
-.ws-share-btns button:focus-visible{outline:3px solid var(--cn-text); outline-offset:2px;}
+.ws-share-btns :is(a,button):hover{background:var(--cn-subtle);}
+.ws-share-btns :is(a,button):focus-visible{outline:3px solid var(--cn-text); outline-offset:2px;}
 .ws-share-live{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 .ws-status .ws-share{width:100%; max-width:440px; margin-top:26px;}
-.ws-status .ws-share + .cn-hero-in .cn-btn{margin-top:26px;}
+.ws-cal{display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; max-width:440px;}
+.ws-status .cn-status .ws-cal .cn-btn{width:100%; margin-top:24px; gap:10px;}
+.ws-cal-g, .ws-home a{display:inline-flex; align-items:center; min-height:44px; padding:0 12px; font-size:15px; color:rgba(251,251,250,.78); text-underline-offset:4px;}
+.ws-status .ws-cal + .ws-share{margin-top:14px;}
+.ws-home{margin:14px 0 0;}
+:is(.ws-cal-g, .ws-home a):hover{color:var(--cn-bg);}
+:is(.ws-cal-g, .ws-home a):focus-visible{outline:3px solid var(--cn-accent); outline-offset:2px; border-radius:8px;}
 
 /* Termin (Hero, Anmeldung, Bestätigungsseite): Datum und Uhrzeit untereinander */
 .ws-when{margin:18px 0 0; font-size:18px; line-height:1.5;}
