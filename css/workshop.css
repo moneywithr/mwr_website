@@ -44,12 +44,5 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .cn-hero-dark .ws-when svg{color:var(--cn-accent);}
 .ws-when time span{white-space:nowrap;}
 
-/* Rami im Hero: kleines Gesicht über der Überschrift */
-.ws-host{display:flex; align-items:center; gap:12px; margin:0 0 18px; color:var(--cn-bg);}
-.ws-host img{flex:0 0 56px; width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid var(--cn-accent);}
-.ws-host span{display:flex; flex-direction:column; line-height:1.5;}
-.ws-host b{font-size:16px; font-weight:700;}
-.ws-host small{font-size:14px; color:rgba(251,251,250,.7);}
 #top.cn-hero-dark{padding-top:calc(64px + 32px);}
 @media (max-width:359.98px){ .ws-status .ws-when{flex-direction:column; gap:6px;} }
-@media (min-width:768px){ .ws-host img{flex-basis:72px; width:72px; height:72px;} .ws-host b{font-size:18px;} }
