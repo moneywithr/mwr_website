@@ -1,24 +1,29 @@
 /* Nur /workshop/: Ergänzung zu group-coaching-v2.css */
-.ws-table{width:100%; margin-top:24px; border-collapse:separate; border-spacing:0; border:1px solid rgba(255,255,255,.14); border-radius:16px; overflow:hidden; font-variant-numeric:tabular-nums;}
-.ws-table th, .ws-table td{padding:14px 16px; text-align:start; line-height:1.5;}
-.ws-table th{font-size:var(--cn-fs-sm); font-weight:600; color:rgba(251,251,250,.72); background:rgba(255,255,255,.06);}
-.ws-table td{border-top:1px solid rgba(255,255,255,.1); color:var(--cn-bg);}
-.ws-table td b{font-size:26px; line-height:1.2; color:var(--cn-accent);}
-.ws-table .is-top td{background:rgba(218,255,0,.08);}
-.ws-table .is-top b{font-size:34px;}
-.cn-section .ws-kids{margin-top:16px; padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.06); color:var(--cn-bg);}
-.ws-kids b{color:var(--cn-accent);}
-.cn-section .ws-note{margin-top:16px; font-size:var(--cn-fs-sm); line-height:1.8; color:rgba(251,251,250,.72);}
+/* Förderung: weiße Karten auf hellem Grund (Tabelle, Kinder, Bedingungen) */
+.ws-table{width:100%; margin-top:24px; border-collapse:separate; border-spacing:0; border-radius:var(--cn-radius-md); overflow:hidden; background:var(--cn-surface); box-shadow:var(--cn-card-shadow); font-variant-numeric:tabular-nums;}
+.ws-table th, .ws-table td{padding:14px 20px; text-align:start; line-height:1.5;}
+.ws-table th{font-size:var(--cn-fs-sm); font-weight:600; color:var(--cn-muted);}
+.ws-table td{border-top:1px solid var(--cn-border);}
+.ws-table td b{font-size:26px; line-height:1.2; color:var(--cn-lime-ink);}
+.ws-table .is-top td{background:var(--cn-accent); border-top:0; font-weight:600;}
+.ws-table .is-top b{font-size:34px; color:var(--cn-text);}
+.cn-section .ws-kids, .cn-section .ws-note{margin-top:14px; padding:18px 20px; border-radius:var(--cn-radius-md); background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
+.ws-kids b{color:var(--cn-lime-ink);}
+.cn-section .ws-note{font-size:var(--cn-fs-sm); line-height:1.8; color:var(--cn-muted);}
+/* Gründe: dunkler Abschnitt mit weißen Karten, damit sich hell und dunkel abwechseln */
+.cn-section.ws-dark{background:var(--cn-ink);}
+.ws-dark .cn-h2, .ws-dark .cn-topic-title, .cn-section.ws-dark .ws-why-key{color:var(--cn-bg);}
+.ws-dark .cn-h2 .cn-accent-ink, .ws-dark .ws-why-key b{color:var(--cn-accent);}
+.ws-dark .cn-h2 + p, .cn-section.ws-dark .cn-topic-head p{color:rgba(251,251,250,.84);}
+.ws-dark .cn-topic + .cn-topic{border-top-color:rgba(255,255,255,.24);}
+.cn-section.ws-dark .cn-lux-end{background:#18211F; border:1px solid #2A3533;}
+.ws-dark .cn-next:focus-visible{outline-color:var(--cn-accent);}
 #signup .cn-email{margin-top:20px;}
 /* Fehlermeldung direkt unter dem Zustimmungs-Kästchen */
 .cn-email .ws-consent-err{margin:0; font-size:var(--cn-fs-sm); font-weight:600; line-height:1.6; color:#B3261E;}
 .ws-consent-err:empty{display:none;}
-/* Überleitung von den Problemen zur Förderung */
-.ws-bridge{margin-top:clamp(48px,8vw,72px);}
-.ws-bridge ul{list-style:none; margin:18px 0 0; padding:0;}
-.ws-bridge li{padding:12px 0; border-bottom:1px solid var(--cn-border); font-weight:600; line-height:1.6;}
-.ws-bridge p{margin-top:18px;}
-.cn-section .ws-bridge-key{font-size:clamp(20px,5.4vw,26px); line-height:1.6; color:var(--cn-text);}
+/* Warum der Staat fördert: Fazit nach den zwei Gründen */
+.cn-section .ws-why-key{margin-top:clamp(28px,5vw,40px); font-size:clamp(20px,5.4vw,26px); line-height:1.6; color:var(--cn-text);}
 .ws-name{flex:none; width:100%;}
 /* Kurzer Hinweis als eigener Abschnitt */
 .ws-notice{padding:28px 0; border-top:1px solid var(--cn-border); background:var(--cn-bg);}
@@ -49,8 +54,6 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 
 #top.cn-hero-dark{padding-top:calc(64px + 32px);}
 #top .cn-accent-word{display:block;}
-/* Einstieg und Förder-Tabelle sind beide dunkel: Trennlinie dazwischen */
-#program{border-top:1px solid rgba(255,255,255,.3);}
 
 /* Szene im Einstieg (js/workshop-scene.js); Höhe reserviert, damit nichts springt */
 .ws-scene{direction:ltr; width:100%; max-width:440px; aspect-ratio:350/107; margin:10px 0 -4px;}
