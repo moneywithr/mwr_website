@@ -59,6 +59,13 @@ function findCloseIndex(source, tag, from) {
 
 const ORIGIN = 'https://moneywithrami.com';
 const OG_IMAGE = ORIGIN + '/img/social/og-cover.png';
+// Seiten mit eigenem Vorschaubild (Schluessel: Canonical-Adresse), alle anderen bekommen OG_IMAGE.
+const OG_OWN = {
+  [ORIGIN + '/workshop/avd27/']: {
+    image: ORIGIN + '/img/social/workshop-avd27.png', // Vorlage: tools/og-workshop-avd27.html
+    alt: 'الدولة الألمانية بتزيدلك لحد 540 يورو بالسنة. ورشة مجانية أونلاين بالعربي، الأحد 17.01.2027، الساعة 19:00',
+  },
+};
 const OG_MARK = '<!-- Vorschau beim Teilen (erzeugt von tools/sync-html.js) -->';
 
 // Der Block steht immer direkt hinter <link rel="canonical">. Nur Seiten mit
@@ -70,6 +77,7 @@ function socialBlock(html) {
   const url = pick(/<link rel="canonical" href="([^"]*)"\s*\/?>/);
   if (!title || !desc || !url) return null;
 
+  const own = OG_OWN[url] || { image: OG_IMAGE };
   const attr = (s) => s.replace(/&(?![a-zA-Z#0-9]+;)/g, '&amp;').replace(/"/g, '&quot;');
   const tags = [
     ['property', 'og:type', 'website'],
@@ -78,13 +86,14 @@ function socialBlock(html) {
     ['property', 'og:url', url],
     ['property', 'og:title', title],
     ['property', 'og:description', desc],
-    ['property', 'og:image', OG_IMAGE],
+    ['property', 'og:image', own.image],
     ['property', 'og:image:width', '1200'],
     ['property', 'og:image:height', '630'],
+    ...(own.alt ? [['property', 'og:image:alt', own.alt]] : []),
     ['name', 'twitter:card', 'summary_large_image'],
     ['name', 'twitter:title', title],
     ['name', 'twitter:description', desc],
-    ['name', 'twitter:image', OG_IMAGE],
+    ['name', 'twitter:image', own.image],
   ];
   return (
     OG_MARK + '\n' +

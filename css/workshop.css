@@ -58,7 +58,7 @@
 @keyframes ws-drop{ from{box-shadow:inset 0 0 0 20px var(--cn-text);} 45%{box-shadow:inset 0 0 0 20px var(--cn-text); scale:.55;} to{box-shadow:inset 0 0 0 20px transparent; scale:1;} }
 @keyframes ws-beat{ 50%{scale:1.16;} }
 .cn-section .ws-ratio .ws-ratio-sum{margin-top:8px; line-height:1.6;}
-.cn-section .ws-ratio .ws-ratio-src{margin-top:8px; padding-top:8px; border-top:1px solid var(--cn-border); font-size:12.5px; line-height:1.55; color:var(--cn-muted);}
+.cn-section .cn-pension .ws-ratio-src{margin-top:8px; padding-top:8px; border-top:1px solid var(--cn-border); font-size:12.5px; line-height:1.55; color:var(--cn-muted);}
 .ws-ratio-src a{color:inherit; text-underline-offset:3px;}
 /* Warum der Staat fördert: Fazit nach der Rente */
 .cn-section .ws-why-key{margin-top:clamp(28px,5vw,40px); font-size:clamp(20px,5.4vw,26px); line-height:1.6; color:var(--cn-text);}
