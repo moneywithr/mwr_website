@@ -185,7 +185,7 @@ node tools/build-sitemap.js   # sitemap.xml aus den vorhandenen Seiten
   automatisch draußen. `lastmod` kommt aus dem letzten Commit der Datei.
 
 `tools/emails/` enthält die Brevo-Vorlagen für den Workshop: 1 Bestätigung (Double Opt-In), 2 Termin und Link,
-3 Erinnerung. Vor dem Senden `[DATUM]`, `[UHRZEIT]` und `https://WORKSHOP-LINK` ersetzen.
+3 Erinnerung. Beim Einfügen in Brevo den Block VORSCHAU weglassen (Brevo hat dafür ein eigenes Feld). Vor dem Senden `[DATUM]`, `[UHRZEIT]` und `https://WORKSHOP-LINK` ersetzen.
 
 `tools/og-cover.html` ist die Vorlage für das Vorschaubild beim Teilen; oben in
 der Datei steht der Befehl zum Neu-Erzeugen.

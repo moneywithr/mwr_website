@@ -24,3 +24,13 @@
 .ws-notice p{font-size:var(--cn-fs-sm); line-height:1.7; color:var(--cn-muted);}
 .ws-notice p + p{margin-top:6px;}
 .ws-notice p[lang="de"]{text-align:left;}
+
+/* Seiten nach der Anmeldung (/workshop/thank-you/, /workshop/confirmed/): alles mittig, eine klare Aussage */
+body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
+.ws-status .cn-foot-sheet{box-shadow:none; border-top:1px solid rgba(255,255,255,.12);}
+.ws-status .cn-status-inner{margin-inline:auto; display:flex; flex-direction:column; align-items:center; text-align:center;}
+.ws-status .cn-stepper{width:100%; margin-inline:auto;}
+.ws-status .cn-status .cn-h1{max-width:none; line-height:1.35;}
+.ws-status .ws-st-pre{display:block; font-size:.62em; font-weight:600; color:rgba(251,251,250,.86);}
+.ws-status .cn-h1 em{display:block;}
+.ws-status .cn-status .cn-btn{border-radius:999px;}

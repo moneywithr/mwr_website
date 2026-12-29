@@ -139,6 +139,8 @@
   src:url('/fonts/space-mono-latin-400-normal.woff2') format('woff2');
 }
 
+/* Immer helles Grunddesign, auch wenn das Gerät im Dunkelmodus ist */
+html{color-scheme:only light;}
 :root{
   /* Money with Rami, Design System (Aug 2026 refresh)
      Palette: ink / bone / indigo / lime / flame, see design-system/readme.md
