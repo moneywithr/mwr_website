@@ -35,14 +35,14 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .ws-status .cn-h1 em{display:block;}
 .ws-status .cn-status .cn-btn{border-radius:999px;}
 
-/* Termin (Hero, Anmeldung, Bestätigungsseite) */
-.ws-when{display:flex; align-items:center; gap:10px; margin:18px 0 0; font-size:18px; line-height:1.5;}
+/* Termin (Hero, Anmeldung, Bestätigungsseite): Datum und Uhrzeit untereinander */
+.ws-when{margin:18px 0 0; font-size:18px; line-height:1.5;}
+.ws-when time{display:inline-flex; flex-direction:column; gap:8px;}
+.ws-when time span{display:flex; align-items:center; gap:10px; white-space:nowrap;}
 .ws-when svg{flex:0 0 22px; width:22px; height:22px;}
 .ws-when b{font-weight:700;}
-.ws-when small{font-size:14px; opacity:.75; white-space:nowrap;}
+.ws-when small{font-size:14px; opacity:.75;}
 .cn-hero-dark .ws-when{color:var(--cn-bg);}
 .cn-hero-dark .ws-when svg{color:var(--cn-accent);}
-.ws-when time span{white-space:nowrap;}
 
 #top.cn-hero-dark{padding-top:calc(64px + 32px);}
-@media (max-width:359.98px){ .ws-status .ws-when{flex-direction:column; gap:6px;} }
