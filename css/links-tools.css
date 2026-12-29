@@ -28,7 +28,7 @@ body.lt{
   --green:#55710A; --green-dim:#F8FFE0;            /* ETF: Oliv */
   --purple:#0E1514; --purple-strong:#545E5C; --purple-dim:#F3F4F2; /* Fonds: Grau */ --exuberant-orange:#545E5C;
   --text-2:#3C4644; --fill:#0E1514; --feat:#0E1514; --track:#DFE2DC; --menu:#F1F3EF; --hint-line:#E4F2B0; --mint:#DAFF00; --radius:22px;
-  background:var(--bg); padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  background:var(--bg); padding-bottom:0;
 }
 body.lt .wrap{max-width:560px; padding:0 16px;}
 .lt button, .lt a, .lt [role=switch], .lt [role=button], .lt [role=option]{-webkit-tap-highlight-color:transparent; touch-action:manipulation;}
@@ -246,12 +246,21 @@ body.lt .lt-seg .custom-select-menu li.active, body.lt.lang-ar .lt-seg .custom-s
 .lt-others a{display:flex; align-items:center; justify-content:space-between; min-height:54px; padding:0 16px; margin-bottom:8px; background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; color:var(--ink); text-decoration:none; font-weight:600; font-size:16px;}
 .lt-others svg{width:18px; height:18px; color:var(--text-muted);}
 html[dir=ltr] .lt-others svg{transform:scaleX(-1);}
-.lt-foot{margin:28px 0 0; padding:18px 0 8px; border-top:1px solid var(--line-soft); font-size:14px; line-height:1.8; color:var(--text-muted);}
-.lt-foot p{margin:0 0 8px; font-size:14px;}
-.lt-foot nav{display:flex; flex-wrap:wrap; gap:0 18px;}
-.lt-foot nav a{min-height:48px; display:inline-flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:600;}
-.foot-ico{flex:0 0 36px; width:36px; height:36px; display:grid; place-items:center; border-radius:11px; background:var(--fill); color:#DAFF00;}
+.lt-note{margin:28px 0 0; font-size:14px; line-height:1.8; color:var(--text-muted);}
+/* Fuß genau wie auf /links/ (css/links.css): dunkles Blatt, Lime-Symbole. Änderungen immer an beiden Stellen */
+body.lt .lt-foot{position:relative; overflow:hidden; max-width:560px; margin:44px auto 0; padding:28px 20px calc(24px + env(safe-area-inset-bottom)); border:0; border-radius:28px 28px 0 0; background:radial-gradient(circle at 100% -40%,rgba(218,255,0,.16),transparent 60%) #0E1514; color:rgba(251,251,250,.72); text-align:center; font-size:14px; line-height:1.6;}
+[data-theme=dark] body.lt .lt-foot{background-color:#1B2321;}
+.lt-foot::before{content:""; position:absolute; inset:0 24px auto; height:1px; background:linear-gradient(90deg,transparent,rgba(218,255,0,.45),transparent);}
+.lt-foot p{margin:0; font-size:14px; line-height:1.6; color:inherit;}
+.lt-foot nav{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:18px;}
+.lt-foot nav a{min-height:52px; display:flex; align-items:center; justify-content:center; gap:10px; border-radius:14px; color:#FBFBFA; font-size:15px; font-weight:600; line-height:1.4; text-align:start; text-decoration:none;}
+.lt-foot nav a:active{transform:scale(.97);}
+.lt-foot nav small{display:block; font-size:13px; font-weight:400; color:rgba(251,251,250,.72); text-align:right;}
+.lt-foot :focus-visible{outline-color:#DAFF00;}
+.lt-foot .lt-copy{display:flex; flex-wrap:wrap; justify-content:center; gap:0 8px; margin-top:2px;}
+.foot-ico{flex:0 0 36px; width:36px; height:36px; display:grid; place-items:center; border-radius:11px; background:rgba(255,255,255,.08); color:#DAFF00; transition:background-color .15s ease, color .15s ease;}
 .foot-ico svg{width:19px; height:19px;}
+@media (hover:hover){.lt-foot nav a:hover .foot-ico{background:#DAFF00; color:#12160A;}}
 @media (prefers-reduced-motion:reduce){.lt *{transition:none !important; animation:none !important;}}
 
 /* Kartenstil wie /links/ und /group-coaching-v2/: ohne Rahmen, 20 px, weicher Schatten */

@@ -29,7 +29,6 @@
 .ck button:active{transform:scale(.97);}
 .ck :focus-visible{outline:3px solid #DAFF00; outline-offset:2px;}
 .ck-open{display:block; min-height:44px; margin:0 auto; padding:0 12px; border:0; background:none; color:inherit; font:inherit; font-size:14px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; touch-action:manipulation;}
-.lt-foot .ck-open{margin:0; padding:0;}
 @media (prefers-reduced-motion:reduce){.ck{animation:none;}}`;
 
   // Platz unten freihalten, damit die Karte weder Fußzeile noch fokussierte Felder verdeckt
@@ -102,7 +101,8 @@
       b.addEventListener('click', () => open(true));
       foot.after(b);
     }
-    if(choice !== 'yes' && choice !== 'no') open(false);
+    // data-ck-quiet am <body>: Seite speichert nichts, deshalb fragt sie nicht von selbst
+    if(choice !== 'yes' && choice !== 'no' && !document.body.hasAttribute('data-ck-quiet')) open(false);
     fill();
     new MutationObserver(fill).observe(root, { attributes:true, attributeFilter:['lang'] });
     document.addEventListener('keydown', e => { if(e.key === 'Escape' && box && choice) close(); });
