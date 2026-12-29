@@ -80,6 +80,22 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .ws-status .cn-h1 em{display:block;}
 .ws-status .cn-status .cn-btn{border-radius:999px;}
 
+/* Workshop weiterempfehlen (js/workshop-share.js): ruhige Karte, alle Buttons nur mit Rahmen */
+.ws-share-sec{padding:0 0 40px; background:var(--cn-bg);}
+.ws-share{padding:20px; border-radius:20px; background:var(--cn-surface); color:var(--cn-text); box-shadow:2px 4px 12px rgba(0,0,0,.08);}
+@media (min-width:768px){ .ws-share-sec .ws-share{max-width:640px; margin-inline:auto;} }
+.ws-share[hidden]{display:none;}
+.ws-share .ws-share-t{margin:0; font-size:18px; font-weight:700; line-height:1.5;}
+.ws-share p{margin:2px 0 0; font-size:15px; line-height:1.6; color:var(--cn-muted);}
+.ws-share-btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+.ws-share-btns button{flex:1 1 0; min-width:0; min-height:44px; display:flex; align-items:center; justify-content:center; gap:8px; padding:6px 10px; border:1px solid var(--cn-border); border-radius:999px; background:var(--cn-surface); color:var(--cn-text); font:inherit; font-size:15px; font-weight:600; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer;}
+.ws-share-btns .ws-share-main{flex-basis:100%; min-height:48px; border-color:var(--cn-text); font-size:17px; font-weight:700;}
+.ws-share-btns button:hover{background:var(--cn-subtle);}
+.ws-share-btns button:focus-visible{outline:3px solid var(--cn-text); outline-offset:2px;}
+.ws-share-live{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+.ws-status .ws-share{width:100%; max-width:440px; margin-top:26px;}
+.ws-status .ws-share + .cn-hero-in .cn-btn{margin-top:26px;}
+
 /* Termin (Hero, Anmeldung, Bestätigungsseite): Datum und Uhrzeit untereinander */
 .ws-when{margin:18px 0 0; font-size:18px; line-height:1.5;}
 .ws-when time{display:inline-flex; flex-direction:column; gap:8px;}
