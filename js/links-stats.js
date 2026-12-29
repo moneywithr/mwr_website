@@ -1,6 +1,6 @@
-// Besucherzahlen für /links/... über GoatCounter (kostenlos, ohne Cookies).
+// Besucherzahlen für Startseite, Rechner und Rechtsseiten über GoatCounter (kostenlos, ohne Cookies).
 // Auswertung: https://moneywithrami.goatcounter.com. Zum Ausschalten CODE leeren.
-// Der passende Absatz steht in /links/datenschutz/ (Texte in links-tools.js: stats, statsText).
+// Der passende Absatz steht in /datenschutz/ (Texte in links-tools.js: stats, statsText).
 // Gesendet werden nur Seite, Herkunft (Referrer, Kampagne) und der Name des angetippten Links.
 // Es wird nichts auf dem Gerät gespeichert, eingegebene Beträge bleiben im Browser.
 (function(){

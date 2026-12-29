@@ -1,4 +1,4 @@
-// Hell/Dunkel für /links/... Hell ist immer der Start, die Geräteeinstellung zählt absichtlich nicht.
+// Hell/Dunkel für Startseite, Rechner und Rechtsseiten. Hell ist immer der Start, die Geräteeinstellung zählt absichtlich nicht.
 // Steht im <head>, damit eine gewählte dunkle Ansicht ohne weißes Aufblitzen erscheint.
 (function(){
   const root = document.documentElement;

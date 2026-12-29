@@ -2,21 +2,19 @@
 
 ```
 project/
-├─ index.html                             Startseite mit 3 Tabs: Investieren starten, Tools, die ich nutze, Rechner (/)
-├─ calculator/                            Tab "Rechner" (alle 5 Seiten, inkl. der früheren "Vergleiche")
+├─ index.html                             Startseite (/): Links, Mini-Rechner, Newsletter
+├─ calculator/                            Rechner (/calculator/ selbst leitet auf /#t-tools)
+│  ├─ spending_plan/                      Ausgabenplan
 │  ├─ investment/                         Investitionsrechner
 │  ├─ financial_freedom/                  Finanzielle Freiheit
-│  ├─ spending_plan/                      Ausgabenplan
 │  ├─ fund_etf_fees/                      ETF vs. Fonds Kostenvergleich
-│  └─ etf_overlap/                        ETF-Overlap
-├─ stuff_i_use/                           Tab "Tools, die ich nutze"
-│  ├─ brokerage_finder/                   Broker-Finder
-│  ├─ find_bank/                          Bank-Finder
-│  ├─ credit_cards/                       Kreditkarten-Finder
-│  ├─ energy/                             Strom & Gas wechseln (remind.me-Banner)
-│  └─ insurance/                          Versicherungen (Übersicht + car, home, legal, liability)
-├─ one-on-one-coaching/                   Coaching 1:1 (derzeit ausgeblendet, noindex): Termin per Cal.com buchen
-├─ coaching/                              Trainingssessions in Kleingruppen (versteckt, noindex, nicht in der Sitemap)
+│  └─ etf_overlap/                        ETF-Overlap (auf der Startseite nicht verlinkt)
+├─ brokers/                               Broker-Finder (ohne TradersPlace)
+├─ newsletter/confirmed/                  Seite nach Klick auf den Newsletter-Bestätigungslink
+├─ links/  stuff_i_use/                   Nur Weiterleitungen alter Adressen, nicht löschen (Brevo leitet
+│                                         noch auf /links/newsletter_confirmed/)
+├─ one-on-one-coaching/                   Coaching 1:1 (ausgeblendet, noindex): Termin per Cal.com buchen
+├─ coaching/                              Leitet auf / weiter; Unterseiten noch für die Warteliste
 │  ├─ thank-you/                          Bestätigungsseite nach dem Absenden des Wartelisten-Formulars
 │  └─ confirmed/                          Seite nach Klick auf den Double-Opt-In-Link
 ├─ workshop/                              Leitet auf /workshop/avd27/ weiter
@@ -37,55 +35,35 @@ project/
    ├─ common.js                           Sprachumschaltung, Formatierung, Tab-Leiste (Kategorien)
    ├─ coaching.js                         Bewertungs-Karussell, Dialog und Wartelisten-Formular
    ├─ coaching-reviews.js                 Die Bewertungen (Name, Text, Land, Datum)
-   ├─ coach-box.js                        Coaching-Hinweis-Box am Ende der Rechner-Seiten
    └─ *-calculator.js, broker*.js ...     Logik der jeweiligen Rechner/Finder
 ```
 
-## Startseite und Tabs
+## Startseite, Rechner und Rechtsseiten
 
-Die Tab-Leiste oben (`.category-switch`) hat drei Kategorien, in dieser Reihenfolge:
-`start` (Investieren starten), `tools` (Tools, die ich nutze), `calculators` (Rechner).
-Die Farben stehen in `CATEGORY_COLORS` in `js/common.js`. Vergleiche gibt es nicht
-mehr als eigene Kategorie, alter Link `#cat-comparisons` führt automatisch zu
-`calculators`. Der Tab `start` zeigt den Einstiegsbereich (`.home-hero`), die anderen
-beiden das Karten-Panel. Elemente mit `data-hide-on="start"` sind auf dem Start-Tab
-ausgeblendet. Die Leiste steht auf allen Seiten mit Banner, wer eine Kategorie
-ergänzt, muss sie in allen HTML-Dateien eintragen.
-
-Die Rechner-Seiten (`/calculator/…`) tragen `data-coach-box` im `<body>`, dann fügt
-`js/coach-box.js` vor dem Footer die Box "Hilfe beim Einstieg?" mit Link zu
-`/one-on-one-coaching/` ein.
-
-## Startseite (Linkseite) und /links/
-
-Die Linkseite (`css/links.css`, `js/links.js`) ist seit 2026.12.29 die Startseite `/`; `/links/` leitet dorthin weiter.
-Die alte Startseite ist nicht mehr online, letzter Stand: `git show 21b303c:index.html`.
-Unter `/links/` liegen die fünf Rechner in neuer Optik (`/links/investment/` usw.). Sie nutzen
-dieselbe Rechenlogik wie `/calculator/…`; nur Aussehen und Bedienung kommen aus
-`css/links-tools.css` und `js/links-tools.js`. Ändert sich ein Eingabefeld in
-`/calculator/…`, muss es hier von Hand nachgezogen werden.
-`/links/etf_overlap/` ist fertig, aber vorerst nirgends verlinkt.
-Kein Link führt von dort zurück auf die Hauptseite: `/links/brokers/` (Broker-Finder, ohne TradersPlace),
-`/links/impressum/` und `/links/datenschutz/` sind eigene Seiten. Ihre Texte kommen aus denselben
-Schlüsseln in `js/i18n.js`; nur Anschrift und Aufbau stehen doppelt und müssen in beiden Seiten geändert werden.
+Die Startseite (`css/links.css`, `js/links.js`) war bis 2026.12.29 die Linkseite `/links/`.
+Rechner, `/brokers/`, `/impressum/` und `/datenschutz/` gehören dazu (`<body class="lt">`): Aussehen und
+Bedienung aus `css/links-tools.css` und `js/links-tools.js`, Rechenlogik aus `js/*-calculator.js`.
+Alte Seiten (Startseite, `/stuff_i_use/`, `/coaching/`, alte Rechner) sind nicht mehr online,
+letzter Stand: `git show 740b1cd:<pfad>`, alte Startseite `git show 21b303c:index.html`.
+Adressen: Englisch, ohne "links". Neue Seite: Ordner im passenden Bereich anlegen, danach `node tools/build-sitemap.js`.
 Besucherzahlen: `js/links-stats.js` (GoatCounter, ohne Cookies), Auswertung unter `moneywithrami.goatcounter.com`.
-Ändert sich daran etwas, auch den Absatz in `/links/datenschutz/` anpassen.
+Ändert sich daran etwas, auch den Absatz in `/datenschutz/` anpassen.
 
-Zustimmung unter `/links/`: `js/links-consent.js`. Rechner-Ergebnisse werden nur nach „Zustimmen“ gespeichert,
-„Ablehnen“ schaltet auch die Statistik ab. Die Hauptseiten sind davon nicht betroffen.
+Zustimmung auf diesen Seiten: `js/links-consent.js`. Rechner-Ergebnisse werden nur nach „Zustimmen“ gespeichert,
+„Ablehnen“ schaltet auch die Statistik ab. Workshop- und Coaching-Seiten (`js/consent.js`) sind davon nicht betroffen.
 
-Ladezeit unter `/links/`: kleine Schriften `fonts/links-*.woff2` (aus den IBM-Plex-Dateien, nur benötigte Zeichen),
+Ladezeit auf diesen Seiten: kleine Schriften `fonts/links-*.woff2` (aus den IBM-Plex-Dateien, nur benötigte Zeichen),
 Foto als `img/links/rami-*.avif`. `css/links-base.css` ist `style.css` ohne die großen Schriften und wird von
-`node tools/stamp-assets.js` erzeugt, nie von Hand ändern. Die Rechner werden von `/links/` aus vorgeladen (`#warm`).
+`node tools/stamp-assets.js` erzeugt, nie von Hand ändern. Die Rechner werden von der Startseite aus vorgeladen (`#warm`).
 
-Hell/Dunkel unter `/links/`: `js/links-theme.js` (im `<head>`). Hell ist immer der Start, dunkel nur über den
+Hell/Dunkel auf diesen Seiten: `js/links-theme.js` (im `<head>`). Hell ist immer der Start, dunkel nur über den
 Schalter. `color-scheme: only light` verhindert, dass Safari (Adaptive Dark Mode) die Seite selbst umfärbt.
 Dunkle Farben: Block `[data-theme=dark]` am Ende von `css/links.css` und `css/links-tools.css`.
 
 ## Coaching-Seiten und Warteliste
 
 - `/one-on-one-coaching/`: derzeit ausgeblendet und `noindex`, Buchung über Cal.com (`moneywithrami/15min`).
-- `/coaching/`: Kleingruppen-Training, absichtlich nicht verlinkt und auf `noindex`.
+- `/coaching/` (Kleingruppen-Training) ist nicht mehr online und leitet auf `/` weiter.
   Das Formular sendet direkt (normales POST) an Brevo, die Adresse steht im
   `action`-Attribut der Formulare. Brevo leitet danach auf `/coaching/thank-you/`
   und nach dem Klick auf den Bestätigungslink auf `/coaching/confirmed/` weiter

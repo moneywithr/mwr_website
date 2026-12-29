@@ -1,4 +1,4 @@
-// Handy-Bedienung für die Rechner unter /links/... Rechnet selbst nichts:
+// Handy-Bedienung für die Rechner auf den neuen Seiten (body.lt). Rechnet selbst nichts:
 // baut nur die Eingaben um und spiegelt das Ergebnis in die Leiste unten.
 // Muss NACH common.js und VOR dem jeweiligen *-calculator.js laden.
 (function(){

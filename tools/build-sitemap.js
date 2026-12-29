@@ -26,7 +26,6 @@ function rank(url) {
   if (url === '/') return { changefreq: 'weekly', priority: '1.0' };
   if (url.startsWith('/calculator/')) return { changefreq: 'monthly', priority: '0.9' };
   if (url === '/impressum/' || url === '/datenschutz/') return { changefreq: 'yearly', priority: '0.3' };
-  if (/^\/stuff_i_use\/insurance\/.+/.test(url)) return { changefreq: 'monthly', priority: '0.7' };
   return { changefreq: 'monthly', priority: '0.8' };
 }
 

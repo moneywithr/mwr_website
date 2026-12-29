@@ -1,4 +1,4 @@
-// Zustimmung für /links/... : Rechner-Ergebnisse werden nur nach "Zustimmen" gespeichert.
+// Zustimmung für Startseite und Rechner: Rechner-Ergebnisse werden nur nach "Zustimmen" gespeichert.
 // "Ablehnen" schaltet auch die Besucherstatistik ab (js/links-stats.js). Sprache, Währung und
 // helle/dunkle Ansicht bleiben als selbst gewählte Einstellungen gespeichert.
 // Gemerkt wird nur die Entscheidung: localStorage "mwr_links_ok" = yes | no.
@@ -70,7 +70,7 @@
       box = document.createElement('section');
       box.className = 'ck';
       box.tabIndex = -1;
-      box.innerHTML = '<p></p><div><button type="button"></button><button type="button"></button><a href="/links/datenschutz/#cookies"></a></div>';
+      box.innerHTML = '<p></p><div><button type="button"></button><button type="button"></button><a href="/datenschutz/#cookies"></a></div>';
       const b = box.querySelectorAll('button');
       b[0].addEventListener('click', () => decide('no'));
       b[1].addEventListener('click', () => decide('yes'));

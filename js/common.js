@@ -74,7 +74,7 @@ window.Site = (function(){
       const tip = t(el.getAttribute('data-i18n-tip'));
       el.setAttribute('data-tip', tip);
       // Der Hinweis selbst steht nur in einem CSS-Pseudo-Element. Auf den
-      // Seiten unter /links/ (.lt) übernimmt das links-tools.js.
+      // Seiten auf den neuen Seiten (.lt) übernimmt das links-tools.js.
       if(!el.closest('.lt')){ el.setAttribute('role', 'note'); el.setAttribute('aria-label', tip); }
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{

@@ -36,7 +36,7 @@ function hashOf(assetPath) {
   return h;
 }
 
-// css/links-base.css ist style.css ohne die grossen IBM-Plex-Sans-Schriften, nur fuer /links/<name>/:
+// css/links-base.css ist style.css ohne die grossen IBM-Plex-Sans-Schriften, nur fuer die Rechner- und Rechtsseiten:
 // dort stehen kleine Schriften in links-tools.css. Wird hier erzeugt, nie von Hand aendern.
 const basePath = path.join(ROOT, 'css/links-base.css');
 const base = '/* Erzeugt aus style.css von tools/stamp-assets.js, nicht von Hand aendern */\n'

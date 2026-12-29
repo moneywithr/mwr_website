@@ -6,7 +6,7 @@
 
   const state = { brokerIndex: '' };
 
-  // /links/brokers/?choose=1: kein Land vorauswählen, das Feld ist der erste Schritt. Nur unter /links/
+  // /brokers/?choose=1: kein Land vorauswählen, das Feld ist der erste Schritt. Nur auf den neuen Seiten (body.lt)
   const choose = document.body.classList.contains('lt') && new URLSearchParams(location.search).get('choose') === '1';
   const CHOOSE_TXT = { ar: 'اختار بلدك', de: 'Land auswählen', en: 'Choose your country' };
 

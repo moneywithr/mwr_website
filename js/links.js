@@ -1,4 +1,4 @@
-// /links/: Sprache, Mini-Rechner und Einblendungen. Ohne JavaScript bleiben alle Links nutzbar.
+// Startseite: Sprache, Mini-Rechner und Einblendungen. Ohne JavaScript bleiben alle Links nutzbar.
 {
   const $ = id => document.getElementById(id);
   document.documentElement.classList.add('js');

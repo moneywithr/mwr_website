@@ -33,7 +33,7 @@ window.SavedResults = (function(){
       document.cookie = key + '=; max-age=0; path=/; samesite=lax';
   }
 
-  // Unter /links/... nur mit Zustimmung (js/links-consent.js). Auf den Hauptseiten gibt es MWRSave nicht
+  // auf den neuen Seiten (body.lt) nur mit Zustimmung (js/links-consent.js). Auf den Hauptseiten gibt es MWRSave nicht
   const allowed = () => !window.MWRSave || window.MWRSave.ok();
 
   function fmtDate(d){

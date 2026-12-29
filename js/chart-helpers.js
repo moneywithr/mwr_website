@@ -40,7 +40,7 @@ window.ChartHelpers = (function(){
 
   // Zeichenfläche so breit wie der Platz auf der Seite, sonst würde das ganze
   // Diagramm samt Achsentexten auf dem Handy auf ein Drittel verkleinert.
-  // Die Seiten unter /links/ geben ihre Maße selbst vor (MWR_CHART_W/_H).
+  // Die Seiten auf den neuen Seiten (body.lt) geben ihre Maße selbst vor (MWR_CHART_W/_H).
   function size(el){
     const W = window.MWR_CHART_W || Math.max(270, Math.min(Math.round(el.clientWidth) || 860, 860));
     return { W, H: window.MWR_CHART_H || (W < 520 ? 280 : 360) };
@@ -49,7 +49,7 @@ window.ChartHelpers = (function(){
   // Platz links für die Achsenbeträge: arabische ("116 € ألف") sind breiter
   // als deutsche und würden bei festem Rand aus der Karte ragen.
   function axisPad(label, monoFont){
-    if(window.MWR_CHART_W) return 56; // /links/: schmalere Schrift, passt dort hinein
+    if(window.MWR_CHART_W) return 56; // die neuen Seiten: schmalere Schrift, passt dort hinein
     return Math.max(56, Math.ceil(window.Site.textWidth(label, `11.5px ${monoFont}`)) + 12);
   }
 
