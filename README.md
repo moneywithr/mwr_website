@@ -56,10 +56,11 @@ Die Rechner-Seiten (`/calculator/…`) tragen `data-coach-box` im `<body>`, dann
 `js/coach-box.js` vor dem Footer die Box "Hilfe beim Einstieg?" mit Link zu
 `/one-on-one-coaching/` ein.
 
-## Handy-Linkseite /links/ (versteckte Vorschau)
+## Startseite (Linkseite) und /links/
 
-`/links/` ist die Linkseite fürs Handy (`css/links.css`, `js/links.js`), noindex und nirgends verlinkt.
-Darunter liegen die fünf Rechner in neuer Optik (`/links/investment/` usw.). Sie nutzen
+Die Linkseite (`css/links.css`, `js/links.js`) ist seit 2026.12.29 die Startseite `/`; `/links/` leitet dorthin weiter.
+Die alte Startseite ist nicht mehr online, letzter Stand: `git show 21b303c:index.html`.
+Unter `/links/` liegen die fünf Rechner in neuer Optik (`/links/investment/` usw.). Sie nutzen
 dieselbe Rechenlogik wie `/calculator/…`; nur Aussehen und Bedienung kommen aus
 `css/links-tools.css` und `js/links-tools.js`. Ändert sich ein Eingabefeld in
 `/calculator/…`, muss es hier von Hand nachgezogen werden.

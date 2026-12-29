@@ -46,3 +46,21 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .cn-hero-dark .ws-when svg{color:var(--cn-accent);}
 
 #top.cn-hero-dark{padding-top:calc(64px + 32px);}
+
+/* Szene im Einstieg (js/workshop-scene.js); Höhe reserviert, damit nichts springt */
+.ws-scene{direction:ltr; width:100%; max-width:440px; aspect-ratio:350/107; margin:10px 0 -4px;}
+.ws-scene svg{display:block; width:100%; height:100%;}
+.ws-scene text{font-family:inherit; font-size:12.5px; text-anchor:middle; direction:rtl;}
+@media (max-width:359.98px){ .ws-scene text{font-size:14px;} }
+/* Handy: enger, damit der Button trotz Szene früh sichtbar ist */
+@media (max-width:767.98px){
+  #top.cn-hero-dark{padding-top:calc(64px + 20px);}
+  #top .cn-hero-copy{margin-top:16px;}
+  #top .ws-scene{margin:4px 0 -8px;}
+  #top .cn-cta-block{margin-top:18px;}
+}
+/* Desktop: Szene groß neben dem Text */
+@media (min-width:1200px){
+  #top .cn-wrap{position:relative;}
+  #top .ws-scene{position:absolute; left:clamp(20px,3vw,40px); right:auto; top:110px; width:min(44%,500px); max-width:none; margin:0;}
+}

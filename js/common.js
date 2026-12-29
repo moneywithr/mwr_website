@@ -226,7 +226,7 @@ window.Site = (function(){
       btn.addEventListener('click', ()=>{
         const cat = btn.getAttribute('data-category');
         if(isHome) setActive(cat);
-        else location.href = '/#cat-' + cat;
+        else location.href = cat === 'calculators' ? '/#t-tools' : '/'; // Startseite ist die Linkseite
       });
     });
 
