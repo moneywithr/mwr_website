@@ -19,7 +19,8 @@ project/
 ├─ coaching/                              Trainingssessions in Kleingruppen (versteckt, noindex, nicht in der Sitemap)
 │  ├─ thank-you/                          Bestätigungsseite nach dem Absenden des Wartelisten-Formulars
 │  └─ confirmed/                          Seite nach Klick auf den Double-Opt-In-Link
-├─ workshop/                              Gratis-Workshop Altersvorsorgedepot (noindex, bis das Brevo-Formular in action steht)
+├─ workshop/                              Leitet auf /workshop/avd27/ weiter
+│  ├─ avd27/                              Gratis-Workshop Altersvorsorgedepot (noindex)
 │  ├─ thank-you/                          Seite nach dem Absenden (in Brevo als Weiterleitung eintragen)
 │  └─ confirmed/                          Seite nach Klick auf den Bestätigungslink (in Brevo eintragen)
 ├─ impressum/  datenschutz/               Rechtstexte
