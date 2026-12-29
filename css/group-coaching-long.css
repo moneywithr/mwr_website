@@ -1,4 +1,4 @@
-/* /group-coaching-long/ – Verkaufsseite Gruppen-Workshop (Arabisch, RTL, mobile first).
+/* Basis für die Danke- und Bestätigungsseiten (/coaching/, /workshop/). Stammt von der entfernten Seite /group-coaching-long/.
    Eigenständig: lädt style.css bewusst NICHT (3.400 Zeilen, Arabisch dort mit
    font-display:block). Design-Tokens 1:1 aus der bisherigen cn-*-Seite
    übernommen (Farben, Schrift, Button- und Kartenform), hier als Variablen. */

@@ -1,6 +1,4 @@
-// /group-coaching-v2/ – überarbeitete Kopie von group-coaching-long.js (Original bleibt unverändert).
-// Unterschiede: keine 5-Schritte-Illustration mehr, Bewertungen mit hervorgehobenem Satz.
-// /group-coaching-long/ – Verkaufsseite Gruppen-Workshop. Kein Framework, keine Abhängigkeiten.
+// /group-coaching-v2/ und /workshop/avd27/: Verkaufsseite Gruppen-Coaching bzw. Workshop. Kein Framework, keine Abhängigkeiten.
 // 1) Stripe-Link für alle Buchungs-Buttons  2) Scroll-Reveal mit 80ms-Staffel
 // 3) Count-up der großen Zahlen  4) Sticky-CTA mobil  5) Bewertungen (Wisch-Reihe) + Dialog  6) E-Mail-Formular
 (function(){

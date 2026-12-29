@@ -47,7 +47,7 @@ Stripe ruft `POST /stripe-webhook` auf, sobald jemand erfolgreich bezahlt hat.
      und den `whsec_...`-Wert einfügen.
 
 6. In der Webseite die Worker-URL eintragen: in
-   `js/group-coaching.js` die Konstante `SEATS_API` auf deine Worker-URL setzen
+   der Verkaufsseite (die alte `js/group-coaching.js` ist entfernt) die Konstante `SEATS_API` auf deine Worker-URL setzen
    (z. B. `https://mwr-group-coaching-seats.<dein-konto>.workers.dev`).
 
 7. Den Google-Meet-Link als Secret hinterlegen (nach `wrangler deploy`):
@@ -65,8 +65,7 @@ Stripe ruft `POST /stripe-webhook` auf, sobald jemand erfolgreich bezahlt hat.
 ## Vor jeder neuen Runde
 
 - Neuen Google-Meet-Link anlegen und als Secret setzen (Schritt 7).
-- Termine anpassen: `confirmationEmailHtml()` in `src/index.js` und die Texte
-  `groupCoachingProgramDates` / `groupCoachingFaqA3` in `js/i18n.js`.
+- Termine anpassen: `confirmationEmailHtml()` in `src/index.js` und auf der Verkaufsseite.
 - Zähler auf 0 setzen (siehe unten).
 
 ## Zähler manuell zurücksetzen oder ändern

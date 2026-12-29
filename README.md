@@ -14,6 +14,8 @@ project/
 ├─ links/  stuff_i_use/                   Nur Weiterleitungen alter Adressen, nicht löschen (Brevo leitet
 │                                         noch auf /links/newsletter_confirmed/)
 ├─ one-on-one-coaching/                   Coaching 1:1 (ausgeblendet, noindex): Termin per Cal.com buchen
+├─ group-coaching/                        Leitet auf / weiter (alte Verkaufsseite entfernt)
+├─ group-coaching-v2/                     Neue Verkaufsseite Gruppen-Coaching (noindex, Stripe-Link und AGB fehlen noch)
 ├─ coaching/                              Leitet auf / weiter; Unterseiten noch für die Warteliste
 │  ├─ thank-you/                          Bestätigungsseite nach dem Absenden des Wartelisten-Formulars
 │  └─ confirmed/                          Seite nach Klick auf den Double-Opt-In-Link
@@ -71,7 +73,7 @@ Dunkle Farben: Block `[data-theme=dark]` am Ende von `css/links.css` und `css/li
 - Die Bewertungen stehen fest in `js/coaching-reviews.js` (nur Zeilen mit
   "Ja" bei Einverstanden aus der Google-Tabelle). Neue Bewertung: Datei anpassen und
   ggf. die Flagge in `img/flags/` ergänzen.
-- **Cookie-Einwilligung:** `js/consent.js` zeigt beim ersten Besuch das Banner (Nur notwendige / Anpassen / Alle akzeptieren) und speichert die Wahl in `localStorage` (`mwr_consent`). Externe Dienste laden erst nach Zustimmung: Cal.com (`js/booking.js`), Google reCAPTCHA und Brevo (Skripte als `type="text/plain" data-consent="services"` im HTML), TARIFCHECK24-Widgets (`js/cookie-consent.js`). Eine Analyse-Kategorie erscheint nur, wenn in `consent.js` `ANALYTICS_SRC` gesetzt ist. Der Footer-Link „Cookie-Einstellungen“ wird automatisch überall eingefügt.
+- **Cookie-Einwilligung:** `js/consent.js` zeigt beim ersten Besuch das Banner (Nur notwendige / Anpassen / Alle akzeptieren) und speichert die Wahl in `localStorage` (`mwr_consent`). Externe Dienste laden erst nach Zustimmung, derzeit nur Cal.com (`js/booking.js`). Eine Analyse-Kategorie erscheint nur, wenn in `consent.js` `ANALYTICS_SRC` gesetzt ist. Der Footer-Link „Cookie-Einstellungen“ wird automatisch überall eingefügt.
 - Nach Änderungen an `css/` oder `js/` einmal `node tools/stamp-assets.js` laufen
   lassen, das setzt die `?v=…`-Versionen neu (siehe "Wartung").
 

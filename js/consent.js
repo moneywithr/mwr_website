@@ -2,7 +2,7 @@
 // Beim ersten Besuch erscheint ein Banner (Nur notwendige / Anpassen / Alle akzeptieren).
 // Kategorien:
 //   - notwendig: Sprache, Währung, gespeicherte Rechner-Ergebnisse (immer an, keine Einwilligung nötig)
-//   - services:  externe Dienste (Cal.com Terminbuchung, Google reCAPTCHA + Brevo Newsletter, TARIFCHECK24-Widgets)
+//   - services:  externe Dienste (Cal.com Terminbuchung)
 //   - analytics: optionale Analyse. Erscheint nur, wenn unten ANALYTICS_SRC gesetzt ist.
 // Externe Skripte stehen im HTML als <script type="text/plain" data-consent="services" data-src="...">
 // und werden erst nach Zustimmung geladen. Die Entscheidung liegt in localStorage ("mwr_consent").
