@@ -13,7 +13,7 @@ project/
 ├─ newsletter/confirmed/                  Seite nach Klick auf den Newsletter-Bestätigungslink
 ├─ links/  stuff_i_use/                   Nur Weiterleitungen alter Adressen, nicht löschen (Brevo leitet
 │                                         noch auf /links/newsletter_confirmed/)
-├─ one-on-one-coaching/                   Coaching 1:1 (ausgeblendet, noindex): Termin per Cal.com buchen
+├─ one-on-one-coaching/                   Leitet auf / weiter (alte Seite entfernt)
 ├─ group-coaching/                        Leitet auf / weiter (alte Verkaufsseite entfernt)
 ├─ group-coaching-v2/                     Neue Verkaufsseite Gruppen-Coaching (noindex, Stripe-Link und AGB fehlen noch)
 ├─ coaching/                              Leitet auf / weiter; Unterseiten noch für die Warteliste
@@ -30,12 +30,13 @@ project/
 ├─ img/social/og-cover.png                Vorschaubild beim Teilen (1200x630)
 ├─ tools/                                 Wartungsskripte, siehe "Wartung"
 ├─ css/
-│  ├─ style.css                           Alle Styles der Website + @font-face-Deklarationen
-│  └─ coaching.css                        Nur für die Coaching-Seiten
+│  ├─ links.css                           Startseite
+│  ├─ links-base.css, links-tools.css     Rechner, Broker, Rechtsseiten, 404
+│  ├─ group-coaching-v2.css, workshop.css Gruppen-Coaching und Workshop
+│  └─ group-coaching-long.css             Danke- und Bestätigungsseiten
 └─ js/
    ├─ i18n.js                             Alle Übersetzungstexte (de/en/ar)
    ├─ common.js                           Sprachumschaltung, Formatierung, Tab-Leiste (Kategorien)
-   ├─ coaching.js                         Bewertungs-Karussell, Dialog und Wartelisten-Formular
    ├─ coaching-reviews.js                 Die Bewertungen (Name, Text, Land, Datum)
    └─ *-calculator.js, broker*.js ...     Logik der jeweiligen Rechner/Finder
 ```
@@ -52,11 +53,10 @@ Besucherzahlen: `js/links-stats.js` (GoatCounter, ohne Cookies), Auswertung unte
 Ändert sich daran etwas, auch den Absatz in `/datenschutz/` anpassen.
 
 Zustimmung auf diesen Seiten: `js/links-consent.js`. Rechner-Ergebnisse werden nur nach „Zustimmen“ gespeichert,
-„Ablehnen“ schaltet auch die Statistik ab. Workshop- und Coaching-Seiten (`js/consent.js`) sind davon nicht betroffen.
+„Ablehnen“ schaltet auch die Statistik ab. Workshop- und Coaching-Seiten sind davon nicht betroffen (dort lädt nichts Externes).
 
 Ladezeit auf diesen Seiten: kleine Schriften `fonts/links-*.woff2` (aus den IBM-Plex-Dateien, nur benötigte Zeichen),
-Foto als `img/links/rami-*.avif`. `css/links-base.css` ist `style.css` ohne die großen Schriften und wird von
-`node tools/stamp-assets.js` erzeugt, nie von Hand ändern. Die Rechner werden von der Startseite aus vorgeladen (`#warm`).
+Foto als `img/links/rami-*.avif`. Die Rechner werden von der Startseite aus vorgeladen (`#warm`).
 
 Hell/Dunkel auf diesen Seiten: `js/links-theme.js` (im `<head>`). Hell ist immer der Start, dunkel nur über den
 Schalter. `color-scheme: only light` verhindert, dass Safari (Adaptive Dark Mode) die Seite selbst umfärbt.
@@ -64,7 +64,8 @@ Dunkle Farben: Block `[data-theme=dark]` am Ende von `css/links.css` und `css/li
 
 ## Coaching-Seiten und Warteliste
 
-- `/one-on-one-coaching/`: derzeit ausgeblendet und `noindex`, Buchung über Cal.com (`moneywithrami/15min`).
+- `/one-on-one-coaching/`: alte Seite entfernt, leitet auf `/` weiter. Buchung lief über Cal.com (`moneywithrami/15min`).
+  Kommt eine neue Seite im Design von `/group-coaching-v2/`: Cal.com erst nach Einwilligung laden und wieder in `/datenschutz/` aufnehmen.
 - `/coaching/` (Kleingruppen-Training) ist nicht mehr online und leitet auf `/` weiter.
   Das Formular sendet direkt (normales POST) an Brevo, die Adresse steht im
   `action`-Attribut der Formulare. Brevo leitet danach auf `/coaching/thank-you/`
@@ -73,7 +74,6 @@ Dunkle Farben: Block `[data-theme=dark]` am Ende von `css/links.css` und `css/li
 - Die Bewertungen stehen fest in `js/coaching-reviews.js` (nur Zeilen mit
   "Ja" bei Einverstanden aus der Google-Tabelle). Neue Bewertung: Datei anpassen und
   ggf. die Flagge in `img/flags/` ergänzen.
-- **Cookie-Einwilligung:** `js/consent.js` zeigt beim ersten Besuch das Banner (Nur notwendige / Anpassen / Alle akzeptieren) und speichert die Wahl in `localStorage` (`mwr_consent`). Externe Dienste laden erst nach Zustimmung, derzeit nur Cal.com (`js/booking.js`). Eine Analyse-Kategorie erscheint nur, wenn in `consent.js` `ANALYTICS_SRC` gesetzt ist. Der Footer-Link „Cookie-Einstellungen“ wird automatisch überall eingefügt.
 - Nach Änderungen an `css/` oder `js/` einmal `node tools/stamp-assets.js` laufen
   lassen, das setzt die `?v=…`-Versionen neu (siehe "Wartung").
 
@@ -82,12 +82,10 @@ gerade auf der Seite ausgewählt ist.
 
 ## Schriften
 Alle Schriften liegen lokal im Ordner `fonts/` und werden über `@font-face` in
-`css/style.css` eingebunden, keine Abhängigkeit von Google Fonts.
+den CSS-Dateien eingebunden, keine Abhängigkeit von Google Fonts.
 - **Latein/Zahlen:** IBM Plex Sans, IBM Plex Mono
-- **Arabisch:** IBM Plex Sans Arabic (Fließtext), Kufam (Startseiten-Headline); Tajawal nur auf den Coaching-Seiten und in der Startseiten-Einstiegssektion
+- **Arabisch:** IBM Plex Sans Arabic (Fließtext)
 - **Markenname:** Space Grotesk
-
-Tajawal liegt in den Schnitten 400/500/700 vor (`fonts/tajawal-arabic-*.woff2`), ohne 600.
 
 Alle Schriftdateien sind mit `pyftsubset` auf die tatsächlich im Projekt
 verwendeten Zeichen zugeschnitten (siehe frühere Learnings: immer alle
@@ -112,12 +110,10 @@ weiter der alte Text, den Suchmaschinen und Besucher ohne JavaScript sehen.
 
 Beide Seiten tragen `class="legal-page"` am `<body>`; Zeilenhöhe, Textfarbe und
 Abstände der Absätze stehen gesammelt unter "Impressum & Datenschutz" in
-`css/style.css` statt an jedem einzelnen Absatz.
+`css/links-base.css` statt an jedem einzelnen Absatz.
 
-Wird ein neuer externer Dienst eingebunden, gehört er in **drei** Stellen:
-Datenschutzerklärung (`privacy…`-Keys), die Aufzählung in `privacyCookiesText`
-und als `type="text/plain" data-consent="services"` ins HTML, damit er erst
-nach der Einwilligung lädt.
+Wird ein neuer externer Dienst eingebunden, gehört er in die Datenschutzerklärung
+(`privacy…`-Keys und `privacyCookiesText`) und darf erst nach Einwilligung laden.
 
 ## Eine neue Sektion/Seite hinzufügen
 
@@ -132,7 +128,6 @@ nach der Einwilligung lädt.
    ```html
    <script src="/js/i18n.js"></script>
    <script src="/js/common.js"></script>
-   <script src="/js/consent.js"></script>
    <script src="/js/meine-seite.js"></script>
    ```
 5. Danach `node tools/sync-html.js && node tools/stamp-assets.js && node tools/build-sitemap.js`

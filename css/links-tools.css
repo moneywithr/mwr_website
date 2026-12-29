@@ -1,4 +1,4 @@
-/* Handy-Version der Rechner auf den neuen Seiten (body.lt) (lädt NACH style.css).
+/* Handy-Version der Rechner auf den neuen Seiten (body.lt) (lädt NACH links-base.css).
    Gleiche Farben wie /group-coaching-v2/: fast schwarz, helles Off-White, Lime.
    Die Rechenlogik kommt unverändert aus js/*-calculator.js. */
 /* Kleine Schriften nur für Startseite, Rechner und Rechtsseiten; beide Familien bekommen beide Schriften.
@@ -359,3 +359,8 @@ html[data-theme=dark]{color-scheme:dark; background:#101615;}
 [data-theme=dark] .lt .broker-card{background:#262F2D;} [data-theme=dark] .lt .broker-card-featured{background:#000;}
 [data-theme=dark] .lt .broker-card:not(.broker-card-featured) .broker-logo{background:#fff; padding:6px 8px;}
 [data-theme=dark] .lt .broker-cta.disabled{color:#A5B0AC;}
+
+/* 404: zwei Wege weiter */
+.lt .nf-links{display:flex; flex-direction:column; gap:10px; margin-top:18px;}
+.lt .panel.panel .nf-links a, .lt .nf-links a{display:flex; align-items:center; justify-content:center; min-height:50px; padding:8px 20px; border-radius:999px; border:1.5px solid currentColor; color:inherit; font-weight:700; text-decoration:none !important;}
+.lt .panel.panel .nf-links .nf-main{background:#DAFF01; border-color:#DAFF01; color:#0E1514;}

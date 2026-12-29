@@ -150,7 +150,7 @@ window.Site = (function(){
     if(!path.endsWith('/')) path += '/';
     const isHome = path === '/' || /\/index\.html\/?$/.test(location.pathname);
 
-    // Beschriftungs-Kopie in der Pille (siehe .category-switch-mask in style.css).
+    // Beschriftungs-Kopie in der Pille (siehe .category-switch-mask in links-base.css).
     // data-i18n bleibt an den Kopien, dadurch aktualisiert applyStatic() sie mit.
     const mask = document.createElement('span');
     mask.className = 'category-switch-mask';
@@ -473,14 +473,6 @@ window.Site = (function(){
         document.fonts.load("400 1em 'IBM Plex Sans Arabic'"),
         document.fonts.load("700 1em 'IBM Plex Sans Arabic'")
       ];
-      // Seiten mit coaching.css (Startseite, Coaching) setzen Tajawal + Ziffern ein.
-      if(document.querySelector('link[href*="coaching.css"]')){
-        need.push(
-          document.fonts.load("400 1em 'Tajawal'"),
-          document.fonts.load("700 1em 'Tajawal'"),
-          document.fonts.load("400 1em 'MWR Digits'", '0123456789')
-        );
-      }
       Promise.all(need).then(reveal, reveal);
     } else reveal();
     // Der Browser versucht direkt beim Laden zu einem #hash-Ziel zu scrollen,
@@ -488,7 +480,7 @@ window.Site = (function(){
     // Sprung stillschweigend - und holt ihn später beim Sichtbarwerden nicht
     // nach. Deshalb hier von Hand nachholen, sobald die Seite sichtbar ist.
     // behavior:'instant' statt der globalen scroll-behavior:smooth aus
-    // style.css: bei "smooth" verschiebt sich das Ziel während der Animation
+    // links-base.css: bei "smooth" verschiebt sich das Ziel während der Animation
     // noch durch nachladende Webfonts (Layout-Reflow), wodurch der Sprung
     // bis ganz ans Seitenende weiterlaufen kann statt am Ziel zu stoppen.
     // document.fonts.ready sorgt zusätzlich dafür, dass die Fonts (und damit
