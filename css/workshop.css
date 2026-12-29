@@ -84,6 +84,10 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .ws-status .cn-h1 em{display:block;}
 .ws-status .cn-status .cn-btn{border-radius:999px;}
 
+/* Lesefortschritt oben: dickerer Balken auf dunkler Schiene, damit auch der Rest des Weges sichtbar ist */
+.ws-track{position:fixed; inset-inline:0; top:0; height:7px; z-index:60; background:#3A4441; pointer-events:none;}
+.ws-track .cn-progress{position:absolute; height:100%;}
+
 /* Workshop weiterempfehlen (js/workshop-share.js): ruhige Karte, alle Buttons nur mit Rahmen */
 .ws-share-sec{padding:0 0 40px; background:var(--cn-bg);}
 .ws-share{padding:20px; border-radius:20px; background:var(--cn-surface); color:var(--cn-text); box-shadow:2px 4px 12px rgba(0,0,0,.08);}
