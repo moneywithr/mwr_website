@@ -6,6 +6,9 @@
   // Sprache: Arabisch steht im HTML, Deutsch und Englisch hier. Die Wahl teilt sich die Seite mit den Rechnern (mwr_lang)
   const TXT = {
     ar: {
+      newsBad: 'اكتب إيميل صحيح، متل name@example.com.',
+      newsFail: 'ما قدرنا نبعت طلبك. تأكد من الإنترنت وجرّب كمان مرة.',
+      newsOk: 'باقي خطوة: افتح إيميلك وأكّد الاشتراك.',
       rate: 'يورو بالشهر',
       legal: 'معلومات قانونية',
       photo: 'رامي الحسن قدّام حيط من دمى الداروما الحمرا'
@@ -40,6 +43,15 @@
       fireD: 'Wie viel du investieren musst, um sie zu erreichen',
       bank: 'Du <i class="vs">VS</i> die Bank',
       bankD: 'Selbst investieren oder über die Bank?',
+      news: 'Bleib in Kontakt',
+      newsD: 'Tipps zu Geld und Investieren in Europa, kostenlos per E-Mail.',
+      newsMail: 'Deine E-Mail-Adresse',
+      newsGo: 'Anmelden',
+      newsEnd: 'Abmeldung jederzeit möglich.',
+      newsDse: 'Datenschutz',
+      newsBad: 'Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@example.com.',
+      newsFail: 'Die Anmeldung hat nicht geklappt. Prüfe deine Internetverbindung und versuch es noch einmal.',
+      newsOk: 'Fast geschafft: Bitte bestätige die Anmeldung in deiner E-Mail.',
       learn: 'Kostenlos lernen',
       g1: 'Invest-Guide',
       g1D: 'Grundlagen und Begriffe, auf Arabisch',
@@ -115,6 +127,15 @@
       fireD: 'How much you need to invest to reach it',
       bank: 'You <i class="vs">VS</i> the bank',
       bankD: 'Invest yourself or through your bank?',
+      news: 'Stay in touch',
+      newsD: 'Tips on money and investing in Europe, free by email.',
+      newsMail: 'Your email address',
+      newsGo: 'Subscribe',
+      newsEnd: 'Unsubscribe anytime.',
+      newsDse: 'Privacy policy',
+      newsBad: 'Please enter a valid email address, like name@example.com.',
+      newsFail: 'Your signup did not go through. Check your connection and try again.',
+      newsOk: 'Almost done: confirm your signup in your email.',
       learn: 'Learn for free',
       g1: 'Investing guide',
       g1D: 'Key principles and terms, in Arabic',
@@ -181,6 +202,7 @@
       if(b.dataset.lang === l) langBox.querySelector('.lang-now').innerHTML = b.innerHTML;
     });
     calc();   // Beträge in der Schreibweise der Sprache
+    say(note);
   };
   langBox.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -283,6 +305,48 @@
     }, { threshold: 1, rootMargin: '0px 0px -8% 0px' }).observe(parts);
   }
   calc();
+
+  // Newsletter (Brevo). Erfolg steht hier nur, wenn Brevo ihn bestätigt hat (JSON mit success: true).
+  // Kann der Browser die Antwort nicht lesen, geht das Formular normal ab und Brevo zeigt seine eigene Seite
+  const form = document.querySelector('#news form'), mail = $('news-mail'), msg = $('news-msg');
+  let note = '', sending = false;
+  const say = key => {
+    note = key;
+    msg.textContent = key ? TXT[lang][key] : '';
+    msg.classList.toggle('bad', key === 'newsBad' || key === 'newsFail');
+    if(key === 'newsBad') mail.setAttribute('aria-invalid', 'true'); else mail.removeAttribute('aria-invalid');
+  };
+  const signUp = async () => {
+    const url = form.action, stop = AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined;
+    let res;
+    try{ res = await fetch(url + (url.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body: new FormData(form), signal: stop }); }
+    catch(e){
+      if(e.name !== 'TypeError') return 'newsFail';   // Zeit abgelaufen
+      // Keine Verbindung oder nur die Antwort gesperrt? Ist Brevo erreichbar, war es die Antwort
+      try{ await fetch(url, { mode: 'no-cors', signal: stop }); } catch(err){ return 'newsFail'; }
+      return 'page';
+    }
+    if(!res.ok) return 'newsFail';
+    try{ return (await res.json()).success === true ? 'newsOk' : 'newsFail'; } catch(e){ return 'page'; }
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if(sending) return;
+    mail.value = mail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value) || !mail.validity.valid){ say('newsBad'); mail.focus(); return; }
+    form.elements.locale.value = lang;
+    say('');
+    sending = true;
+    form.setAttribute('aria-busy', 'true');
+    const result = await signUp();
+    sending = false;
+    form.removeAttribute('aria-busy');
+    if(result === 'page'){ form.submit(); return; }
+    if(result === 'newsOk') mail.value = '';
+    say(result);
+  });
+  mail.addEventListener('input', () => { if(note) say(''); });
+  $('news').hidden = !/^https:\/\//.test(form.getAttribute('action'));
 
   // Zurück aus einem Rechner: dort kann die Sprache gewechselt worden sein
   addEventListener('pageshow', e => { if(e.persisted) setLang(saved()); });

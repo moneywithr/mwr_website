@@ -301,6 +301,10 @@ body.lt:not(.lang-ar), body.lt:not(.lang-ar) *{font-family:'IBM Plex Sans','IBM 
 .lt #broker-country-select .custom-select-group-icon{display:none;}
 .lt .custom-select-menu::-webkit-scrollbar-thumb{background-color:#C3C9C5;}
 .lt #broker-results{margin-top:20px;}
+/* ?choose=1: Länderfeld hervorheben, bis ein Land gewählt ist */
+.lt .is-first .custom-select-btn.variant-panel{min-height:58px; border:2px solid var(--ink); box-shadow:0 0 0 4px var(--mint);}
+.lt .is-first .custom-select-value.placeholder{color:var(--ink); font-size:17px; font-weight:700;}
+.lt .is-first .custom-select-btn:focus-visible{outline-offset:5px;}
 .lt .broker-country-head h2{font-size:21px;}
 .lt .broker-count{font-size:15px;}
 .lt #broker-cards{display:flex; flex-direction:column; gap:10px;}

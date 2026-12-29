@@ -6,6 +6,10 @@
 
   const state = { brokerIndex: '' };
 
+  // /links/brokers/?choose=1: kein Land vorauswählen, das Feld ist der erste Schritt. Nur unter /links/
+  const choose = document.body.classList.contains('lt') && new URLSearchParams(location.search).get('choose') === '1';
+  const CHOOSE_TXT = { ar: 'اختار بلدك', de: 'Land auswählen', en: 'Choose your country' };
+
   // Länder-Codes sind größtenteils ISO-3166-1-alpha-2 (passend für Flaggen-
   // Emoji aus Regional-Indicator-Symbolen), "uk" ist umgangssprachlich und
   // wird auf "gb" gemappt, "other" hat keine Flagge (Symbol als Platzhalter).
@@ -106,13 +110,14 @@
   function syncCountrySelectUI(){
     const valueEl = $('broker-country-value');
     if(state.brokerIndex === ''){
-      valueEl.textContent = t('brokerSelectPlaceholder');
+      valueEl.textContent = choose ? CHOOSE_TXT[window.Site.state.lang] : t('brokerSelectPlaceholder');
       valueEl.classList.add('placeholder');
     } else {
       const entry = brokerData[parseInt(state.brokerIndex, 10)];
       valueEl.textContent = flagEmoji(entry.id) + ' ' + entry.names[window.Site.state.lang];
       valueEl.classList.remove('placeholder');
     }
+    $('broker-country-select').classList.toggle('is-first', choose && state.brokerIndex === '');
     $('broker-country-select').querySelectorAll('[data-value]').forEach(li=>{
       const isActive = li.getAttribute('data-value') === state.brokerIndex;
       li.classList.toggle('active', isActive);
@@ -230,8 +235,17 @@
 
   document.addEventListener('mwr:langchange', ()=>{ renderOptions(); renderResults(); });
   document.addEventListener('DOMContentLoaded', ()=>{
-    const idx = brokerData.findIndex(e=>e.id === detectCountryId());
+    const idx = choose ? -1 : brokerData.findIndex(e=>e.id === detectCountryId());
     if(idx >= 0) state.brokerIndex = String(idx);
     renderOptions(); renderResults();
+    if(!choose) return;
+    // Fokus geht erst, wenn common.js die Seite sichtbar gemacht hat
+    const root = document.documentElement, btn = $('broker-country-select').querySelector('.custom-select-btn');
+    const focus = ()=>{
+      if(getComputedStyle(root).visibility !== 'visible') return false;
+      if(document.activeElement === document.body) btn.focus({ preventScroll:true });
+      return true;
+    };
+    if(!focus()) new MutationObserver((list, mo)=>{ if(focus()) mo.disconnect(); }).observe(root, { attributes:true, attributeFilter:['style'] });
   });
 })();
