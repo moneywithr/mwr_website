@@ -27,7 +27,7 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/group-coaching-v2.css?v=777c0bc5">
-<link rel="stylesheet" href="/css/workshop.css?v=708f8e07">
+<link rel="stylesheet" href="/css/workshop.css?v=bad38ead">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -344,14 +344,16 @@
     <h2 class="cn-h2 rv" id="s8b-title">سجّل بالورشة <span class="cn-accent-ink">مجانًا</span></h2>
     <p class="rv">90 دقيقة، أونلاين وبالعربي. بتحتاج بس تلفون أو لابتوب وإنترنت.</p>
     <!-- TODO vor dem Livegang: in action die Adresse eines EIGENEN Brevo-Formulars für den Workshop eintragen
-         (nicht das der Coaching-Warteliste). Solange sie leer ist, sendet js/workshop.js nichts und sagt das auch. -->
+         (nicht das der Coaching-Warteliste; Felder EMAIL und FIRSTNAME). Solange sie leer ist, sendet js/workshop.js nichts und sagt das auch. -->
     <form class="cn-email cn-card rv" method="POST" novalidate action="">
+      <label class="cn-email-label" for="ws-name">اسمك الأول</label>
+      <input class="cn-input ws-name" id="ws-name" type="text" name="FIRSTNAME" autocomplete="given-name" maxlength="100" dir="auto" required>
       <label class="cn-email-label" for="cn-email">إيميلك، لنبعتلك الموعد ورابط الدخول</label>
       <div class="cn-email-row">
         <input class="cn-input" id="cn-email" type="email" name="EMAIL" autocomplete="email" inputmode="email" dir="ltr" required placeholder="name@example.com">
         <button type="submit" class="cn-btn">سجّل مجانًا</button>
       </div>
-      <label class="cn-consent" for="cn-consent"><input type="checkbox" id="cn-consent" required><span>بوافق إنو إيميلي ينبعت لـBrevo ليوصلني موعد الورشة ورابطها. التفاصيل بـ<a href="/datenschutz/#brevo">سياسة الخصوصية</a>.</span></label>
+      <label class="cn-consent" for="cn-consent"><input type="checkbox" id="cn-consent" required><span>بوافق إنو اسمي وإيميلي ينبعتوا لـBrevo ليوصلني موعد الورشة ورابطها. التفاصيل بـ<a href="/datenschutz/#brevo">سياسة الخصوصية</a>.</span></label>
       <p class="cn-email-status" id="cn-email-status" role="status" aria-live="polite"></p>
         <input type="text" name="email_address_check" value="" class="cn-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="locale" value="ar">
@@ -368,14 +370,18 @@
       <details class="rv"><summary><span>إيمتى الموعد؟</span></summary><p>الموعد ورابط الدخول بيوصلوك بالإيميل بعد التسجيل.</p></details>
       <details class="rv"><summary><span>ما عندي خبرة بالاستثمار، بقدر أحضر؟</span></summary><p>أكيد. منبلّش من الصفر، وما بتحتاج أي معلومات من قبل.</p></details>
       <details class="rv"><summary><span>أنا شغل حر، الدعم بيشملني؟</span></summary><p>أغلب أصحاب الشغل الحر صار بيحق لهم الدعم كمان. من الشروط: يكون عمرك تحت الـ67، وتقدّم تصريح ضريبي عن نفس السنة. التفاصيل بالورشة.</p></details>
-      <details class="rv"><summary><span>عندي عقد <span lang="de" dir="ltr">Riester</span>، شو بعمل؟</span></summary><p>عقدك بيضل ماشي. وبالورشة منحكي شو خياراتك قبل ما تاخد أي قرار.</p></details>
       <details class="rv"><summary><span>الورشة نصيحة استثمارية؟</span></summary><p>لأ، الورشة تعليمية بس. بتفهم البرنامج، والقرار بيضل إلك.</p></details>
     </div>
     <p class="cn-compare cn-faq-ask rv">عندك سؤال تاني؟ اكتبلي ع الإيميل: <a href="mailto:moneywithrami@gmail.com" dir="ltr">moneywithrami@gmail.com</a></p>
-    <div class="cn-disclaimer" role="note" aria-label="تنبيه">
-      <p>كل المحتوى ع هالصفحة وبالورشة تعليمي وإعلامي بس، ومو مشورة مالية أو استثمارية فردية، ولا دعوة لشراء أو بيع أي ورقة مالية. الاستثمار فيه مخاطر، وممكن تخسر جزء من رأس مالك أو كلو. العوائد السابقة ما بتضمن عوائد مستقبلية.</p>
-      <p lang="de" dir="ltr">Alle Inhalte dienen ausschließlich der allgemeinen Information und Bildung und stellen keine Anlageberatung oder Anlageempfehlung dar. Investitionen sind mit Risiken verbunden, bis hin zum Totalverlust. Frühere Wertentwicklungen sind kein Indikator für zukünftige Ergebnisse.</p>
-    </div>
+  </div>
+</section>
+
+<!-- 10. تنبيه (Langfassung steht im Impressum) -->
+<section class="ws-notice" aria-labelledby="s10-title">
+  <div class="cn-wrap cn-narrow">
+    <h2 id="s10-title">تنبيه</h2>
+    <p>المحتوى للتعليم بس، ومو نصيحة استثمارية. الاستثمار فيه مخاطر، وممكن تخسر مصاريك.</p>
+    <p lang="de" dir="ltr">Nur zur Information, keine Anlageberatung. Investieren birgt Risiken bis zum Totalverlust.</p>
   </div>
 </section>
 
@@ -432,6 +438,6 @@
 
 <script src="/js/coaching-reviews.js?v=3aa90ad0" defer></script>
 <script src="/js/group-coaching-v2.js?v=f05528f1" defer></script>
-<script src="/js/workshop.js?v=ee858565" defer></script>
+<script src="/js/workshop.js?v=b74f45c7" defer></script>
 </body>
 </html>

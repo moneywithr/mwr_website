@@ -20,6 +20,8 @@ project/
 │  ├─ thank-you/                          Bestätigungsseite nach dem Absenden des Wartelisten-Formulars
 │  └─ confirmed/                          Seite nach Klick auf den Double-Opt-In-Link
 ├─ workshop/                              Gratis-Workshop Altersvorsorgedepot (noindex, bis das Brevo-Formular in action steht)
+│  ├─ thank-you/                          Seite nach dem Absenden (in Brevo als Weiterleitung eintragen)
+│  └─ confirmed/                          Seite nach Klick auf den Bestätigungslink (in Brevo eintragen)
 ├─ impressum/  datenschutz/               Rechtstexte
 ├─ fonts/                                 Selbst gehostete Schriften (woff2)
 ├─ img/flags/                             Länderflaggen (SVG) für die Bewertungen
@@ -180,6 +182,9 @@ node tools/build-sitemap.js   # sitemap.xml aus den vorhandenen Seiten
 - **build-sitemap.js** nimmt jede `index.html` auf, außer sie trägt
   `<meta name="robots" content="noindex…">`. Die Coaching-Seiten bleiben dadurch
   automatisch draußen. `lastmod` kommt aus dem letzten Commit der Datei.
+
+`tools/emails/` enthält die Brevo-Vorlagen für den Workshop: 1 Bestätigung (Double Opt-In), 2 Termin und Link,
+3 Erinnerung. Vor dem Senden `[DATUM]`, `[UHRZEIT]` und `https://WORKSHOP-LINK` ersetzen.
 
 `tools/og-cover.html` ist die Vorlage für das Vorschaubild beim Teilen; oben in
 der Datei steht der Befehl zum Neu-Erzeugen.

@@ -17,3 +17,10 @@
 .ws-bridge li{padding:12px 0; border-bottom:1px solid var(--cn-border); font-weight:600; line-height:1.6;}
 .ws-bridge p{margin-top:18px;}
 .cn-section .ws-bridge-key{font-size:clamp(20px,5.4vw,26px); line-height:1.6; color:var(--cn-text);}
+.ws-name{flex:none; width:100%;}
+/* Kurzer Hinweis als eigener Abschnitt */
+.ws-notice{padding:28px 0; border-top:1px solid var(--cn-border); background:var(--cn-bg);}
+.ws-notice h2{font-size:var(--cn-fs); line-height:1.5; margin-bottom:6px;}
+.ws-notice p{font-size:var(--cn-fs-sm); line-height:1.7; color:var(--cn-muted);}
+.ws-notice p + p{margin-top:6px;}
+.ws-notice p[lang="de"]{text-align:left;}
