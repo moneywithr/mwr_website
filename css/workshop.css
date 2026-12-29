@@ -21,6 +21,29 @@
 /* Fehlermeldung direkt unter dem Zustimmungs-Kästchen */
 .cn-email .ws-consent-err{margin:0; font-size:var(--cn-fs-sm); font-weight:600; line-height:1.6; color:#B3261E;}
 .ws-consent-err:empty{display:none;}
+.ws-dark .cn-topic + .cn-topic{border-top-color:rgba(255,255,255,.24);}
+/* Beitragszahler je Rentner: 1 Kreis = Rentner, 6 Felder = Beitragszahler, leere Felder grau */
+.cn-section .ws-ratio p{margin:0;}
+.ws-ratio i{display:block; background:var(--cn-border); border-radius:4px;}
+.ws-ratio .ws-dot{width:20px; height:20px; border-radius:50%; background:#D9534A;}
+.ws-ratio .ws-box, .ws-ratio .is-on{background:var(--cn-text);}
+.ws-ratio .is-third{background:linear-gradient(to left,var(--cn-text) 33.3%,var(--cn-border) 33.3%);}
+.ws-ratio .ws-ratio-key{display:flex; flex-wrap:wrap; gap:2px 16px; font-size:14px; line-height:1.5; color:var(--cn-muted);}
+.ws-ratio-key span{display:flex; align-items:center; gap:6px;}
+.ws-ratio-key .ws-dot, .ws-ratio-key .ws-box{width:14px; height:14px;}
+.ws-ratio-key .ws-box{border-radius:3px;}
+.ws-ratio ul{list-style:none; margin:8px 0 0; padding:0;}
+.ws-ratio li{position:relative;}
+.ws-ratio-row{display:grid; grid-template-columns:52px 20px minmax(0,1fr) 60px; align-items:center; gap:8px; min-height:40px;}
+.ws-cells{display:grid; grid-template-columns:repeat(6,minmax(0,24px)); gap:4px;}
+.ws-cells i{aspect-ratio:1;}
+.ws-ratio-num{text-align:end; white-space:nowrap; font-variant-numeric:tabular-nums;}
+.ws-ratio .is-low .ws-ratio-num{font-size:32px; line-height:1.2; color:#B3261E;}
+@media (max-width:374.98px){ .ws-ratio-row{grid-template-columns:48px 14px minmax(0,1fr) 54px; gap:6px; font-size:var(--cn-fs-sm);} .ws-ratio-row .ws-dot{width:14px; height:14px;} .ws-cells{gap:3px;} }
+@media (min-width:600px){ .ws-ratio-row{grid-template-columns:52px 28px auto minmax(0,1fr); gap:12px; min-height:44px;} .ws-ratio-row .ws-dot{width:28px; height:28px;} .ws-cells{grid-template-columns:repeat(6,32px); gap:6px;} .ws-ratio-num{text-align:start; padding-inline-start:12px;} }
+.cn-section .ws-ratio .ws-ratio-sum{margin-top:8px; line-height:1.6;}
+.cn-section .ws-ratio .ws-ratio-src{margin-top:8px; padding-top:8px; border-top:1px solid var(--cn-border); font-size:12.5px; line-height:1.55; color:var(--cn-muted);}
+.ws-ratio-src a{color:inherit; text-underline-offset:3px;}
 /* Warum der Staat fördert: Fazit nach der Rente */
 .cn-section .ws-why-key{margin-top:clamp(28px,5vw,40px); font-size:clamp(20px,5.4vw,26px); line-height:1.6; color:var(--cn-text);}
 .ws-name{flex:none; width:100%;}
