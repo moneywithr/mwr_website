@@ -5,22 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light only">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <title>موعد الورشة ورابط الدخول</title>
 <style>
-:root{color-scheme:light only;supported-color-schemes:light only}
-@media screen and (max-width:480px){.pad{padding:24px 20px!important}}
-</style>
-<style>
-/* Gmail-App im Dunkelmodus kehrt Farben um. Diese drei Ebenen ergeben immer Schwarz auf der
-   Originalfläche, egal ob umgekehrt wird. "u + .body" trifft nur Gmail. */
+/* Gmail-App im Dunkelmodus kehrt Farben um. Die Ebenen ergeben immer dieselbe Schriftfarbe auf der
+   Originalfläche, egal ob umgekehrt wird: s = weiß, s g = Lime, b = schwarz (Button).
+   "u + .body" trifft nur Gmail. */
 @media screen and (max-width:600px){
-u + .body .m{background-image:linear-gradient(#fff,#fff);mix-blend-mode:multiply}
-u + .body .d{background:#000;mix-blend-mode:difference}
-u + .body .t{background:#000;mix-blend-mode:difference}
+u + .body .d,u + .body .t{background:#000}
+u + .body .t{mix-blend-mode:difference}
 u + .body .t,u + .body .t *{color:#fff!important}
-u + .body .mu{opacity:.7}
+u + .body .s{mix-blend-mode:screen}
+u + .body .g{background-image:linear-gradient(#DAFF00,#DAFF00)}
+u + .body .g .d{mix-blend-mode:multiply}
+u + .body .b{background-image:linear-gradient(#fff,#fff);mix-blend-mode:multiply}
+u + .body .b .d{mix-blend-mode:difference}
+u + .body .mu{opacity:.65}
 }
 </style>
 <style>
@@ -28,17 +29,16 @@ u + .body .mu{opacity:.7}
 @font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;src:url('https://moneywithrami.com/fonts/ibm-plex-sans-arabic-700.woff2') format('woff2')}
 </style>
 </head>
-<body class="body" dir="rtl" style="margin:0;padding:0;background:#FFFFFF">
+<body class="body" dir="rtl" style="margin:0;padding:0;background:#0E1514">
 <!--VORSCHAU--><div style="display:none;max-height:0;overflow:hidden">[DATUM]، الساعة [UHRZEIT] بتوقيت ألمانيا.</div><!--/VORSCHAU-->
-<table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#FFFFFF" style="background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF)"><tr><td align="center" style="padding:28px 12px">
-<img src="https://moneywithrami.com/img/email/logo.png" alt="moneywithrami" width="200" style="display:block;margin:0 auto 22px;width:200px;height:auto;border:0;font-family:'Space Mono',monospace;font-size:20px;color:#0E1514">
-<table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:560px"><tr><td bgcolor="#E4E6E3" style="padding:1px;border-radius:28px;background-color:#E4E6E3;background-image:linear-gradient(#E4E6E3,#E4E6E3)">
-<table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td class="pad" dir="rtl" align="right" bgcolor="#FFFFFF" style="padding:32px;border-radius:27px;background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;text-align:right;color:#0E1514">
-<div class="m"><div class="d"><div class="t"><h1 style="margin:0 0 14px;font-size:26px;line-height:1.45;font-weight:700;color:#0E1514">هاد موعد الورشة ورابطك</h1><p style="margin:0 0 16px;font-size:17px;line-height:1.8;color:#0E1514">أهلين {{ contact.FIRSTNAME }}،</p><p style="margin:0 0 16px;font-size:17px;line-height:1.8;color:#0E1514">الورشة صار إلها موعد:</p></div></div></div><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 16px"><tr><td dir="rtl" align="right" bgcolor="#F4F5F7" style="padding:16px 18px;border-radius:16px;background-color:#F4F5F7;background-image:linear-gradient(#F4F5F7,#F4F5F7);font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;font-size:17px;line-height:1.9;color:#0E1514;text-align:right"><div class="m"><div class="d"><div class="t"><b>التاريخ:</b> [DATUM]<br><b>الساعة:</b> [UHRZEIT] بتوقيت ألمانيا<br><b>المدة:</b> 90 دقيقة، أونلاين</div></div></div></td></tr></table><div class="m"><div class="d"><div class="t"><p style="margin:0 0 0px;font-size:17px;line-height:1.8;color:#0E1514">رح نحكي عن برنامج الدعم: كيف بيشتغل، كيف بتستفيد منه، وشو المنصات والعروض الموجودة. وبالآخر في وقت لأسئلتك.</p></div></div></div><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:24px 0"><tr><td align="center" bgcolor="#DAFF00" style="border-radius:28px;background-color:#DAFF00;background-image:linear-gradient(#DAFF00,#DAFF00)"><div class="m"><div class="d"><div class="t"><a href="https://WORKSHOP-LINK" style="display:block;padding:16px 24px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;font-size:18px;line-height:1.4;font-weight:700;color:#0E1514;text-decoration:none">رابط الدخول للورشة</a></div></div></div></td></tr></table><div class="m"><div class="d"><div class="t"><p style="margin:0 0 0px;font-size:17px;line-height:1.8;color:#0E1514">رامي</p><p style="margin:16px 0 0;font-size:14px;line-height:1.8;color:#545E5C">سجّل الموعد عندك بالروزنامة، واحتفظ بهالإيميل لأن الرابط فيه.</p></div></div></div>
-</td></tr></table>
-</td></tr></table>
-<table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:560px"><tr><td dir="rtl" align="center" style="padding:20px 12px 0;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;font-size:13px;line-height:1.9;color:#545E5C;text-align:center">
-<div class="m mu"><div class="d"><div class="t">الورشة للتعليم بس، ومو نصيحة استثمارية.<br><span dir="ltr">Rami Alhasan, Dürener Str. 245, 50931 Köln</span><br><a href="{{ unsubscribe }}" style="color:#545E5C;text-decoration:underline">إلغاء الاشتراك</a> &nbsp;|&nbsp; <a href="https://moneywithrami.com/impressum/" style="color:#545E5C;text-decoration:underline"><span dir="ltr">Impressum</span></a> &nbsp;|&nbsp; <a href="https://moneywithrami.com/datenschutz/" style="color:#545E5C;text-decoration:underline"><span dir="ltr">Datenschutz</span></a></div></div></div>
+<table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#0E1514" style="background-color:#0E1514;background-image:linear-gradient(#0E1514,#0E1514)"><tr><td align="center" style="padding:18px 20px 36px">
+<table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:560px"><tr><td>
+<table role="presentation" dir="ltr" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td bgcolor="#2B3130" style="padding:1px;border-radius:24px;background-color:#2B3130;background-image:linear-gradient(#2B3130,#2B3130)"><table role="presentation" dir="ltr" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="left" bgcolor="#1C2322" style="padding:10px 20px;border-radius:23px;background-color:#1C2322;background-image:linear-gradient(#1C2322,#1C2322);font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;text-align:left"><img src="https://moneywithrami.com/img/email/logo-dark.png" alt="moneywithrami." width="134" style="display:block;width:134px;height:auto;border:0;font-family:monospace;font-size:16px;color:#FBFBFA"></td></tr></table></td></tr></table>
+</td></tr><tr><td dir="rtl" align="center" style="padding:40px 0 36px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;text-align:center;color:#FBFBFA">
+<img src="https://moneywithrami.com/img/email/ws-icon-calendar.png" alt="" width="64" height="64" style="display:block;margin:0 auto 26px;width:64px;height:64px;border:0"><div class="s"><div class="d"><div class="t"><p style="margin:0;font-size:20px;line-height:1.5;font-weight:700;color:#FBFBFA">الورشة صار إلها موعد</p></div></div></div><div class="s g"><div class="d"><div class="t"><h1 style="margin:0 0 16px;font-size:32px;line-height:1.35;font-weight:700;color:#DAFF00">هاد موعدك ورابطك</h1></div></div></div><div class="s"><div class="d"><div class="t"><p style="margin:0 0 16px;font-size:18px;line-height:1.7;color:#DADCDB">أهلين {{ contact.FIRSTNAME }}،</p></div></div></div><table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td bgcolor="#2A3533" style="padding:1px;border-radius:16px;background-color:#2A3533;background-image:linear-gradient(#2A3533,#2A3533)"><table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" bgcolor="#18211F" style="padding:16px 18px;border-radius:15px;background-color:#18211F;background-image:linear-gradient(#18211F,#18211F);font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;text-align:center"><div class="s"><div class="d"><div class="t"><p style="margin:0;font-size:18px;line-height:1.9;color:#FBFBFA"><b>التاريخ:</b> [DATUM]<br><b>الساعة:</b> [UHRZEIT] بتوقيت ألمانيا<br><b>المدة:</b> 90 دقيقة، أونلاين</p></div></div></div></td></tr></table></td></tr></table><table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:26px 0"><tr><td align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#DAFF00" style="border-radius:28px;background-color:#DAFF00;background-image:linear-gradient(#DAFF00,#DAFF00)"><div class="b"><div class="d"><div class="t"><a href="https://WORKSHOP-LINK" style="display:block;padding:16px 44px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;font-size:18px;line-height:1.3;font-weight:700;color:#0E1514;text-decoration:none">رابط الدخول للورشة</a></div></div></div></td></tr></table></td></tr></table><div class="s"><div class="d"><div class="t"><p style="margin:0 0 16px;font-size:18px;line-height:1.7;color:#DADCDB">رح نحكي عن برنامج الدعم: كيف بيشتغل، كيف بتستفيد منه، وشو المنصات والعروض الموجودة. وبالآخر في وقت لأسئلتك.</p></div></div></div><div class="s mu"><div class="d"><div class="t"><p style="margin:0;font-size:15px;line-height:1.7;color:#A3A7A6">سجّل الموعد عندك بالروزنامة، واحتفظ بهالإيميل لأن الرابط فيه.</p></div></div></div>
+</td></tr><tr><td bgcolor="#2B3130" style="height:1px;line-height:1px;font-size:1px;background-color:#2B3130;background-image:linear-gradient(#2B3130,#2B3130)">&nbsp;</td></tr>
+<tr><td dir="rtl" align="center" style="padding:22px 0 0;font-family:'IBM Plex Sans Arabic','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;font-size:13px;line-height:1.9;color:#A3A7A6;text-align:center">
+<div class="s mu"><div class="d"><div class="t">الورشة للتعليم بس، ومو نصيحة استثمارية.<br><span dir="ltr">Rami Alhasan, Dürener Str. 245, 50931 Köln</span><br><a href="{{ unsubscribe }}" style="color:#A3A7A6;text-decoration:underline">إلغاء الاشتراك</a> &nbsp;|&nbsp; <a href="https://moneywithrami.com/impressum/" style="color:#A3A7A6;text-decoration:underline"><span dir="ltr">Impressum</span></a> &nbsp;|&nbsp; <a href="https://moneywithrami.com/datenschutz/" style="color:#A3A7A6;text-decoration:underline"><span dir="ltr">Datenschutz</span></a></div></div></div>
 </td></tr></table>
 </td></tr></table>
 </body>
