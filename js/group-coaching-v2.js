@@ -269,7 +269,7 @@
       entries.forEach(function(en){ if(en.isIntersecting) inView.add(en.target); else inView.delete(en.target); });
       update();
     }, { rootMargin: '0px 0px -60px 0px' });
-    document.querySelectorAll('main [data-cta], #details, .cn-email, .cn-footer').forEach(function(el){
+    document.querySelectorAll('main [data-cta], #details, #signup, .cn-email, .cn-footer').forEach(function(el){
       if(!sticky.contains(el)) blockIO.observe(el);
     });
     document.addEventListener('focusin', function(e){ if(e.target.matches('input, textarea')){ typing = true; update(); } });

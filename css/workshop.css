@@ -10,7 +10,9 @@
 .ws-kids b{color:var(--cn-accent);}
 .cn-section .ws-note{margin-top:16px; font-size:var(--cn-fs-sm); line-height:1.8; color:rgba(251,251,250,.72);}
 #signup .cn-email{margin-top:20px;}
-@media (max-width:480px){ #signup .cn-email-row .cn-btn{flex:1 1 100%;} }
+/* Fehlermeldung direkt unter dem Zustimmungs-Kästchen */
+.cn-email .ws-consent-err{margin:0; font-size:var(--cn-fs-sm); font-weight:600; line-height:1.6; color:#B3261E;}
+.ws-consent-err:empty{display:none;}
 /* Überleitung von den Problemen zur Förderung */
 .ws-bridge{margin-top:clamp(48px,8vw,72px);}
 .ws-bridge ul{list-style:none; margin:18px 0 0; padding:0;}
@@ -46,6 +48,9 @@ body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
 .cn-hero-dark .ws-when svg{color:var(--cn-accent);}
 
 #top.cn-hero-dark{padding-top:calc(64px + 32px);}
+#top .cn-accent-word{display:block;}
+/* Einstieg und Förder-Tabelle sind beide dunkel: Trennlinie dazwischen */
+#program{border-top:1px solid rgba(255,255,255,.3);}
 
 /* Szene im Einstieg (js/workshop-scene.js); Höhe reserviert, damit nichts springt */
 .ws-scene{direction:ltr; width:100%; max-width:440px; aspect-ratio:350/107; margin:10px 0 -4px;}

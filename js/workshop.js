@@ -7,8 +7,12 @@
   var nameEl = form.elements.FIRSTNAME, status = document.getElementById('cn-email-status');
   function clear(){ nameEl.removeAttribute('aria-invalid'); status.textContent = ''; status.className = 'cn-email-status'; }
   nameEl.addEventListener('input', clear);
+  // Fehlende Zustimmung: Meldung direkt am Kästchen statt unter dem Button
+  var consentEl = document.getElementById('cn-consent'), consentErr = document.getElementById('ws-consent-err');
+  consentEl.addEventListener('change', function(){ consentErr.textContent = ''; });
   // capture: läuft vor der Prüfung der E-Mail, damit die Felder von oben nach unten geprüft werden
   form.addEventListener('submit', function(e){
+    consentErr.textContent = '';
     if(nameEl.value.trim()){ nameEl.removeAttribute('aria-invalid'); return; }
     e.preventDefault(); e.stopImmediatePropagation();
     status.textContent = 'اكتب اسمك الأول.';
@@ -16,6 +20,12 @@
     nameEl.setAttribute('aria-invalid', 'true');
     nameEl.focus();
   }, true);
+  // läuft nach der Prüfung in js/group-coaching-v2.js, die das Kästchen als ungültig markiert
+  form.addEventListener('submit', function(){
+    if(consentEl.getAttribute('aria-invalid') !== 'true') return;
+    status.textContent = ''; status.className = 'cn-email-status';
+    consentErr.textContent = 'علّم هالمربع لتقدر تسجّل بالورشة.';
+  });
   if(/^https:/.test(form.getAttribute('action') || '')) return;
   form.addEventListener('submit', function(e){
     if(e.defaultPrevented) return;
