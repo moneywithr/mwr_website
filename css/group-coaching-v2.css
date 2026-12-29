@@ -618,9 +618,6 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-bar-low .cn-bar-fill{background:#D9534A;}
 .cn-bar-val{font-weight:700; text-align:end; direction:ltr; font-variant-numeric:tabular-nums;}
 .cn-bar-low .cn-bar-val{color:#B3261E;}
-.js .cn-bar-fill{transform:scaleX(0); transform-origin:right; transition:transform 1100ms var(--cn-ease);}
-.js .cn-pension.is-in .cn-bar-fill{transform:none;}
-.js .cn-pension.is-in .cn-bar-low .cn-bar-fill{transition-delay:350ms;}
 .cn-section .cn-pension p + p{margin-top:0;}
 .cn-pension + p{margin-top:clamp(20px,3vw,28px) !important;}
 
@@ -650,7 +647,6 @@ body.gcl-page main{background:var(--cn-bg);}
 /* Geschenk: kleiner */
 .cn-gift{align-items:center; gap:12px; padding:12px 14px; font-size:var(--cn-fs-sm);}
 .cn-gift-icon{flex:0 0 30px; width:30px; height:30px; border-radius:8px;}
-@media (prefers-reduced-motion:reduce){ .js .cn-bar-fill{transform:none;} }
 
 /* v13: Inflation – Geldschein schrumpft */
 .cn-infl{margin-top:clamp(24px,3.5vw,36px); padding:clamp(20px,3vw,28px); border-radius:var(--cn-radius-md); background:var(--cn-bg); border:1px solid var(--cn-border);}
@@ -718,11 +714,6 @@ body.gcl-page main{background:var(--cn-bg);}
 .cn-final-notify{max-width:680px; margin:clamp(18px,3vw,28px) auto 0;}
 
 /* Rente: Balken fällt von 100 % auf 45 %, darunter das Beispiel in Euro */
-.js .cn-pension.is-in .cn-bar-low .cn-bar-fill{transition-delay:0ms;}
-.cn-bar-low .cn-bar-fill{transition:transform 1100ms var(--cn-ease), background-color 1400ms ease;}
-.cn-bar-low.is-full .cn-bar-fill{background:var(--cn-text);}
-.cn-bar-low.is-full .cn-bar-val{color:var(--cn-text);}
-.cn-bar-low .cn-bar-val{transition:color 1400ms ease;}
 .cn-section .cn-pension .cn-pension-ex{margin-top:18px; font-size:var(--cn-fs); line-height:1.8;}
 .cn-pen-eur{color:#B3261E; font-variant-numeric:tabular-nums; white-space:nowrap;}
 .cn-pension-ask{display:block; margin-top:6px; font-weight:800; font-size:var(--cn-fs-lg); color:var(--cn-text);}
@@ -811,7 +802,6 @@ html[lang="de"] body{line-height:1.65;}
 html[lang="de"] body{hyphens:manual; -webkit-hyphens:manual;}
 html[lang="de"] .cn-ma{font-size:1.2em;}
 html[dir="ltr"] .cn-progress{transform-origin:left;}
-html[dir="ltr"] .cn-bar-fill{transform-origin:left;}
 html[dir="ltr"] .cn-strike{background-position:left 55%;}
 @media (hover:hover){ html[dir="ltr"] .cn-pains li:hover{transform:translateX(4px);} }
 html[dir="ltr"] .cn-calc-range::-webkit-slider-runnable-track{background:linear-gradient(to right, var(--cn-accent) var(--p,9%), rgba(255,255,255,.15) var(--p,9%));}

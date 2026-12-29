@@ -208,7 +208,7 @@
     nums.forEach(function(el){ numIO.observe(el); });
   }
 
-  // ---------- 3b) Rente: Balken fällt von 100 % auf 45 %, Euro-Beispiel zählt mit ----------
+  // ---------- 3b) Rente: beide Balken voll, dann fällt der zweite auf 45 % und wird dabei rot ----------
   // Ohne JS / bei reduzierter Bewegung bleibt der Endzustand aus dem HTML stehen.
   (function(){
     var box = document.getElementById('cn-pension');
@@ -216,31 +216,33 @@
     var val = document.getElementById('cn-pen-val');
     var eur = document.getElementById('cn-pen-eur');
     if(!box || !fill || !val || !eur || reduced || !hasIO) return;
-    var row = fill.closest('.cn-bar');
+    var INK = [14, 21, 20], RED = [217, 83, 74], RED_TXT = [179, 38, 30];
+    function mix(to, k){ return 'rgb(' + INK.map(function(v, i){ return Math.round(v + (to[i] - v) * k); }).join(',') + ')'; }
     function set(pct){
+      var k = (100 - pct) / 55; // 0 = voll und dunkel, 1 = 45 % und rot
+      fill.style.backgroundColor = mix(RED, k);
+      val.style.color = eur.parentNode.style.color = mix(RED_TXT, k);
       fill.style.setProperty('--w', pct + '%');
       val.textContent = Math.round(pct) + '%';
       eur.textContent = String(Math.round(pct * 20));
     }
-    row.classList.add('is-full'); box.classList.add('is-wait'); set(100);
+    box.classList.add('is-wait'); set(100);
     var io = new IntersectionObserver(function(entries){
       if(!entries[0].isIntersecting) return;
       io.disconnect();
-      // startet, sobald die Balken gut sichtbar sind, und fällt sofort deutlich (ease-out),
-      // damit man es auch beim schnellen Scrollen mitbekommt
+      // kurz beide voll zeigen, dann weich fallen (langsam los, langsam aus)
       setTimeout(function(){
-        row.classList.remove('is-full');
-        var t0 = null, D = 2600;
+        var t0 = null, D = 2400;
         function step(t){
           if(t0 === null) t0 = t;
           var p = Math.min(1, (t - t0) / D);
-          var e = 1 - Math.pow(1 - p, 3);
+          var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
           set(100 - 55 * e);
           if(p < 1){ requestAnimationFrame(step); }
           else { val.innerHTML = '&lt;45%'; box.classList.remove('is-wait'); }
         }
         requestAnimationFrame(step);
-      }, 120);
+      }, 700);
     }, { threshold: 0.6, rootMargin: '0px 0px -12% 0px' });
     io.observe(box.querySelector('.cn-bars'));
   })();
