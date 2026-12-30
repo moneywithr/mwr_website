@@ -1,4 +1,6 @@
 /* Nur /workshop/: Ergänzung zu group-coaching-v2.css */
+/* Kopf nur auf der Anmeldeseite: nur der Name, ohne Rahmen und Fläche */
+.gcl-page:not(.ws-status) .top-banner-inner{background:none; border-color:transparent; -webkit-backdrop-filter:none; backdrop-filter:none;}
 /* Förderung: weiße Karten auf hellem Grund (Tabelle, Kinder, Bedingungen) */
 .ws-table{width:100%; margin-top:24px; border-collapse:separate; border-spacing:0; border-radius:var(--cn-radius-md); overflow:hidden; background:var(--cn-surface); box-shadow:var(--cn-card-shadow); font-variant-numeric:tabular-nums;}
 .ws-table{table-layout:fixed;}
