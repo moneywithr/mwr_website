@@ -1,15 +1,20 @@
 /* Nur /workshop/: Ergänzung zu group-coaching-v2.css */
 /* Förderung: weiße Karten auf hellem Grund (Tabelle, Kinder, Bedingungen) */
 .ws-table{width:100%; margin-top:24px; border-collapse:separate; border-spacing:0; border-radius:var(--cn-radius-md); overflow:hidden; background:var(--cn-surface); box-shadow:var(--cn-card-shadow); font-variant-numeric:tabular-nums;}
-.ws-table th, .ws-table td{padding:14px 20px; text-align:start; line-height:1.5;}
+.ws-table{table-layout:fixed;}
+.ws-table th, .ws-table td{padding:14px 10px; text-align:start; vertical-align:top; line-height:1.5;}
+.ws-table tr>:first-child{padding-inline-start:18px;}
+.ws-table td{white-space:nowrap;}
+.ws-table td small{display:block; margin-top:2px; font-size:14px; line-height:1.5; white-space:normal; color:var(--cn-muted);}
+.ws-table .is-top small{color:inherit;}
 .ws-table th{font-size:var(--cn-fs-sm); font-weight:600; color:var(--cn-muted);}
 .ws-table td{border-top:1px solid var(--cn-border);}
 .ws-table td b{font-size:26px; line-height:1.2; color:var(--cn-lime-ink);}
 .ws-table .is-top td{background:var(--cn-accent); border-top:0; font-weight:600;}
-.ws-table .is-top b{font-size:34px; color:var(--cn-text);}
-.cn-section .ws-kids, .cn-section .ws-note{margin-top:14px; padding:18px 20px; border-radius:var(--cn-radius-md); background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
+.ws-table .is-top b{font-size:32px; color:var(--cn-text);}
+.cn-section .ws-kids{margin-top:14px; padding:18px 20px; border-radius:var(--cn-radius-md); background:var(--cn-surface); box-shadow:var(--cn-card-shadow);}
 .ws-kids b{color:var(--cn-lime-ink);}
-.cn-section .ws-note{font-size:var(--cn-fs-sm); line-height:1.8; color:var(--cn-muted);}
+.cn-section .ws-kids-note{margin-top:12px; padding-top:12px; border-top:1px solid var(--cn-border); font-size:var(--cn-fs-sm); line-height:1.8; color:var(--cn-muted);}
 /* Gründe: dunkler Abschnitt mit weißen Karten, damit sich hell und dunkel abwechseln */
 .cn-section.ws-dark{background:var(--cn-ink);}
 .ws-dark .cn-h2, .ws-dark .cn-topic-title, .cn-section.ws-dark .ws-why-key{color:var(--cn-bg);}

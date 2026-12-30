@@ -28,7 +28,7 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/group-coaching-v2.css?v=ea080387">
-<link rel="stylesheet" href="/css/workshop.css?v=ae315f29">
+<link rel="stylesheet" href="/css/workshop.css?v=a89d85fe">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon/icon-32.png">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
@@ -84,15 +84,17 @@
       <p class="rv">من <bdi>2027.01.01</bdi> في بألمانيا حساب استثماري جديد للتقاعد اسمه <span lang="de" dir="ltr">Altersvorsorgedepot</span>. بتستثمر فيه لتقاعدك، مثلًا بصناديق ETF، والدولة بتحط فوق مصاريك كل سنة:</p>
     </div>
     <table class="ws-table rv">
-      <thead><tr><th scope="col">بتحط بالشهر</th><th scope="col">الدولة راح تدفعلك بالسنة</th></tr></thead>
+      <thead><tr><th scope="col">إنت بتحط بالشهر</th><th scope="col">الدولة راح تدفعلك فوقها بالشهر</th><th scope="col">المجموع بالسنة</th></tr></thead>
       <tbody>
-        <tr><td>30 يورو</td><td><b>180</b> يورو</td></tr>
-        <tr><td>100 يورو</td><td><b>390</b> يورو</td></tr>
-        <tr class="is-top"><td>150 يورو</td><td><b>540</b> يورو</td></tr>
+        <tr><td>30 يورو</td><td><b>15</b> يورو</td><td>540 يورو <small>منها 180 من الدولة</small></td></tr>
+        <tr><td>100 يورو</td><td><b>32.5</b> يورو</td><td>1590 يورو <small>منها 390 من الدولة</small></td></tr>
+        <tr class="is-top"><td>150 يورو</td><td><b>45</b> يورو</td><td>2340 يورو <small>منها 540 من الدولة</small></td></tr>
       </tbody>
     </table>
-    <p class="ws-kids rv"><b>عندك أولاد؟</b> لحد <b>300 يورو</b> زيادة بالسنة عن كل ولد بتاخد عنه <span lang="de" dir="ltr">Kindergeld</span>. لتاخدها كاملة، بيكفي تحط 25 يورو بالشهر.</p>
-    <p class="ws-note rv">540 يورو هو أعلى دعم أساسي بالسنة. الدعم بيبدا من 10 يورو بالشهر، ولازم تستوفي شروط البرنامج. وفي شغلات لازم تعرفها قبل ما تفتح الحساب: المصاري مربوطة للتقاعد (السحب عادةً من عمر 65)، وبتدفع عليها ضريبة وقت السحب. منحكي عن هالشي بصراحة بالورشة.</p>
+    <div class="ws-kids rv">
+      <p><b>عندك أولاد؟</b> لحد <b>300 يورو</b> زيادة بالسنة عن كل ولد بتاخد عنه <span lang="de" dir="ltr">Kindergeld</span>. لتاخدها كاملة، بيكفي تحط 25 يورو بالشهر.</p>
+      <p class="ws-kids-note">540 يورو هو أعلى دعم أساسي بالسنة، وراح تحصل على دعم ابتداءً من 10 يورو بتستثمرها بالشهر.</p>
+    </div>
     <div class="cn-cta-block rv">
       <a class="cn-btn" href="#signup" data-cta>سجّل مجانًا</a>
     </div>
@@ -157,13 +159,14 @@
 <!-- 5. شو رح تتعلم -->
 <section class="cn-section" id="learn" aria-labelledby="s5-title">
   <div class="cn-wrap cn-narrow">
-    <h2 class="cn-h2 rv" id="s5-title">شو رح تعرف <span class="cn-accent-ink">بـ90 دقيقة</span></h2>
+    <h2 class="cn-h2 rv" id="s5-title">شو رح تتعلم <span class="cn-accent-ink">بـ90 دقيقة</span></h2>
     <ul class="cn-how rv">
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>شو هو البرنامج وكيف بيبدا.</b> شو تغيّر، ومين بيحق له الدعم.</p></li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>كيف بتستفيد منه.</b> قديش بتحط لتاخد أكبر دعم، لحالك أو مع أولادك.</p></li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>المنصات والعروض الموجودة.</b> مين بيقدّم الحساب، وشو الفرق بالرسوم والعروض.</p></li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>الشروط والسلبيات.</b> الضريبة، السحب، وشو بيصير إذا احتجت المصاري قبل.</p></li>
-      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>كيف بتبلّش.</b> الخطوات من فتح الحساب لطلب الدعم.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>برنامج الدعم الحكومي على الاستثمار للتقاعد.</b> شو هو، وإيمتى بيبدا.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>الفرق عن البرامج القديمة.</b> شو الفرق بينه وبين البرامج يلي كانت قبله.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>مين بيحق له الدعم.</b> وكيف ممكن تستفيد من أكبر دعم، لحالك أو مع أطفالك.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>المنصات والعروض الموجودة.</b> شو الفروقات، وشو الأفضل بيناتهم.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>الإيجابيات والسلبيات.</b> شو منيح بالبرنامج وشو لأ.</p></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>الضرايب والسحب.</b> وإذا ممكن تسحب الاستثمار قبل التقاعد.</p></li>
       <li><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>أسئلتك.</b> وقت مخصص لتسأل وتاخد جوابك.</p></li>
     </ul>
   </div>
@@ -174,7 +177,7 @@
   <div class="cn-wrap">
     <h2 class="cn-h2 rv" id="s7-title">شو بيقولوا الناس يلي اشتغلوا معي</h2>
     <div class="cn-reviews-top rv">
-      <p class="cn-reviews-hint">تقييمات من أشخاص عملوا معي كوتشينغ. اضغط على أي تقييم لتقرأه كامل.</p>
+      <p class="cn-reviews-hint">اضغط على أي تقييم لتقرأه كامل.</p>
       <div class="cn-row-nav">
         <button type="button" class="cn-dialog-btn" id="cn-row-prev" aria-label="التقييمات السابقة" aria-controls="cn-row"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="cn-dialog-btn" id="cn-row-next" aria-label="التقييمات التالية" aria-controls="cn-row"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polyline points="15 5 8 12 15 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -203,7 +206,7 @@
     </div>
     <div class="cn-about-text">
       <h2 class="cn-h2 rv" id="s8-title">عن رامي الحسن</h2>
-      <p class="rv">عالم حاسوب، بس بحب المصاري أكتر. قبل 6 سنين كنت عايش على منحة دراسية وبلّشت استثمر من صفر يورو. اليوم محفظتي فيها أكتر من 65 ألف يورو.</p>
+      <p class="rv">ماجستير في هندسة الحاسوب والاقتصاد. بس بصراحة هوايتي المصاري. من طالب عايش على منحة دراسية لاستثمار 65 ألف يورو خلال 6 سنين.</p>
       <p class="cn-notice rv"><strong><span class="cn-mark">بعلّمك تقرر، ما بقرر عنك.</span></strong>ما بمثّل أي بنك، وما بعطي توصيات شراء.</p>
     </div>
   </div>
