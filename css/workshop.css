@@ -2,11 +2,9 @@
 /* Förderung: weiße Karten auf hellem Grund (Tabelle, Kinder, Bedingungen) */
 .ws-table{width:100%; margin-top:24px; border-collapse:separate; border-spacing:0; border-radius:var(--cn-radius-md); overflow:hidden; background:var(--cn-surface); box-shadow:var(--cn-card-shadow); font-variant-numeric:tabular-nums;}
 .ws-table{table-layout:fixed;}
-.ws-table th, .ws-table td{padding:14px 10px; text-align:start; vertical-align:top; line-height:1.5;}
+.ws-table th, .ws-table td{padding:14px 10px; text-align:start; vertical-align:baseline; line-height:1.5;}
 .ws-table tr>:first-child{padding-inline-start:18px;}
 .ws-table td{white-space:nowrap;}
-.ws-table td small{display:block; margin-top:2px; font-size:14px; line-height:1.5; white-space:normal; color:var(--cn-muted);}
-.ws-table .is-top small{color:inherit;}
 .ws-table th{font-size:var(--cn-fs-sm); font-weight:600; color:var(--cn-muted);}
 .ws-table td{border-top:1px solid var(--cn-border);}
 .ws-table td b{font-size:26px; line-height:1.2; color:var(--cn-lime-ink);}
@@ -73,11 +71,11 @@
 .cn-section .ws-why-key{margin-top:clamp(28px,5vw,40px); font-size:clamp(20px,5.4vw,26px); line-height:1.6; color:var(--cn-text);}
 .ws-name{flex:none; width:100%;}
 /* Kurzer Hinweis als eigener Abschnitt */
-.ws-notice{padding:28px 0; border-top:1px solid var(--cn-border); background:var(--cn-bg);}
+.ws-notice{padding:28px 0; text-align:center; border-top:1px solid var(--cn-border); background:var(--cn-bg);}
 .ws-notice h2{font-size:var(--cn-fs); line-height:1.5; margin-bottom:6px;}
 .ws-notice p{font-size:var(--cn-fs-sm); line-height:1.7; color:var(--cn-muted);}
 .ws-notice p + p{margin-top:6px;}
-.ws-notice p[lang="de"]{text-align:left;}
+.ws-notice .cn-wrap > *{margin-inline:auto;}
 
 /* Seiten nach der Anmeldung (/workshop/thank-you/, /workshop/confirmed/): alles mittig, eine klare Aussage */
 body.ws-status main, .ws-status .cn-footer{background:var(--cn-ink);}
