@@ -2,11 +2,9 @@
 /* Förderung: weiße Karten auf hellem Grund (Tabelle, Kinder, Bedingungen) */
 .ws-table{width:100%; margin-top:24px; border-collapse:separate; border-spacing:0; border-radius:var(--cn-radius-md); overflow:hidden; background:var(--cn-surface); box-shadow:var(--cn-card-shadow); font-variant-numeric:tabular-nums;}
 .ws-table{table-layout:fixed;}
-.ws-table th, .ws-table td{padding:14px 10px; text-align:start; vertical-align:top; line-height:1.5;}
+.ws-table th, .ws-table td{padding:14px 10px; text-align:start; vertical-align:baseline; line-height:1.5;}
 .ws-table tr>:first-child{padding-inline-start:18px;}
 .ws-table td{white-space:nowrap;}
-.ws-table td small{display:block; margin-top:2px; font-size:14px; line-height:1.5; white-space:normal; color:var(--cn-muted);}
-.ws-table .is-top small{color:inherit;}
 .ws-table th{font-size:var(--cn-fs-sm); font-weight:600; color:var(--cn-muted);}
 .ws-table td{border-top:1px solid var(--cn-border);}
 .ws-table td b{font-size:26px; line-height:1.2; color:var(--cn-lime-ink);}
