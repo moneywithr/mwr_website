@@ -7,7 +7,7 @@ TOTAL_SEATS = "5"
 # MEET_LINK steht bewusst NICHT hier: das Repo ist oeffentlich, und der Link ist
 # die Eintrittskarte fuer zahlende Teilnehmer. Als Secret setzen (siehe README).
 SENDER_EMAIL = "moneywithrami@gmail.com"
-SENDER_NAME = "Money with Rami"
+SENDER_NAME = "moneywithrami"
 
 [[kv_namespaces]]
 binding = "SEATS_KV"

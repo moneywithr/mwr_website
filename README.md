@@ -1,4 +1,4 @@
-# Money with Rami, Projektstruktur
+# moneywithrami, Projektstruktur
 
 ```
 project/

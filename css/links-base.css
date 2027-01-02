@@ -29,7 +29,7 @@
    Lesbarkeit im Fließtext. */
 /* Kufam, nur für die große Landing-Headline "شو حابب تعمل اليوم؟", bewusst
    als Blickfang gewählt statt als generelle Textschrift. */
-/* Manrope (Body) und Space Grotesk (Display), aus dem Money with Rami
+/* Manrope (Body) und Space Grotesk (Display), aus dem moneywithrami
    Design System (Aug 2026). Gelten für Deutsch/Englisch; Arabisch nutzt
    IBM Plex Sans Arabic. Nur für lateinische Zeichen zugeschnitten (inkl.
    Umlaute, ß, Gedankenstriche, Pfeil), passend zu den tatsächlich im
@@ -80,7 +80,7 @@
 /* Immer helles Grunddesign, auch wenn das Gerät im Dunkelmodus ist */
 html{color-scheme:only light;}
 :root{
-  /* Money with Rami, Design System (Aug 2026 refresh)
+  /* moneywithrami, Design System (Aug 2026 refresh)
      Palette: ink / bone / indigo / lime / flame, see design-system/readme.md
      Indigo covers both "primary brand" (--green, ETF) and "interactive accent"
      (--purple, focus/hover/Fonds) using two steps of the same indigo ramp,

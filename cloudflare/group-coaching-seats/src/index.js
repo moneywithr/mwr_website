@@ -118,7 +118,7 @@ async function sendConfirmationEmail(env, toEmail, toName) {
       body: JSON.stringify({
         sender: { email: env.SENDER_EMAIL, name: env.SENDER_NAME },
         to: [{ email: toEmail, name: toName || undefined }],
-        subject: "تأكيد الحجز: كوتشينغ جماعي مع Money with Rami",
+        subject: "تأكيد الحجز: كوتشينغ جماعي مع moneywithrami",
         htmlContent: confirmationEmailHtml(env),
       }),
     });
