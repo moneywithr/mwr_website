@@ -310,6 +310,8 @@ footer :focus-visible{outline-color:var(--lime);}
 [data-theme=dark] .curve-line{stroke:#C4E600;}
 [data-theme=dark] .lang-menu{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.6);}
 [data-theme=dark] .sheet{filter:brightness(.9);}
+/* Schwarze Buchcover brauchen auf dunkler Karte eine feine Kante */
+[data-theme=dark] .cover{box-shadow:0 0 0 1px rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.4);}
 [data-theme=dark] .try input::-webkit-slider-thumb{border-color:#1B2321; box-shadow:0 0 0 1.5px #DAFF00;}
 [data-theme=dark] .try input::-moz-range-thumb{border-color:#1B2321; box-shadow:0 0 0 1.5px #DAFF00;}
 /* Unter heller Schrift nur ein Strich, sonst verschwimmt der Text mit dem Lime */
